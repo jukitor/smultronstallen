@@ -84,6 +84,17 @@ Fältet `tidigare` i `stallen.json` har id:n för de poster som slogs ihop, så 
 
 Osäkert, ligger kvar som två ställen: Eda hembygdsgård (6 km isär) och Prästgårdens Café i Mörbylånga (13 km isär). Troligen är det ena läget fel, men vi vet inte vilket.
 
+### Öland, 24 december 2026
+
+`data/oland.json` täcker hela Öland och bygger på ungefär 300 sidor som vi har läst på oland.se, som tillåter automatisk läsning i robots.txt. 115 ställen är nya och 27 fanns redan men fick bättre uppgifter. Med är kaféer, gårdsbutiker, loppisar, hantverk, museer och väderkvarnar. Bort valdes boende, klädbutiker, vanliga restauranger, fyrar utan verksamhet och naturområden.
+
+Osäkert, att kontrollera våren 2027:
+
+- Gullegårdens glutenfria bageri saknar läge på oland.se. Det ligger i Torps gamla byskola, och vi har satt läget till Torp. Det kan vara någon kilometer fel.
+- Inga kyrkcaféer hittades på Svenska kyrkans sidor för norra och södra Öland. De två Prästgårdens Café kommer från öppna data och är inte kontrollerade.
+- hembygd.se släpper inte in automatisk läsning, så hembygdsgårdarna på Öland är inte genomgångna.
+- Många loppisar och små gårdsbutiker har ingen egen webbplats. Där finns bara länken till oland.se.
+
 ### Skaraborg, 24 december 2026
 
 `data/skaraborg.json` täcker de 15 kommunerna i Skaraborg och bygger på ungefär 420 sidor som vi har läst på vastsverige.com, som tillåter automatisk läsning i robots.txt. Med är museer, hembygdsgårdar, kaféer, loppisar, gårdsbutiker och hantverk. Bort valdes boende, klädbutiker, naturområden och eventföretag. Beskrivningarna är egna och `guide` länkar till källan. Ställenas egna sidor är inte lästa.
