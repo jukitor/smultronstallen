@@ -434,5 +434,320 @@
    "last": "2026-12-24",
    "om": "Gratis kaffe och te på församlingsgården. Frallor finns att köpa."
   }
+ },
+ {
+  "namn": "Sommarcafé i Ansgarskyrkan",
+  "kategori": "kyrkcafe",
+  "lat": 58.41401,
+  "lon": 15.60012,
+  "ort": "Linköping",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/linkoping/gottfridsberg",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "23 juni–18 augusti: tisdagar 14–16"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24"
+  }
+ },
+ {
+  "namn": "Smörgåscafé i Berga kyrka",
+  "kategori": "kyrkcafe",
+  "lat": 58.39274,
+  "lon": 15.63953,
+  "ort": "Linköping",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/linkoping/berga",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "15 juni–23 augusti: onsdagar från 9.15"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24"
+  }
+ },
+ {
+  "namn": "Sommarcafé i Mikaelskyrkan",
+  "kategori": "kyrkcafe",
+  "lat": 58.40977,
+  "lon": 15.56688,
+  "ort": "Linköping",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/linkoping/ryd",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "18 juni–19 augusti: onsdagar 14–16"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24",
+   "om": "Kyrkan är ett ombyggt sädesmagasin från 1700-talet."
+  }
+ },
+ {
+  "namn": "Sommarcafé i S:t Lars kyrka",
+  "kategori": "kyrkcafe",
+  "lat": 58.41139,
+  "lon": 15.62494,
+  "ort": "Linköping",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/linkoping/st-lars",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "Juni–augusti: onsdagar 11–12"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24",
+   "om": "Mitt i centrum."
+  }
+ },
+ {
+  "namn": "Våffelcafé i Vidingsjö kyrka",
+  "kategori": "kyrkcafe",
+  "lat": 58.37767,
+  "lon": 15.64349,
+  "ort": "Linköping",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/linkoping/berga",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "16 juni–7 juli: tisdagar från 15"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24",
+   "om": "Vid en gammal gård med bäck och fruktträd."
+  }
+ },
+ {
+  "namn": "Klosterhusets Café",
+  "kategori": "kyrkcafe",
+  "lat": 58.48234,
+  "lon": 15.51615,
+  "ort": "Vreta Kloster",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/vretakloster",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "22 juni–9 augusti: alla dagar 10–16"
+   ],
+   "kalla": "https://www.gotakanal.se/sv/se-gora/mat-dryck/cafeer/klosterhusets-cafe",
+   "last": "2026-12-24",
+   "om": "I det gamla stallet i kyrkbyn, bredvid klosterruinen."
+  }
+ },
+ {
+  "namn": "Kaffeservering i Björsäters kyrka",
+  "kategori": "kyrkcafe",
+  "lat": 58.33617,
+  "lon": 16.02193,
+  "ort": "Björsäter",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/atvidsforsamling",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "22 juni–16 augusti: torsdagar 13–18"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24"
+  }
+ },
+ {
+  "namn": "Kaffeservering i Gärdserums kyrka",
+  "kategori": "kyrkcafe",
+  "lat": 58.15921,
+  "lon": 16.16881,
+  "ort": "Gärdserum",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/atvidsforsamling",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "22 juni–9 augusti: tisdagar och torsdagar 12–15"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24"
+  }
+ },
+ {
+  "namn": "Café i Åtvids stora kyrka",
+  "kategori": "kyrkcafe",
+  "lat": 58.19799,
+  "lon": 15.99582,
+  "ort": "Åtvidaberg",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/atvidsforsamling",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "22 juni–9 augusti: måndagar och fredagar 12–16"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24",
+   "om": "Våfflor på måndagar och hembakat på fredagar."
+  }
+ },
+ {
+  "namn": "Kaffeservering i Gusums kyrka",
+  "kategori": "kyrkcafe",
+  "lat": 58.25683,
+  "lon": 16.49082,
+  "ort": "Gusum",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/valdemarsvikringarum",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "23 juni–9 juli: tisdagar och torsdagar 13–16"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24",
+   "om": "Gammal brukskyrka vid Gusumsån."
+  }
+ },
+ {
+  "namn": "Vägkyrkan i Hällestad",
+  "kategori": "kyrkcafe",
+  "lat": 58.7428,
+  "lon": 15.57517,
+  "ort": "Hällestad",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/finspang/hallestads-kyrka",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "13–26 juli: 11–16"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24",
+   "om": "Kaffeservering, och andakt kl 13."
+  }
+ },
+ {
+  "namn": "Vägkyrkan i Gladhammar",
+  "kategori": "kyrkcafe",
+  "lat": 57.70956,
+  "lon": 16.45229,
+  "ort": "Gladhammar",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/sodratjust",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "27 juni–2 augusti: alla dagar 11–16"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24",
+   "om": "Kaffeservering och guidning."
+  }
+ },
+ {
+  "namn": "Vägkyrkan i Frödinge",
+  "kategori": "kyrkcafe",
+  "lat": 57.69857,
+  "lon": 15.99999,
+  "ort": "Frödinge",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/vimmerby",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "6–19 juli: alla dagar 12–16"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24",
+   "om": "Kaffeservering vid en timmerkyrka från 1700-talet. Andakt kl 14."
+  }
+ },
+ {
+  "namn": "Kaffeservering i Ingatorps kyrka",
+  "kategori": "kyrkcafe",
+  "lat": 57.63826,
+  "lon": 15.40801,
+  "ort": "Ingatorp",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/sodravedbopastorat",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "20 juni–9 augusti: lördagar och söndagar 11–16"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24",
+   "om": "Tiondeboden på kyrkogården är en av landets äldsta träbyggnader."
+  }
+ },
+ {
+  "namn": "Fika i Hultsfreds kyrka",
+  "kategori": "kyrkcafe",
+  "lat": 57.49534,
+  "lon": 15.84643,
+  "ort": "Hultsfred",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/aspeland",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "29 juni–19 juli: måndag–onsdag 10–15"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24",
+   "om": "Fika och konstutställning."
+  }
+ },
+ {
+  "namn": "Kaffeservering i Rumskulla kyrka",
+  "kategori": "kyrkcafe",
+  "lat": 57.67585,
+  "lon": 15.5913,
+  "ort": "Rumskulla",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/vimmerby",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "6 juli–2 augusti: onsdagar från 15"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24",
+   "om": "Sommarmusik kl 19. Några kilometer från Katthult."
+  }
+ },
+ {
+  "namn": "Kaffeservering i Tuna kyrka",
+  "kategori": "kyrkcafe",
+  "lat": 57.56618,
+  "lon": 16.13243,
+  "ort": "Tuna",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/vimmerby",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "Juni–augusti: tisdagar 13–15"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24"
+  }
+ },
+ {
+  "uppdaterar": "Pelarne kyrka",
+  "ort": "Pelarne",
+  "servering": true,
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "13–19 juli: alla dagar 15–18"
+   ],
+   "kalla": "https://upplevvadstena.se/kyrkor.htm",
+   "last": "2026-12-24",
+   "om": "Medeltida träkyrka som är vägkyrka på sommaren, med fika. Här vigdes Astrid Lindgrens föräldrar."
+  }
  }
 ]

@@ -200,7 +200,7 @@ for p in [r for r in res if r["kategori"] == "museum"]:
 
 # Handplockat urval: fler sorters ställen, bättre namn och egna webbadresser
 perid = {r["id"]: r for r in res}
-for k in [k for fil in ("dalarna", "fabodar", "smaland", "stockholm_malmo") for k in json.load(open(os.path.join(UT, fil + ".json")))]:
+for k in [k for fil in ("dalarna", "fabodar", "smaland", "stockholm_malmo", "turistsidor") for k in json.load(open(os.path.join(UT, fil + ".json")))]:
     kalla, gammal = k.pop("kalla"), perid.get(k.pop("ersatter", None))
     egen = k.pop("egen", False)  # eget ställe även om något annat ligger intill
     if gammal:  # id:t behålls, så att sparade favoriter hittar rätt
@@ -216,6 +216,7 @@ for k in [k for fil in ("dalarna", "fabodar", "smaland", "stockholm_malmo") for 
                 slaihop(ny, p)
                 res.remove(p)
         res.append(ny)
+        perid[ny["id"]] = ny  # en senare lista kan förbättra det
 # Dubbletter som någon har sett men som reglerna inte hittar
 perid = {r["id"]: r for r in res}
 for k in json.load(open(os.path.join(UT, "dubbletter.json"))):

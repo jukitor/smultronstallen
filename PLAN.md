@@ -65,6 +65,13 @@ Kontrollera våren 2027: kyrkcaféerna i Falun, Mora, Avesta och Djurås, och Sk
 - **Kyrkcaféer:** bara två lästa på svenskakyrkan.se, i Nyköping och Åkarp. Kontrollera våren 2027: Klippans vägkyrka S:t Petri, våffelcaféet i Munka-Ljungby kyrka och sommarkyrkorna i Strängnäs, Linköpings och Lunds stift.
 - **Osäkert:** Hellmanska gården i Nyköping kan vara stängd.
 
+### Turistsidor längs Stockholm–Malmö, 24 december 2026
+
+`data/turistsidor.json` bygger på sidor som vi har läst hos Nyköpingsguiden, Visit Linköping, Göta kanal, Upplev Vadstena och Visit Skåne. Alla fem tillåter automatisk läsning i robots.txt. Vi hämtade en sida i taget och tog bara med namn, läge, länk och en egen kort beskrivning. Fältet `guide` länkar till källan.
+
+- **Kyrkcaféer:** 18 kyrkor med servering står i Linköpings stifts häfte Sommaröppna kyrkor 2026 och på Göta kanals sida. De ligger i `data/kontrollerat.json`. Häftet är en PDF på 41 MB, så `kalla` går till sidan som länkar till det. Tiderna gäller sommaren 2026: läs det nya häftet våren 2027.
+- **Medvetet utelämnat:** kyrkor med servering en enda dag eller högst en vecka, utom Pelarne som redan fanns. Nyköpings församlings övriga sommarkaféer, eftersom datumen på sidan var från 2024.
+
 ### Hela landet, 24 december 2026
 
 - **Museer:** Wikidata (främst arbetslivsmuseer) och Overture. Konstmuseer, konsthallar, naturum och Skansens hus är borttagna. Ungefär 40 procent saknar länk, och där visar appen en sökknapp.
