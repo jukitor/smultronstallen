@@ -59,8 +59,74 @@
   "behall": "4feae33c5c",
   "ta_bort": "efecf9fca5"
  },
-{"namn": "Traryds Hembygdspark", "behall": "2c0a1d4576", "ta_bort": "0223bb9e37"},
-{"namn": "Norrahammars industri- och bygdemuseum", "behall": "0bc15217e9", "ta_bort": "17ba83f32e"},
-{"namn": "Husqvarna Museum", "behall": "d95f8efe74", "ta_bort": "5d209ad895"},
-{"namn": "Linnés Råshult", "behall": "964b881c06", "ta_bort": "6a30243e56"}
+ {
+  "namn": "Traryds Hembygdspark",
+  "behall": "2c0a1d4576",
+  "ta_bort": "0223bb9e37"
+ },
+ {
+  "namn": "Norrahammars industri- och bygdemuseum",
+  "behall": "0bc15217e9",
+  "ta_bort": "17ba83f32e"
+ },
+ {
+  "namn": "Husqvarna Museum",
+  "behall": "d95f8efe74",
+  "ta_bort": "5d209ad895"
+ },
+ {
+  "namn": "Linnés Råshult",
+  "behall": "964b881c06",
+  "ta_bort": "6a30243e56"
+ },
+ {
+  "namn": "Torekällberget",
+  "behall": "49a3b529d8",
+  "ta_bort": "150122af15"
+ },
+ {
+  "namn": "Café Färgargården",
+  "behall": "ee70a717a2",
+  "ta_bort": "749869c950"
+ },
+ {
+  "namn": "Café Färgargården",
+  "behall": "ee70a717a2",
+  "ta_bort": "c91e3f2909"
+ },
+ {
+  "namn": "Hulda's Kaffestuga",
+  "behall": "b8d44d356f",
+  "ta_bort": "924726393e"
+ },
+ {
+  "namn": "Kulla Gunnarstorp Gårdsbutik",
+  "behall": "6e5c83c276",
+  "ta_bort": "07919758ce"
+ },
+ {
+  "namn": "F11 Museum",
+  "behall": "b70bb524ba",
+  "ta_bort": "1eb965d13a"
+ },
+ {
+  "namn": "Gruvmuséet",
+  "behall": "74e59ba347",
+  "ta_bort": "6c99e99cc0"
+ },
+ {
+  "namn": "Oxelosunds Sjofartsmuseum",
+  "behall": "7102b01d29",
+  "ta_bort": "0b181a26d5"
+ },
+ {
+  "namn": "Norrköpings Stadsmuseum",
+  "behall": "bf1c102ef5",
+  "ta_bort": "e46639a66c"
+ },
+ {
+  "namn": "Slottsträdgårdens Kafé",
+  "behall": "4f61f892da",
+  "ta_bort": "0de9a80945"
+ }
 ]

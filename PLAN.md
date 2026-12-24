@@ -58,6 +58,13 @@ Kontrollera våren 2027: kyrkcaféerna i Falun, Mora, Avesta och Djurås, och Sk
 - **Ungefärliga lägen:** Virserums hembygdspark, Lönneberga hembygdsgård, Dalsebo väderkvarn, Fröreda Storegård, Humlegårdens Café och Sommarcafé i Ålem.
 - **Kontrollera våren 2027:** vägkyrkorna i Bankeryd och Pelarne, sommarcaféerna i Ålem och Björkö, samt vägkyrkan i Sandseryd, sommarcafét i Villstad och öppna sommarkyrkor i Nybro, som inte gick att läsa eller placera nu.
 
+### Stockholm–Malmö, 24 december 2026
+
+`data/stockholm_malmo.json` är ett handplockat urval inom ungefär 16 km från E4 och E6 genom Södermanland, Östergötland, västra Småland och Skåne. Namn, läge och webbadresser kommer från Overture. Beskrivningarna är egna och finns bara där vi har underlag, främst från sökträffar hos turistsidor. Ställen utan beskrivning är valda på namn, sort och egen länk och är inte kontrollerade var för sig. Ställenas egna sidor är inte lästa.
+
+- **Kyrkcaféer:** bara två lästa på svenskakyrkan.se, i Nyköping och Åkarp. Kontrollera våren 2027: Klippans vägkyrka S:t Petri, våffelcaféet i Munka-Ljungby kyrka och sommarkyrkorna i Strängnäs, Linköpings och Lunds stift.
+- **Osäkert:** Hellmanska gården i Nyköping kan vara stängd.
+
 ### Hela landet, 24 december 2026
 
 - **Museer:** Wikidata (främst arbetslivsmuseer) och Overture. Konstmuseer, konsthallar, naturum och Skansens hus är borttagna. Ungefär 40 procent saknar länk, och där visar appen en sökknapp.
