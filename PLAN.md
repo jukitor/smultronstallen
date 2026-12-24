@@ -84,6 +84,18 @@ Fältet `tidigare` i `stallen.json` har id:n för de poster som slogs ihop, så 
 
 Osäkert, ligger kvar som två ställen: Eda hembygdsgård (6 km isär) och Prästgårdens Café i Mörbylånga (13 km isär). Troligen är det ena läget fel, men vi vet inte vilket.
 
+### Hälsingland, 24 december 2026
+
+`data/halsingland.json` bygger på ungefär 230 sidor som vi har läst på gladahudik.se, visitsoderhamn.se och bollnas.se, som tillåter automatisk läsning i robots.txt, och på Region Gävleborgs guide till hälsingegårdarna. 97 ställen är nya och 34 fanns redan men fick bättre uppgifter. Alla sju världsarvsgårdarna är med. Bort valdes boende, klädbutiker, vanliga restauranger och naturområden.
+
+Osäkert, att kontrollera våren 2027:
+
+- Guiden till hälsingegårdarna är från 2019. Ställena som bara kommer därifrån (främst i Ljusdal, Järvsö, Färila, Alfta, Edsbyn och Hassela) kan ha ändrats. Nordanstig, Ljusdal och Ovanåker är tunnast täckta.
+- jarvso.se, destinationhalsingland.se och hembygd.se gick inte att läsa automatiskt.
+- Sidorna från Hudiksvall och Bollnäs saknar läge. Lägena kommer från Overture, eller från adressen i OpenStreetMap. Bror Hillgrens museum ligger vid Delsbo kyrka, och Edhs snickerimuseum och Gårdstunet i Finnfara har bara läge på vägen eller byn.
+- Inte med, eftersom läget saknas: Sävtorpet i Acktjära, Innergården i Bofara, Undersviks hembygdsgård, Harsens fäbodvall, Kvar-Eriks i Vallsta, Logens loppis och Östansjö loppis.
+- Kyrkcaféer hittades i Bollnäs, Arbrå och Söderhamn. Ljusdal och Hudiksvall är inte klara.
+
 ### Öland, 24 december 2026
 
 `data/oland.json` täcker hela Öland och bygger på ungefär 300 sidor som vi har läst på oland.se, som tillåter automatisk läsning i robots.txt. 115 ställen är nya och 27 fanns redan men fick bättre uppgifter. Med är kaféer, gårdsbutiker, loppisar, hantverk, museer och väderkvarnar. Bort valdes boende, klädbutiker, vanliga restauranger, fyrar utan verksamhet och naturområden.

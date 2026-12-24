@@ -17,6 +17,7 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 | `data/stockholm_malmo.json`, `data/turistsidor.json` | handplockat längs E4 och E6, och från fem turistsidor. Samma format |
 | `data/skaraborg.json` | handplockat i Skaraborg från vastsverige.com. Samma format |
 | `data/oland.json` | handplockat på Öland från oland.se. Samma format |
+| `data/halsingland.json` | handplockat i Hälsingland från gladahudik.se, visitsoderhamn.se, bollnas.se och Region Gävleborgs guide till hälsingegårdarna. Samma format |
 | `data/dubbletter.json` | dubbletter som slås ihop för hand |
 | `data/ej_dubbletter.json` | par som liknar varandra men är granskade och är olika ställen. Se `verktyg/dubbletter.py` |
 | `data/orter.json`, `data/karta.json` | städer och större byar, och inbyggd karta |
