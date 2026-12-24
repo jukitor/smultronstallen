@@ -226,4 +226,4 @@ Kort och på svenska: antal nya och förbättrade ställen, några godbitar, kä
 
 ## Klara områden
 
-Listorna finns i `LISTOR` i `verktyg/bygg_databas.py`, och PLAN.md har ett avsnitt om varje: Uppland (bara kyrkcaféer och några till i `kontrollerat.json`), Dalarna, Småland, sträckan Stockholm–Malmö, Skaraborg, Öland och Hälsingland. Resten av landet har bara det automatiska urvalet.
+Listorna finns i `LISTOR` i `verktyg/bygg_databas.py`, och PLAN.md har ett avsnitt om varje: Uppland (bara kyrkcaféer och några till i `kontrollerat.json`), Dalarna, Småland, sträckan Stockholm–Malmö, Skaraborg, Öland, Hälsingland och Skåne. Resten av landet har bara det automatiska urvalet.

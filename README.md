@@ -14,10 +14,11 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 | `data/dalarna.json` | handplockat urval för Dalarna: namn, sort, webbadress och egen kort beskrivning |
 | `data/fabodar.json` | fäbodar som tar emot besök, i samma format som `dalarna.json` |
 | `data/smaland.json` | handplockat urval för Småland, i samma format. `egen` betyder att stället är ett eget även om något annat ligger intill |
-| `data/stockholm_malmo.json`, `data/turistsidor.json` | handplockat längs E4 och E6, och från fem turistsidor. Samma format |
+| `data/stockholm_malmo.json`, `data/turistsidor.json` | handplockat längs E4 och E6, och från fyra turistsidor. Skånedelen har fått nya källor. Samma format |
 | `data/skaraborg.json` | handplockat i Skaraborg från vastsverige.com. Samma format |
 | `data/oland.json` | handplockat på Öland från oland.se. Samma format |
 | `data/halsingland.json` | handplockat i Hälsingland från gladahudik.se, visitsoderhamn.se, bollnas.se och Region Gävleborgs guide till hälsingegårdarna. Samma format |
+| `data/skane.json` | handplockat i Skåne från Øresundsbrons guider, Visit Lund och kommunernas guider. Samma format |
 | `data/automatiskt.json` | det automatiska urvalet ur öppna data, före de handplockade listorna. Skrivs av `verktyg/bygg_databas.py`, ändras inte för hand |
 | `data/dubbletter.json` | dubbletter som slås ihop för hand |
 | `data/ej_dubbletter.json` | par som liknar varandra men är granskade och är olika ställen. Se `verktyg/dubbletter.py` |

@@ -211,7 +211,7 @@ def automatiskt_urval():
 
 
 # Handplockade listor. Ordningen spelar roll: en senare lista kan förbättra ställen ur en tidigare
-LISTOR = ("dalarna", "fabodar", "smaland", "stockholm_malmo", "turistsidor", "skaraborg", "oland", "halsingland")
+LISTOR = ("dalarna", "fabodar", "smaland", "stockholm_malmo", "turistsidor", "skaraborg", "oland", "halsingland", "skane")
 AUTO = os.path.join(UT, "automatiskt.json")
 if RA:
     res = automatiskt_urval()
@@ -228,9 +228,11 @@ for k in [k for fil in LISTOR for k in json.load(open(os.path.join(UT, fil + ".j
     kalla, gammal = k.pop("kalla"), perid.get(k.pop("ersatter", None))
     egen = k.pop("egen", False)  # eget ställe även om något annat ligger intill
     if gammal:  # id:t behålls, så att sparade favoriter hittar rätt
+        # Orten behålls, utom när listan rättar ett läge som var helt fel
+        flyttad = "lat" in k and abs(k["lat"] - gammal["lat"]) + abs(k["lon"] - gammal["lon"]) > 0.1
         namn = {gammal["namn"], *gammal.get("andra_namn", []), *k.get("andra_namn", [])}
         namn = {n for n in namn if n.lower() != k["namn"].lower()}
-        gammal.update({"kallor": gammal["kallor"] + [kalla], **k, "ort": gammal.get("ort") or k.get("ort"), "andra_namn": sorted(namn)})
+        gammal.update({"kallor": gammal["kallor"] + [kalla], **k, "ort": flyttad and k.get("ort") or gammal.get("ort") or k.get("ort"), "andra_namn": sorted(namn)})
         if not namn:
             del gammal["andra_namn"]
     else:

@@ -67,7 +67,7 @@ Kontrollera våren 2027: kyrkcaféerna i Falun, Mora, Avesta och Djurås, och Sk
 
 ### Turistsidor längs Stockholm–Malmö, 24 december 2026
 
-`data/turistsidor.json` bygger på sidor som vi har läst hos Nyköpingsguiden, Visit Linköping, Göta kanal, Upplev Vadstena och Visit Skåne. Fyra av dem tillåter automatisk läsning i robots.txt. Visit Skåne säger nej till AI-robotar, vilket vi missade vid insamlingen och upptäckte den 24 december 2026. De 26 ställena därifrån ligger kvar tills ägaren har bestämt, och sidan läses inte igen. Vi hämtade en sida i taget och tog bara med namn, läge, länk och en egen kort beskrivning. Fältet `guide` länkar till källan.
+`data/turistsidor.json` bygger på sidor som vi har läst hos Nyköpingsguiden, Visit Linköping, Göta kanal och Upplev Vadstena, som tillåter automatisk läsning i robots.txt. 26 ställen kom från början från Visit Skåne, som säger nej till AI-robotar. Deras beskrivningar och länkar byttes i version 27 mot andra källor, se Skåne nedan. Vi hämtade en sida i taget och tog bara med namn, läge, länk och en egen kort beskrivning. Fältet `guide` länkar till källan.
 
 - **Kyrkcaféer:** 18 kyrkor med servering står i Linköpings stifts häfte Sommaröppna kyrkor 2026 och på Göta kanals sida. De ligger i `data/kontrollerat.json`. Häftet är en PDF på 41 MB, så `kalla` går till sidan som länkar till det. Tiderna gäller sommaren 2026: läs det nya häftet våren 2027.
 - **Medvetet utelämnat:** kyrkor med servering en enda dag eller högst en vecka, utom Pelarne som redan fanns. Nyköpings församlings övriga sommarkaféer, eftersom datumen på sidan var från 2024.
@@ -95,6 +95,20 @@ Osäkert, att kontrollera våren 2027:
 - Sidorna från Hudiksvall och Bollnäs saknar läge. Lägena kommer från Overture, eller från adressen i OpenStreetMap. Bror Hillgrens museum ligger vid Delsbo kyrka, och Edhs snickerimuseum och Gårdstunet i Finnfara har bara läge på vägen eller byn.
 - Inte med, eftersom läget saknas: Sävtorpet i Acktjära, Innergården i Bofara, Undersviks hembygdsgård, Harsens fäbodvall, Kvar-Eriks i Vallsta, Logens loppis och Östansjö loppis.
 - Kyrkcaféer hittades i Bollnäs, Arbrå och Söderhamn. Ljusdal och Hudiksvall är inte klara.
+
+### Skåne, 24 december 2026
+
+`data/skane.json` har 43 nya ställen och 27 som fanns men fick bättre uppgifter. Källorna är Øresundsbrons guider till Skåne (danska), Visit Lund, Hörby kommuns guide, Kristianstads och Höörs kommuner och Söderslättskommunernas turistkarta. Hörby kommun saknar robots.txt, de andra tillåter automatisk läsning. Øresundsbron är huvudkällan för större delen.
+
+De 26 ställen som byggde på Visit Skåne har kvar sina id:n i `data/turistsidor.json`, men beskrivningarna är omskrivna från källorna ovan, ställenas egna sidor och sökträffar. visitskane.com läses inte.
+
+Osäkert, att kontrollera våren 2027:
+
+- Turistkartan över Söderslätt är från 2020. Ställena som bara kommer därifrån finns i Overture men kan ha ändrats.
+- Bara sökträffar, ingen läst sida: Mölle Krukmakeri, Emmpatus Fredriksdal, Eslövs Leksaksmuseum, Birgit Nilsson Museum, Kaffestugan Alunbruket, Örum 119, Österlenchoklad och Österlenkryddor.
+- Östarps gästgivaregård får ny drift av Torna Hällestad Lanthandel.
+- Inte med, eftersom läget saknas eller är osäkert: Antikt & Design i Kämpinge, Kullalamm, Köksträdgården i Hällestad, Bondekockens bod och Anne-Britts kuriosa.
+- Läses inte automatiskt: visittrelleborg.se har robotkontroll och ilandskrona.se kräver tio minuter mellan sidorna.
 
 ### Öland, 24 december 2026
 

@@ -19,7 +19,7 @@ AGENT = "smultronstallen-datainsamling/0.1"
 # Stänger en sida ute någon av de här så läser vi den inte, även om vårt eget namn inte står där
 ROBOTAR = [AGENT, "ClaudeBot", "Claude-User", "anthropic-ai"]
 # Webbplatser som inte vill bli lästa av AI eller som har robotkontroll. Tillåtelse ska vara skriftlig innan någon tas bort härifrån
-SPARRADE = {"hembygd.se", "naturkartan.se", "visitsmaland.se", "visitskane.com", "jarvso.se", "roslagen.se", "destinationhalsingland.se"}
+SPARRADE = {"hembygd.se", "naturkartan.se", "visitsmaland.se", "visitskane.com", "visittrelleborg.se", "jarvso.se", "roslagen.se", "destinationhalsingland.se"}
 VAKT = re.compile(r"one moment, please|just a moment|checking your browser|enable javascript and cookies|captcha-delivery|verify you are human", re.I)
 TAGGAR = set("hembygdsgard kyrkcafe sommarcafe tradgardscafe gardscafe slott_bruk_kvarn vaffelstuga bageri gardsbutik lanthandel loppis "
              "kaffestuga konditori hantverk museum fabod".split())
