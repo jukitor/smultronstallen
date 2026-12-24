@@ -4,14 +4,16 @@
   const GRUPPER = [
     { id: "hembygd", namn: "Hembygdsgårdar", ental: "Hembygdsgård", taggar: ["hembygdsgard"], pa: true },
     { id: "kyrkcafe", namn: "Kyrkcaféer", ental: "Kyrkcafé", taggar: ["kyrkcafe"], pa: true },
-    { id: "cafe", namn: "Caféer", ental: "Café", taggar: ["sommarcafe", "gardscafe", "tradgardscafe", "slott_bruk_kvarn"], pa: true },
+    { id: "cafe", namn: "Caféer", ental: "Café", taggar: ["sommarcafe", "gardscafe", "tradgardscafe", "slott_bruk_kvarn", "konditori", "kaffestuga"], pa: true },
+    { id: "fabod", namn: "Fäbodar", ental: "Fäbod", taggar: ["fabod"], pa: true },
+    { id: "gamla", namn: "Gamla tider", ental: "Museum eller kulturmiljö", taggar: ["museum", "hantverk"], pa: true },
     { id: "vaffla", namn: "Våfflor", ental: "Våffelstuga", taggar: ["vaffelstuga"], pa: true },
     { id: "bageri", namn: "Bagarstugor", ental: "Bagarstuga", taggar: ["bageri"], pa: true },
     { id: "lanthandel", namn: "Lanthandlar", ental: "Lanthandel", taggar: ["lanthandel"], pa: true },
     { id: "gardsbutik", namn: "Gårdsbutiker", ental: "Gårdsbutik", taggar: ["gardsbutik"], pa: false },
     { id: "loppis", namn: "Loppisar", ental: "Loppis", taggar: ["loppis"], pa: false },
   ];
-  const ENTAL = { sommarcafe: "Sommarcafé", gardscafe: "Gårdscafé", tradgardscafe: "Trädgårdscafé", slott_bruk_kvarn: "Café i historisk miljö" };
+  const ENTAL = { sommarcafe: "Sommarcafé", gardscafe: "Gårdscafé", tradgardscafe: "Trädgårdscafé", slott_bruk_kvarn: "Café i historisk miljö", konditori: "Konditori", kaffestuga: "Kaffestuga", hantverk: "Hantverk" };
   const STARTORT = { namn: "Leksand", lat: 60.7329, lon: 14.9968 };
   const SIDA = 40;
 
@@ -44,6 +46,11 @@
   let utgang = minne.las("ort") || STARTORT; // { namn, lat, lon, jag }
   const sparade = minne.las("filter");
   const aktiva = new Set(Array.isArray(sparade) ? sparade : GRUPPER.filter((g) => g.pa).map((g) => g.id));
+  // Kategorier som tillkommit sedan valet sparades ska synas, annars hittar ingen dem
+  const kanda = minne.las("kanda") || ["hembygd", "kyrkcafe", "cafe", "vaffla", "bageri", "lanthandel", "gardsbutik", "loppis"];
+  for (const g of GRUPPER) if (g.pa && !kanda.includes(g.id)) aktiva.add(g.id);
+  minne.spara("filter", [...aktiva]);
+  minne.spara("kanda", GRUPPER.map((g) => g.id));
 
   // ---------- Karta ----------
   const karta = L.map("karta", { minZoom: 4, maxZoom: 18, zoomControl: false, preferCanvas: true }).setView([utgang.lat, utgang.lon], 10);
@@ -241,10 +248,11 @@
     const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent), mal = `${s.lat},${s.lon}`;
     const knappar = el("div", { className: "knappar" },
       lank(apple ? `https://maps.apple.com/?daddr=${mal}&dirflg=d` : `https://www.google.com/maps/dir/?api=1&destination=${mal}&travelmode=driving`, "Vägbeskrivning", true));
+    if (webb(s.webb)) knappar.append(lank(webb(s.webb), "Webbplats"));
     if (rutt) knappar.append(lank(`https://www.google.com/maps/dir/?api=1&destination=${rutt.till.lat},${rutt.till.lon}&waypoints=${mal}&travelmode=driving`, `Kör via hit till ${rutt.till.namn}`));
     if (apple) knappar.append(lank(`https://www.google.com/maps/dir/?api=1&destination=${mal}&travelmode=driving`, "Vägbeskrivning i Google Maps"));
-    if (webb(s.webb)) knappar.append(lank(webb(s.webb), "Webbplats"));
     if (webb(s.social)) knappar.append(lank(webb(s.social), "Facebook eller annan sida"));
+    if (webb(s.guide)) knappar.append(lank(webb(s.guide), "Läs mer hos Visit Dalarna"));
     const stang = el("button", { className: "stang", type: "button", textContent: "×", ariaLabel: "Stäng" });
     stang.onclick = () => $("stalle").close();
     const m = el("span", { className: "marke" });
@@ -268,7 +276,7 @@
       el("p", { textContent: (rutt ? `Ungefär ${km(s.langs.fran)} från vägen mellan ${rutt.fran.jag ? "din start" : rutt.fran.namn} och ${rutt.till.namn}.` : `${km(avstand(utgang, s))} från ${utgang.jag ? "dig" : utgang.namn}, fågelvägen.`) + (!s.servering ? "" : s.oppet ? " Har servering." : " Har troligen servering.") }));
     if (s.andra_namn) $("stalle").append(el("p", { className: "liten", textContent: "Kallas även: " + s.andra_namn.join(", ") }));
     const o = s.oppet;
-    if (o?.om) $("stalle").append(el("p", { textContent: o.om }));
+    if (o?.om || s.om) $("stalle").append(el("p", { textContent: o?.om || s.om }));
     if (o?.tider.length) {
       $("stalle").append(el("div", { className: "tider" }, el("b", { textContent: o.sasong }), el("ul", {}, ...o.tider.map((t) => el("li", { textContent: t })))),
         el("p", { className: "liten", textContent: `Tiderna kan ändras från år till år. Läst på ställets sida ${o.last}. Kontrollera innan du kör.` }));

@@ -1,12 +1,282 @@
 [
-{"namn": "Vägkyrkan i Vendel", "kategori": "kyrkcafe", "lat": 60.16367, "lon": 17.60103, "ort": "Vendel", "servering": true, "oppet": {"sasong": "Sommaren 2026", "tider": ["21 juni–19 juli: alla dagar 11–16"], "kalla": "https://www.svenskakyrkan.se/vendel-tegelsmora/vagkyrkan-i-vendel", "last": "2026-12-24", "om": "Hembakat fikabröd, lättare lunch och glass i församlingshemmet. Andakt kl 14 och guidning kl 15."}},
-{"namn": "Sommarcafé i Härnevi", "kategori": "kyrkcafe", "taggar": ["kyrkcafe", "sommarcafe"], "lat": 59.727, "lon": 17.07531, "ort": "Härnevi", "servering": true, "oppet": {"sasong": "Sommaren 2026", "tider": ["8 juli–9 augusti: onsdag–söndag 11–17"], "kalla": "https://www.svenskakyrkan.se/enkoping/sommar-i-kyrkan-2026", "last": "2026-12-24", "om": "I församlingshemmet intill Härnevi kyrka. Hembakat, Fair Trade-varor och loppis. Ungdomar guidar i kyrkan."}},
-{"namn": "Sommarcafé i Hummelsta", "kategori": "kyrkcafe", "taggar": ["kyrkcafe", "sommarcafe"], "lat": 59.62601, "lon": 16.94194, "ort": "Hummelsta", "servering": true, "oppet": {"sasong": "Sommaren 2026", "tider": ["30 juni–2 juli och 7–9 juli: tisdag–torsdag 10–14"], "kalla": "https://www.svenskakyrkan.se/enkoping/sommar-i-kyrkan-2026", "last": "2026-12-24", "om": "I Hummelsta kyrkcentrum. Fika till självkostnadspris."}},
-{"namn": "Sommarfika i Fjärdhundra", "kategori": "kyrkcafe", "taggar": ["kyrkcafe", "sommarcafe"], "lat": 59.77691, "lon": 16.92648, "ort": "Fjärdhundra", "servering": true, "oppet": {"sasong": "Sommaren 2026", "tider": ["27 maj–2 september: onsdagar 13.30–15.30"], "kalla": "https://www.svenskakyrkan.se/enkoping/sommar-i-kyrkan-2026", "last": "2026-12-24", "om": "Utomhus vid Kyrkans hus, inomhus vid dåligt väder. Hembakat, frivillig avgift."}},
-{"namn": "Alunda kyrka", "kategori": "kyrkcafe", "lat": 60.06003, "lon": 18.06816, "ort": "Alunda", "servering": true, "oppet": {"sasong": "Sommaren 2026", "tider": ["Juli: tisdag–torsdag 11–15"], "kalla": "https://www.svenskakyrkan.se/alunda/oppen-kyrka", "last": "2026-12-24", "om": "Öppen sommarkyrka där man kan fika lite."}},
-{"namn": "Katedralkaféet", "kategori": "kyrkcafe", "lat": 59.85847, "lon": 17.63251, "ort": "Uppsala", "servering": true, "oppet": {"sasong": "Öppettider okända", "tider": [], "kalla": "https://www.svenskakyrkan.se/uppsala/fikastunder-i-sommar", "last": "2026-12-24", "om": "Domkyrkans kafé i 1700-talsmiljö med utsikt över S:t Eriks torg."}},
-{"namn": "Linnés Hammarby, Café Sara Lisa", "kategori": "slott_bruk_kvarn", "lat": 59.8176, "lon": 17.77622, "ort": "Uppsala", "servering": true, "oppet": {"sasong": "Säsongen 2026", "tider": ["Maj: torsdag–fredag 11–15, lördag–söndag och helgdagar 11–16", "1–27 juni: tisdag–torsdag 11–15, fredag–söndag 11–16, midsommarafton stängt", "28 juni–15 augusti: tisdag–söndag 11–17", "16–31 augusti: tisdag–söndag 11–16", "1–19 september: lördag–söndag 11–16"], "kalla": "https://www.uu.se/linnes-hammarby/besok-oss/cafe-och-butik", "last": "2026-12-24", "om": "Café i stallet på Carl von Linnés sommargård, med sittplatser i äppellunden. Sallader, soppa, smörgåsar och kakor."}},
-{"uppdaterar": "Prostgårdens Kafé", "ort": "Enköping", "kategori": "kyrkcafe", "oppet": {"sasong": "Sommaren 2026", "tider": ["Fredagar 12–15, utom midsommarafton"], "kalla": "https://www.svenskakyrkan.se/enkoping/sommar-i-kyrkan-2026", "last": "2026-12-24", "om": "Hembakt fika till självkostnadspris, intill Kyrkans hus."}},
-{"uppdaterar": "Kafét på Disagården", "ort": "Uppsala", "namn": "Disagården", "kategori": "hembygdsgard", "taggar": ["hembygdsgard", "gardscafe"], "oppet": {"sasong": "Sommaren 2026", "tider": ["30 maj–31 augusti: alla dagar 10–17", "Caféet: lördag–söndag 11–16"], "kalla": "https://www.upplandsmuseet.se/en/disagarden-open-air-museum/", "last": "2026-12-24", "om": "Friluftsmuseum som visar en uppländsk by från 1800-talet. Fri entré utom midsommarafton. Caféet har glass, pannkakor, smörgåsar och fikabröd."}},
-{"uppdaterar": "Kungsängens Hembygdsgård", "ort": "Kungsängen", "servering": true, "oppet": {"sasong": "Sommaren 2026", "tider": ["Sommarkafé 25 juni 13–15"], "kalla": "https://www.upplands-bro.se/evenemangskalender/arkiverat-2026/2026-06-17-sommarkafe-i-hembygdsgarden-i-kungsangen.html", "last": "2026-12-24", "om": "Hembakat bröd, kakor och smörgåsar till självkostnadspris. Det kan ha funnits fler kafédagar."}}
+ {
+  "namn": "Vägkyrkan i Vendel",
+  "kategori": "kyrkcafe",
+  "lat": 60.16367,
+  "lon": 17.60103,
+  "ort": "Vendel",
+  "servering": true,
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "21 juni–19 juli: alla dagar 11–16"
+   ],
+   "kalla": "https://www.svenskakyrkan.se/vendel-tegelsmora/vagkyrkan-i-vendel",
+   "last": "2026-12-24",
+   "om": "Hembakat fikabröd, lättare lunch och glass i församlingshemmet. Andakt kl 14 och guidning kl 15."
+  }
+ },
+ {
+  "namn": "Sommarcafé i Härnevi",
+  "kategori": "kyrkcafe",
+  "taggar": [
+   "kyrkcafe",
+   "sommarcafe"
+  ],
+  "lat": 59.727,
+  "lon": 17.07531,
+  "ort": "Härnevi",
+  "servering": true,
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "8 juli–9 augusti: onsdag–söndag 11–17"
+   ],
+   "kalla": "https://www.svenskakyrkan.se/enkoping/sommar-i-kyrkan-2026",
+   "last": "2026-12-24",
+   "om": "I församlingshemmet intill Härnevi kyrka. Hembakat, Fair Trade-varor och loppis. Ungdomar guidar i kyrkan."
+  }
+ },
+ {
+  "namn": "Sommarcafé i Hummelsta",
+  "kategori": "kyrkcafe",
+  "taggar": [
+   "kyrkcafe",
+   "sommarcafe"
+  ],
+  "lat": 59.62601,
+  "lon": 16.94194,
+  "ort": "Hummelsta",
+  "servering": true,
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "30 juni–2 juli och 7–9 juli: tisdag–torsdag 10–14"
+   ],
+   "kalla": "https://www.svenskakyrkan.se/enkoping/sommar-i-kyrkan-2026",
+   "last": "2026-12-24",
+   "om": "I Hummelsta kyrkcentrum. Fika till självkostnadspris."
+  }
+ },
+ {
+  "namn": "Sommarfika i Fjärdhundra",
+  "kategori": "kyrkcafe",
+  "taggar": [
+   "kyrkcafe",
+   "sommarcafe"
+  ],
+  "lat": 59.77691,
+  "lon": 16.92648,
+  "ort": "Fjärdhundra",
+  "servering": true,
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "27 maj–2 september: onsdagar 13.30–15.30"
+   ],
+   "kalla": "https://www.svenskakyrkan.se/enkoping/sommar-i-kyrkan-2026",
+   "last": "2026-12-24",
+   "om": "Utomhus vid Kyrkans hus, inomhus vid dåligt väder. Hembakat, frivillig avgift."
+  }
+ },
+ {
+  "namn": "Alunda kyrka",
+  "kategori": "kyrkcafe",
+  "lat": 60.06003,
+  "lon": 18.06816,
+  "ort": "Alunda",
+  "servering": true,
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "Juli: tisdag–torsdag 11–15"
+   ],
+   "kalla": "https://www.svenskakyrkan.se/alunda/oppen-kyrka",
+   "last": "2026-12-24",
+   "om": "Öppen sommarkyrka där man kan fika lite."
+  }
+ },
+ {
+  "namn": "Katedralkaféet",
+  "kategori": "kyrkcafe",
+  "lat": 59.85847,
+  "lon": 17.63251,
+  "ort": "Uppsala",
+  "servering": true,
+  "oppet": {
+   "sasong": "Öppettider okända",
+   "tider": [],
+   "kalla": "https://www.svenskakyrkan.se/uppsala/fikastunder-i-sommar",
+   "last": "2026-12-24",
+   "om": "Domkyrkans kafé i 1700-talsmiljö med utsikt över S:t Eriks torg."
+  }
+ },
+ {
+  "namn": "Linnés Hammarby, Café Sara Lisa",
+  "kategori": "slott_bruk_kvarn",
+  "lat": 59.8176,
+  "lon": 17.77622,
+  "ort": "Uppsala",
+  "servering": true,
+  "oppet": {
+   "sasong": "Säsongen 2026",
+   "tider": [
+    "Maj: torsdag–fredag 11–15, lördag–söndag och helgdagar 11–16",
+    "1–27 juni: tisdag–torsdag 11–15, fredag–söndag 11–16, midsommarafton stängt",
+    "28 juni–15 augusti: tisdag–söndag 11–17",
+    "16–31 augusti: tisdag–söndag 11–16",
+    "1–19 september: lördag–söndag 11–16"
+   ],
+   "kalla": "https://www.uu.se/linnes-hammarby/besok-oss/cafe-och-butik",
+   "last": "2026-12-24",
+   "om": "Café i stallet på Carl von Linnés sommargård, med sittplatser i äppellunden. Sallader, soppa, smörgåsar och kakor."
+  }
+ },
+ {
+  "uppdaterar": "Prostgårdens Kafé",
+  "ort": "Enköping",
+  "kategori": "kyrkcafe",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "Fredagar 12–15, utom midsommarafton"
+   ],
+   "kalla": "https://www.svenskakyrkan.se/enkoping/sommar-i-kyrkan-2026",
+   "last": "2026-12-24",
+   "om": "Hembakt fika till självkostnadspris, intill Kyrkans hus."
+  }
+ },
+ {
+  "uppdaterar": "Kafét på Disagården",
+  "ort": "Uppsala",
+  "namn": "Disagården",
+  "kategori": "hembygdsgard",
+  "taggar": [
+   "hembygdsgard",
+   "gardscafe"
+  ],
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "30 maj–31 augusti: alla dagar 10–17",
+    "Caféet: lördag–söndag 11–16"
+   ],
+   "kalla": "https://www.upplandsmuseet.se/en/disagarden-open-air-museum/",
+   "last": "2026-12-24",
+   "om": "Friluftsmuseum som visar en uppländsk by från 1800-talet. Fri entré utom midsommarafton. Caféet har glass, pannkakor, smörgåsar och fikabröd."
+  }
+ },
+ {
+  "uppdaterar": "Kungsängens Hembygdsgård",
+  "ort": "Kungsängen",
+  "servering": true,
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "Sommarkafé 25 juni 13–15"
+   ],
+   "kalla": "https://www.upplands-bro.se/evenemangskalender/arkiverat-2026/2026-06-17-sommarkafe-i-hembygdsgarden-i-kungsangen.html",
+   "last": "2026-12-24",
+   "om": "Hembakat bröd, kakor och smörgåsar till självkostnadspris. Det kan ha funnits fler kafédagar."
+  }
+ },
+ {
+  "namn": "Café Kornboden",
+  "kategori": "kyrkcafe",
+  "taggar": [
+   "kyrkcafe",
+   "sommarcafe"
+  ],
+  "lat": 60.66834,
+  "lon": 13.73217,
+  "ort": "Malung",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/malung/cafe-kornboden",
+  "oppet": {
+   "sasong": "Sommaren 2026",
+   "tider": [
+    "15 juni–12 augusti: måndag–onsdag 14–18, söndag 12–17"
+   ],
+   "kalla": "https://www.svenskakyrkan.se/malung/cafe-kornboden",
+   "last": "2026-12-24",
+   "om": "Församlingens sommarcafé i S:t Olofsgården, Kyrkvägen 28, vid Malungs kyrka. Fika, kulglass och spel att låna."
+  }
+ },
+ {
+  "namn": "Café Mary i Ryggåsstugan",
+  "kategori": "kyrkcafe",
+  "lat": 60.60904,
+  "lon": 15.64619,
+  "ort": "Falun",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/falun",
+  "om": "Kyrkans söndagscafé i Stadsparken, ofta i samband med konserter. Ideella cafévärdar söktes inför sommaren 2026."
+ },
+ {
+  "namn": "Andreasgårdens sommarcafé",
+  "kategori": "kyrkcafe",
+  "taggar": [
+   "kyrkcafe",
+   "sommarcafe"
+  ],
+  "lat": 61.00793,
+  "lon": 14.54071,
+  "ort": "Mora",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/mora",
+  "guide": "https://www.visitdalarna.se/gora/ata/andreasgardens-cafe",
+  "om": "I församlingshemmet vid Mora kyrka, med inhägnad lekpark. Senast kända säsong är 2024."
+ },
+ {
+  "namn": "Mariagårdens sommarcafé",
+  "kategori": "kyrkcafe",
+  "taggar": [
+   "kyrkcafe",
+   "sommarcafe"
+  ],
+  "lat": 60.61518,
+  "lon": 15.62628,
+  "ort": "Falun",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/falun",
+  "om": "Kyrkans sommarcafé vissa måndagar. Senast kända säsong är 2025."
+ },
+ {
+  "namn": "Café Annagården",
+  "kategori": "kyrkcafe",
+  "taggar": [
+   "kyrkcafe",
+   "sommarcafe"
+  ],
+  "lat": 60.6229,
+  "lon": 15.60421,
+  "ort": "Falun",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/falun",
+  "om": "Kyrkans onsdagscafé, utomhus på sommaren. Senast kända säsong är 2025."
+ },
+ {
+  "namn": "Sommarcafé i Avesta församlingspark",
+  "kategori": "kyrkcafe",
+  "taggar": [
+   "kyrkcafe",
+   "sommarcafe"
+  ],
+  "lat": 60.14862,
+  "lon": 16.1673,
+  "ort": "Avesta",
+  "servering": true,
+  "webb": "https://www.svenskakyrkan.se/avesta-grytnas/sommarluncher-i-avesta-forsamlingspark",
+  "om": "Hembakat och smörgåsar i parken eller i församlingsgården. Sidan är från 2023, så kontrollera att caféet finns kvar."
+ },
+ {
+  "uppdaterar": "Sommarcafé i Himmilsgården",
+  "ort": "Djurås",
+  "kategori": "kyrkcafe",
+  "taggar": [
+   "kyrkcafe",
+   "sommarcafe"
+  ],
+  "webb": "https://www.svenskakyrkan.se/gagnef"
+ }
 ]

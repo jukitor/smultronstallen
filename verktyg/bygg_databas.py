@@ -27,7 +27,7 @@ KATEGORIER = [
     ("loppis", r"loppis"),
 ]
 BORT = re.compile(r"fritidsgård|ungdomsgård|kyrkogård|begravning|förskola|internetcaf|kattcaf|hembygdsgatan|hembygdsvägen|"
-                  r"kaffemaskin|barnloppis|pizzeria|kaffeautomat|förbund|busshåll|redovisning", re.I)
+                  r"massage|kaffemaskin|barnloppis|\bsocken, |socken\)|pizzeria|kaffeautomat|förbund|busshåll|redovisning", re.I)
 UTFYLLNAD = re.compile(r"hembygds?\w*|förening\w*|fornminnes\w*|sockens?|gammelgård\w*|museum|\bcaf\w*|\bkaf\w*|\boch\b|\bi\b|\bvid\b|\bpå\b|&", re.I)
 
 
@@ -122,12 +122,26 @@ for p in sorted(ut, key=lambda p: (p["kategori"], p["namn"], p["kalla"])):
     for f in ("webb", "social"):
         if p.get(f) and re.search(r"mailto|@|/people/|profile\.php|groups/", p[f]):
             p[f] = None
+        if p.get(f):  # spårningskoder ska inte följa med när man trycker på länken
+            p[f] = re.sub(r"[?&]$", "", re.sub(r"(?:(?<=[?&])(?:utm_\w+|fbclid|igsh\w*|gclid|eid|__tn__)=[^&#]*&?)+", "", p[f]))
     if p.get("ort"):
         p["ort"] = p["ort"].title() if p["ort"].isupper() else p["ort"]
     rad = dict(id=hashlib.sha1(p["kalla"].encode()).hexdigest()[:10], namn=p["namn"], andra_namn=sorted(p["namnlista"] - {p["namn"]}) or None, kategori=p["kategori"], taggar=p["taggar"],
                lat=round(p["lat"], 5), lon=round(p["lon"], 5), ort=p.get("ort"), webb=p.get("webb"), social=p.get("social"),
                servering=p.get("servering"), kallor=p["kallor"])
     res.append({k: v for k, v in rad.items() if v is not None})
+# Handplockat urval för ett landskap: fler sorters ställen, bättre namn och egna webbadresser
+perid = {r["id"]: r for r in res}
+for k in json.load(open(os.path.join(UT, "dalarna.json"))):
+    kalla, gammal = k.pop("kalla"), perid.get(k.pop("ersatter", None))
+    if gammal:  # id:t behålls, så att sparade favoriter hittar rätt
+        namn = {gammal["namn"], *gammal.get("andra_namn", []), *k.get("andra_namn", [])}
+        namn = {n for n in namn if n.lower() != k["namn"].lower()}
+        gammal.update({"kallor": gammal["kallor"] + [kalla], **k, "ort": gammal.get("ort") or k.get("ort"), "andra_namn": sorted(namn)})
+        if not namn:
+            del gammal["andra_namn"]
+    else:
+        res.append({"id": hashlib.sha1(kalla.encode()).hexdigest()[:10], "kallor": [kalla], **k})
 # Uppgifter som är lästa på ställets egen sida går före de automatiska
 for k in json.load(open(os.path.join(UT, "kontrollerat.json"))):
     if "uppdaterar" in k:
@@ -145,6 +159,10 @@ for k in json.load(open(os.path.join(UT, "kontrollerat.json"))):
         if any(avstand(k, r) < 0.15 and k["kategori"] in r["taggar"] for r in res):
             sys.exit(f"kontrollerat.json: {k['namn']} finns redan, använd uppdaterar")
         res.append({"id": hashlib.sha1(("kontrollerat:" + k["namn"]).encode()).hexdigest()[:10], "taggar": [k["kategori"]], "kallor": ["kontrollerat"], **k})
+
+for r in res:
+    if "webb" not in r and "oppet" in r:
+        r["webb"] = r["oppet"]["kalla"]
 
 with open(os.path.join(UT, "stallen.json"), "w") as f:
     f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in res) + "\n]\n")

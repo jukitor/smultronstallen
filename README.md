@@ -11,6 +11,7 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 | `sw.js` | gör att appen fungerar utan täckning. Höj numret i `CACHE` vid varje ändring, annars kan telefoner visa en gammal version |
 | `data/stallen.json` | ställena som visas |
 | `data/kontrollerat.json` | uppgifter lästa på ställets egen sida, med källa och datum. Redigeras för hand |
+| `data/dalarna.json` | handplockat urval för Dalarna: namn, sort, webbadress och egen kort beskrivning |
 | `data/orter.json`, `data/karta.json` | ortregister och inbyggd karta |
 | `verktyg/` | skript som hämtar öppna data och bygger filerna i `data/` |
 | `vendor/` | Leaflet, Leaflet.markercluster och typsnittet Overpass |

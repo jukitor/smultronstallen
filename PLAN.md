@@ -44,6 +44,12 @@ Företagsnamn kan innehålla ett förnamn ("Kerstins sommarcafé"). Den som vill
 
 Tio ställen har uppgifter lästa på ställets egen sida. Kvar att kontrollera våren 2027, när sommarsidorna brukar komma upp igen: Odensala kyrka, Norrsunda församling, Vaksala kyrka, våffelcaféet i Espesta (Skepptuna), Börstils sockenstuga, Rimbo, Vallentuna klockargård, Vaxholms kyrka och Össeby hembygdsgård (Kvarnstugan, läget är okänt).
 
+### Dalarna, 24 december 2026
+
+`data/dalarna.json` är ett handplockat urval av ungefär 220 ställen: hembygdsgårdar, fäbodar, museer och bruk, hantverk, konditorier och kaffestugor. Namn, läge och länkar kommer från Visit Dalarnas sidor, beskrivningarna är egna. Länkarna till ställenas egna sidor är inte provade. Webbadressen är viktigast. Öppettider läggs bara in när de är lätta att få tag på, eftersom de snabbt blir gamla. Kategorierna fäbod, museum, hantverk, konditori och kaffestuga finns än så länge bara i Dalarna.
+
+Kontrollera våren 2027: kyrkcaféerna i Falun, Mora, Avesta och Djurås, och Skräddar-Djurberga fäbod, där uppgifterna om servering går isär.
+
 ## Steg
 
 1. **Första appen (klar):** nära mig, sök, filter, karta och ställets sida, med dagens databas.
