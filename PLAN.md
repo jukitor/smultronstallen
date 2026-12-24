@@ -83,6 +83,7 @@ pip install pyarrow duckdb shapely
 python3 verktyg/hamta.py /tmp/radata
 python3 verktyg/bygg_databas.py /tmp/radata
 python3 verktyg/hamta_karta.py        # karta och ortregister, behövs sällan
+python3 verktyg/hamta_orter.py        # småbyar, stadsdelar och öar, behövs sällan
 python3 verktyg/hamta_vagnat.py       # vägnät för Längs vägen, behövs sällan
 node verktyg/testa_rutt.js            # jämför med kända köravstånd
 ```

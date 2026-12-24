@@ -35,7 +35,7 @@
   };
   const km = (d) => d < 1 ? Math.max(50, Math.round(d * 20) * 50) + " m" : d < 10 ? d.toFixed(1).replace(".", ",") + " km" : Math.round(d) + " km";
 
-  let stallen = [], orter = [], antal = SIDA, vakt = null, vald = null, folj = false;
+  let stallen = [], orter = [], smaorter = [], antal = SIDA, vakt = null, vald = null, folj = false;
   let rutt = null; // { fran, till, punkter, km } när Längs vägen är på
   let bredd = minne.las("bredd") || 5;
   let baraMina = false;
@@ -56,6 +56,8 @@
   const karta = L.map("karta", { minZoom: 4, maxZoom: 18, zoomControl: false, preferCanvas: true }).setView([utgang.lat, utgang.lon], 10);
   L.control.zoom({ position: "topright", zoomInTitle: "Zooma in", zoomOutTitle: "Zooma ut" }).addTo(karta);
   karta.attributionControl.setPrefix("");
+  // Behåll mitten när kartans yta ändras, till exempel när tangentbordet fälls ihop
+  new ResizeObserver(() => karta.invalidateSize({ animate: false })).observe($("karta"));
   karta.createPane("botten").style.zIndex = 150;
   const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19, className: "osm", attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
@@ -179,7 +181,7 @@
       const v = synliga();
       folj = false;
       if (v.length) karta.fitBounds(L.latLngBounds(v.map((s) => [s.lat, s.lon])), { padding: [40, 40], maxZoom: 12 });
-    } else if (!rutt) karta.setView([utgang.lat, utgang.lon], 11);
+    } else if (!rutt) karta.setView([utgang.lat, utgang.lon], utgang.zoom || 11);
   };
   $("filter").append(minaKnapp, ...GRUPPER.map((g) => {
     const b = el("button", { type: "button", id: "f-" + g.id });
@@ -335,35 +337,123 @@
   }
   $("nara").onclick = naraMig;
 
+  // ---------- Orter ----------
+  // Sorterna i data/smaorter.json, med lagom zoom på kartan
+  const ORTSORT = [["By", 13], ["Stadsdel", 14], ["Stadsdel", 13], ["Ö", 11], ["Kommun", 10]];
+  const plats = (x) => ({ namn: x.namn, lat: x.lat, lon: x.lon, ...(x.zoom && { zoom: x.zoom }), ...(x.jag && { jag: true }) });
+
+  async function hamtaSmaorter() {
+    smaorter = Object.entries(await hamta("data/smaorter.json")).flatMap(([kommun, [folk, rader]]) => rader.map(([namn, lat, lon, sort, andra]) => ({
+      namn, lat, lon, zoom: ORTSORT[sort][1],
+      under: sort === 4 ? "Kommun" : `${ORTSORT[sort][0]} i ${kommun}`,
+      sok: norm(namn) + (andra ? " | " + norm(andra) : ""), i: norm(kommun),
+      // Stadsdelar i stora städer före småbyar med samma namn
+      folk: [0, folk / 2000, folk / 200, 100, 50][sort],
+    })));
+    if (document.activeElement === $("sok")) sok();
+  }
+  // Orter vars namn börjar på texten. Kommunen kan skrivas till: "Haga Orust"
+  function hittaOrter(text, n) {
+    const q = norm(text), ord = q.split(" "), skrivet = text.trim().toLowerCase();
+    if (!q) return [];
+    const traff = [];
+    for (const lista of [orter, smaorter]) for (const x of lista) {
+      const s = " " + x.sok;
+      let rang;
+      if (x.sok === q || x.sok.startsWith(q + " |")) rang = 0;
+      else if (x.sok.startsWith(q)) rang = 2;
+      else if (s.includes(" " + q)) rang = 3;
+      else if (ord.length > 1 && s.includes(" " + ord[0]) && ord.every((o) => `${s} ${x.i}`.includes(" " + o))) rang = x.sok.startsWith(ord[0] + " ") || x.sok === ord[0] ? 1 : 4;
+      else continue;
+      // Å, Ä och Ö räknas som A och O, men rätt stavat går före
+      traff.push({ x, rang, stavat: x.namn.toLowerCase().startsWith(skrivet) ? 0 : 1, d: avstand(utgang, x) });
+    }
+    traff.sort((a, b) => a.rang - b.rang || a.stavat - b.stavat || b.x.folk - a.x.folk || a.d - b.d);
+    // Många byar heter samma sak: visa då fler
+    return traff.slice(0, Math.max(n, Math.min(12, traff.filter((t) => t.rang < 2).length))).map((t) => t.x);
+  }
+
+  // OpenStreetMaps söktjänst får inte användas för förslag bokstav för bokstav. Den frågas därför
+  // bara när appen inte hittar orten själv, och först när man har skrivit klart.
+  const SKRIVPAUS = 1500; // ms
+  const osmSvar = new Map(); // samma fråga ställs bara en gång
+  async function fragaOsm(text) {
+    if (osmSvar.has(norm(text))) return osmSvar.get(norm(text));
+    const u = "https://nominatim.openstreetmap.org/search?" + new URLSearchParams({ q: text.trim(), format: "jsonv2", countrycodes: "se", limit: 8, addressdetails: 1, "accept-language": "sv" });
+    const r = await fetch(u, { signal: AbortSignal.timeout?.(12000) });
+    if (!r.ok) throw new Error("OpenStreetMap: " + r.status);
+    const ut = [];
+    for (const x of await r.json()) {
+      const o = { namn: x.name || x.display_name.split(",").slice(0, 2).reverse().join(" ").trim(), lat: +x.lat, lon: +x.lon, folk: 0 };
+      o.under = [x.address?.municipality || x.address?.city || x.address?.town, x.address?.county || x.address?.state].filter((y) => y && y !== o.namn).join(", ") || "Sverige";
+      o.zoom = x.place_rank >= 26 ? 15 : x.place_rank >= 17 ? 13 : 11;
+      if (!ut.some((y) => y.namn === o.namn && avstand(y, o) < 2)) ut.push(o);
+    }
+    osmSvar.set(norm(text), ut);
+    return ut;
+  }
+  // Knapp som frågar OpenStreetMap och lämnar svaret till visa(orter, fel). Med sjalv trycks den in av sig själv.
+  function osmKnapp(text, visa, sjalv) {
+    const b = el("button", { type: "button", className: "osm" }, el("b", { textContent: `Sök ”${text.trim()}” på OpenStreetMap` }));
+    b.onclick = async () => {
+      if (b.getAttribute("aria-busy")) return;
+      b.setAttribute("aria-busy", "true");
+      b.firstChild.textContent = "Söker på OpenStreetMap …";
+      try {
+        const o = await fragaOsm(text);
+        visa(o, o.length ? "" : `OpenStreetMap hittar inte heller ”${text.trim()}” i Sverige. Kontrollera stavningen.`);
+      } catch (e) {
+        console.error(e);
+        visa([], "Får inget svar från OpenStreetMap. Kontrollera uppkopplingen och försök igen.");
+      }
+    };
+    if (sjalv) {
+      b.firstChild.textContent = "Söker på OpenStreetMap …";
+      // Skriver man vidare byts knappen ut, och då blir det ingen fråga
+      setTimeout(() => { if (b.isConnected && b.offsetParent) b.click(); }, osmSvar.has(norm(text)) ? 0 : SKRIVPAUS);
+    }
+    return b;
+  }
+
   // ---------- Sök ----------
   function sok() {
     const q = norm($("sok").value), ruta = $("traffar");
     if (q.length < 2) { ruta.hidden = true; return; }
     const ord = q.split(" "), passar = (t) => ord.every((o) => t.includes(o));
     const rang = (t) => t === q ? 0 : t.startsWith(q) ? 1 : t.includes(" " + q) ? 2 : 3;
-    const o = orter.filter((x) => rang(x.sok) < 3).sort((a, b) => rang(a.sok) - rang(b.sok) || b.folk - a.folk).slice(0, 4);
+    const text = $("sok").value, o = hittaOrter(text, 5);
     const s = stallen.filter((x) => passar(x.sok)).sort((a, b) => rang(norm(a.namn)) - rang(norm(b.namn)) || a.avst - b.avst).slice(0, 20);
     const knapp = (rubrik, under, gor) => {
       const b = el("button", { type: "button" }, el("b", { textContent: rubrik }), el("span", { textContent: under }));
       b.onclick = () => { ruta.hidden = true; $("sok").value = ""; $("sok").blur(); gor(); };
       return b;
     };
+    const ortknapp = (x) => knapp("Nära " + x.namn, x.under, () => {
+      stoppaVakt();
+      const u = plats({ ...x, jag: false });
+      avslutaRutt();
+      minne.spara("ort", u);
+      flyttaTill(u, u.zoom || 11);
+    });
+    const stallknappar = () => s.map((x) => knapp(x.namn, `${beskriv(x)}, ${km(x.avst)}`, () => visa(x, true)));
+    // Finns varken orten eller ett ställe med det namnet i appen frågas OpenStreetMap utan att man trycker
+    const sjalv = q.length > 3 && !o.length && !s.some((x) => [x.namn, ...(x.andra_namn || [])].some((n) => rang(norm(n)) < 3));
+    const osm = osmKnapp(text, (svar, fel) => {
+      if ($("sok").value !== text || ruta.hidden) return; // man har hunnit göra något annat
+      ruta.replaceChildren(...svar.map(ortknapp), ...(fel ? [el("p", { textContent: fel })] : []), ...stallknappar());
+    }, sjalv);
     ruta.replaceChildren(
-      ...o.map((x) => knapp("Nära " + x.namn, "Ort i " + x.lan, () => {
-        stoppaVakt();
-        const u = { namn: x.namn, lat: x.lat, lon: x.lon };
-        avslutaRutt();
-        minne.spara("ort", u);
-        flyttaTill(u, 11);
-      })),
-      ...s.map((x) => knapp(x.namn, `${beskriv(x)}, ${km(x.avst)}`, () => visa(x, true))));
-    if (!ruta.children.length) ruta.append(el("p", { textContent: "Inga träffar. Prova en ort eller en del av namnet." }));
+      ...o.map(ortknapp),
+      ...(sjalv ? [osm] : []),
+      ...stallknappar(),
+      ...(q.length > 2 && !sjalv ? [osm] : []));
+    if (!sjalv && !o.length && !s.length) ruta.prepend(el("p", { textContent: "Inga träffar i appen." }));
     ruta.hidden = false;
   }
   $("sok").addEventListener("input", sok);
   $("sok").addEventListener("focus", sok);
   $("sok").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") $("traffar").querySelector("button")?.click();
+    if (e.key === "Enter") ($("traffar").querySelector("button:not(.osm)") || $("traffar").querySelector("button"))?.click();
     if (e.key === "Escape") $("traffar").hidden = true;
   });
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest("header")) $("traffar").hidden = true; });
@@ -373,13 +463,6 @@
   const val = { fran: null, till: null }; // valda orter i formuläret
   let vagnat = null;
 
-  const hittaOrter = (text, n) => {
-    const q = norm(text);
-    if (!q) return [];
-    const rang = (t) => t === q ? 0 : t.startsWith(q) ? 1 : 2;
-    return orter.filter((x) => x.sok.startsWith(q) || x.sok.includes(" " + q)).sort((a, b) => rang(a.sok) - rang(b.sok) || b.folk - a.folk).slice(0, n);
-  };
-  const plats = (x) => ({ namn: x.namn, lat: x.lat, lon: x.lon, ...(x.jag && { jag: true }) });
   const resaFel = (t) => { $("resa-fel").textContent = t || ""; $("resa-fel").hidden = !t; };
   const valj = (falt, x) => {
     val[falt] = plats(x);
@@ -387,14 +470,26 @@
     $(falt + "-forslag").replaceChildren();
     resaFel();
   };
+  const ortval = (falt, lista) => lista.map((x) => {
+    const b = el("button", { type: "button" }, x.namn + " ", el("small", { textContent: x.under }));
+    b.onclick = () => { valj(falt, x); if (falt === "fran") $("till").focus(); };
+    return b;
+  });
+  const osmForslag = (falt, sjalv) => {
+    const text = $(falt).value;
+    return osmKnapp(text, (svar, fel) => {
+      if ($(falt).value !== text) return;
+      $(falt + "-forslag").replaceChildren(...ortval(falt, svar));
+      resaFel(fel);
+    }, sjalv);
+  };
   for (const falt of ["fran", "till"]) {
     $(falt).addEventListener("input", () => {
       val[falt] = null;
-      const knappar = hittaOrter($(falt).value, 4).map((x) => {
-        const b = el("button", { type: "button" }, x.namn + " ", el("small", { textContent: x.lan }));
-        b.onclick = () => { valj(falt, x); if (falt === "fran") $("till").focus(); };
-        return b;
-      });
+      resaFel();
+      const knappar = ortval(falt, hittaOrter($(falt).value, 5));
+      const langd = norm($(falt).value).length;
+      if (langd > 2) knappar.push(osmForslag(falt, langd > 3 && !knappar.length));
       if (falt === "fran" && utgang.jag) {
         const b = el("button", { type: "button", textContent: "Min plats" });
         b.onclick = () => { valj("fran", utgang); $("till").focus(); };
@@ -444,7 +539,7 @@
     ritaMarkorer();
   }
   $("langs").onclick = () => {
-    if (rutt) { avslutaRutt(); karta.setView([utgang.lat, utgang.lon], 11); return ritaLista(); }
+    if (rutt) { avslutaRutt(); karta.setView([utgang.lat, utgang.lon], utgang.zoom || 11); return ritaLista(); }
     if (!stallen.length) return;
     valj("fran", utgang);
     $("resa").showModal();
@@ -455,8 +550,18 @@
     e.preventDefault();
     for (const falt of ["fran", "till"]) {
       if (val[falt]) continue;
-      const [x] = hittaOrter($(falt).value, 1);
-      if (!x) { resaFel(falt === "fran" ? "Skriv en ort att åka från." : "Skriv en ort att åka till."); return $(falt).focus(); }
+      const text = $(falt).value, q = norm(text), [x, y] = hittaOrter(text, 2);
+      if (!q) { resaFel(falt === "fran" ? "Skriv en ort att åka från." : "Skriv en ort att åka till."); return $(falt).focus(); }
+      if (!x) {
+        const b = osmForslag(falt);
+        $(falt + "-forslag").replaceChildren(b);
+        return b.click();
+      }
+      // Flera orter med samma namn, och ingen som är mycket större: låt den som reser välja
+      if (y && [x, y].every((o) => norm(o.namn) === q) && x.folk < 10 * y.folk + 50) {
+        $(falt + "-forslag").replaceChildren(...ortval(falt, hittaOrter(text, 5)), osmForslag(falt));
+        return resaFel(`Det finns flera orter som heter ${x.namn}. Välj en av dem.`);
+      }
       valj(falt, x);
     }
     if (avstand(val.fran, val.till) < 1) return resaFel("Start och mål är samma plats.");
@@ -493,7 +598,8 @@
   async function start() {
     try {
       const [s, o] = await Promise.all([hamta("data/stallen.json"), hamta("data/orter.json")]);
-      orter = o.map(([namn, lan, lat, lon, folk]) => ({ namn, lan, lat, lon, folk, sok: norm(namn) }));
+      orter = o.map(([namn, lan, lat, lon, folk]) => ({ namn, lan, lat, lon, folk: folk || 200, under: "Ort i " + lan, zoom: folk > 20000 ? 11 : 12, sok: norm(namn), i: norm(lan) }));
+      hamtaSmaorter().catch(console.error);
       stallen = s.map((x) => {
         const grupper = GRUPPER.filter((g) => g.taggar.some((t) => x.taggar.includes(t)));
         const grupp = GRUPPER.find((g) => g.taggar.includes(x.kategori));

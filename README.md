@@ -15,7 +15,8 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 | `data/fabodar.json` | fäbodar som tar emot besök, i samma format som `dalarna.json` |
 | `data/smaland.json` | handplockat urval för Småland, i samma format. `egen` betyder att stället är ett eget även om något annat ligger intill |
 | `data/dubbletter.json` | dubbletter som slås ihop för hand |
-| `data/orter.json`, `data/karta.json` | ortregister och inbyggd karta |
+| `data/orter.json`, `data/karta.json` | städer och större byar, och inbyggd karta |
+| `data/smaorter.json` | småbyar, stadsdelar, öar och kommuner, byggs av `verktyg/hamta_orter.py` |
 | `verktyg/` | skript som hämtar öppna data och bygger filerna i `data/` |
 | `vendor/` | Leaflet, Leaflet.markercluster och typsnittet Overpass |
 

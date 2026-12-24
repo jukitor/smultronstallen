@@ -34,13 +34,15 @@ const Rutt = (() => {
   }
 
   // Närmaste knutpunkt i varje sammanhängande nät
-  function narmaste(p) {
+  function narmaste(p, granse = NARMASTE) {
     const basta = new Map();
     for (let i = 0; i < lat.length; i++) {
       const d = km(p.lat, p.lon, lat[i], lon[i]);
-      if (d < NARMASTE && d < (basta.get(del[i])?.d ?? Infinity)) basta.set(del[i], { i, d });
+      if (d < granse && d < (basta.get(del[i])?.d ?? Infinity)) basta.set(del[i], { i, d });
     }
-    return basta;
+    // I fjällen kan det vara långt till en större väg: ta då den närmaste
+    if (basta.size || granse > NARMASTE) return basta;
+    return new Map([...narmaste(p, 100)].sort((x, y) => x[1].d - y[1].d).slice(0, 1));
   }
 
   function sok(start, mal) {
