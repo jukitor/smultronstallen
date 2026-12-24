@@ -93,14 +93,14 @@ dialog p{margin:10px 0}
 :root{body{font-size:16px;line-height:1.4}button{min-height:40px}input{font-size:16px}
 header{padding:4px 14px 9px}h1{font-size:21px}h1 svg{width:24px;height:24px}#sok,#nara{height:42px}
 #filter{padding:7px 14px;gap:7px}#listdel{padding:9px 14px max(24px,env(safe-area-inset-bottom))}h2{font-size:19px}.rubrikrad h2{padding-top:10px}
-#lista button{padding:7px 0;gap:11px;grid-template-columns:36px minmax(0,1fr) auto}#lista .marke{width:34px;height:34px}#lista .marke svg{width:20px;height:20px}#lista .marke i svg{width:11px;height:11px}
+#lista button{padding:10px 0;gap:11px;grid-template-columns:36px minmax(0,1fr) auto}#lista .marke{width:34px;height:34px}#lista .marke svg{width:20px;height:20px}#lista .marke i svg{width:11px;height:11px}
 #lista small,.liten,#traffar span,#bredd span{font-size:14px}#traffar button{padding:7px 14px}
 dialog{padding:16px 16px max(20px,env(safe-area-inset-bottom))}dialog h2{font-size:23px}dialog p{margin:8px 0}.knappar a,.mina button,#tathet span{min-height:46px}}
 [data-tathet="2"],[data-tathet="3"]{body{font-size:15px;line-height:1.35}button{min-height:36px}input{font-size:16px}
 header{padding:2px 12px 7px}h1{font-size:19px}h1 svg{width:21px;height:21px}#sok,#nara{height:38px}
 #filter{padding:5px 12px;gap:6px}#filter button{padding-inline:7px 10px;gap:5px}#filter svg{width:17px;height:17px}
 #listdel{padding:5px 12px max(20px,env(safe-area-inset-bottom))}h2{font-size:17px}.rubrikrad{margin-bottom:2px}.rubrikrad h2{padding-top:9px}
-#lista button{padding:4px 0;gap:10px;grid-template-columns:30px minmax(0,1fr) auto}#lista b{line-height:1.2}#lista small{display:block;line-height:1.25}
+#lista button{padding:7px 0;gap:10px;grid-template-columns:30px minmax(0,1fr) auto}#lista b{line-height:1.2}#lista small{display:block;line-height:1.25}
 #lista .marke{width:28px;height:28px;border-radius:6px}#lista .marke svg{width:17px;height:17px}#lista .marke i{width:17px;height:17px;right:-7px;top:-7px}#lista .marke i svg{width:9px;height:9px}
 #lista small,.liten,#traffar span,#bredd span{font-size:13px}#traffar button{padding:5px 12px}
 dialog{padding:12px 14px max(16px,env(safe-area-inset-bottom))}dialog h2{font-size:20px}dialog p{margin:6px 0}.stang{right:6px;top:4px}
@@ -109,7 +109,7 @@ dialog{padding:12px 14px max(16px,env(safe-area-inset-bottom))}dialog h2{font-si
 header{padding:0 10px 6px}h1{font-size:17px}h1 svg{width:19px;height:19px}#sok,#nara{height:34px}#inst-knapp svg{width:21px;height:21px}
 #filter{padding:4px 10px;gap:5px}#filter button{border-width:1px;padding-inline:6px 8px;gap:4px}#filter svg{width:15px;height:15px}
 main{grid-template-rows:38% minmax(0,1fr)}#listdel{padding:3px 10px max(16px,env(safe-area-inset-bottom))}h2{font-size:15px}.rubrikrad{margin-bottom:0}.rubrikrad h2{padding-top:8px}#langs{padding-inline:10px}
-#lista button{padding:2px 0;gap:8px;grid-template-columns:26px minmax(0,1fr) auto}#lista b,#lista small{line-height:1.15}
+#lista button{padding:5px 0;gap:8px;grid-template-columns:26px minmax(0,1fr) auto}#lista b,#lista small{line-height:1.15}
 #lista .marke{width:24px;height:24px;border-width:1px}#lista .marke svg{width:15px;height:15px}#lista .marke i{width:14px;height:14px;right:-6px;top:-5px;border-width:1px}#lista .marke i svg{width:8px;height:8px}
 #lista small,.liten,#traffar span,#bredd span{font-size:12px}#traffar button{padding:3px 10px}
 dialog{padding:9px 12px max(12px,env(safe-area-inset-bottom))}dialog h2{font-size:18px}dialog p{margin:4px 0}.stang{top:1px;font-size:26px}
