@@ -110,6 +110,18 @@ Osäkert, att kontrollera våren 2027:
 - Inte med, eftersom läget saknas eller är osäkert: Antikt & Design i Kämpinge, Kullalamm, Köksträdgården i Hällestad, Bondekockens bod och Anne-Britts kuriosa.
 - Läses inte automatiskt: visittrelleborg.se har robotkontroll och ilandskrona.se kräver tio minuter mellan sidorna.
 
+### Västmanland, 24 december 2026
+
+`data/vastmanland.json` täcker landskapet, alltså även Nora, Lindesberg och Kopparberg i Örebro län. 140 ställen är nya och 50 fanns men fick bättre uppgifter. Källorna är ungefär 330 sidor på visitvasteras.se, visithallstahammar.se, fagersta.se, surahammar.se, visitkopparberg.se, visitlindesberg.se, visitnora.se och turistsidorna för Köping, Arboga och Kungsör, som alla tillåter automatisk läsning i robots.txt. Salas ställen kommer från silvergruvans sida och kommunens cykelfolder från 2023. Bort valdes boende, kedjor, vanliga restauranger och stora second hand-butiker.
+
+Osäkert, att kontrollera våren 2027:
+
+- De flesta sidorna saknar läge. Lägena kommer därför från Overture och OpenStreetMap. Ungefärliga lägen: Ida's cookies i Kolsva, Litero gårdsbutik, Limnäs gård, Sädesmagasinet i Högfors och Abramsgården. De ligger mitt i byn, inte vid huset.
+- Kyrkcaféer: svenskakyrkan.se svarade 403. Irsta, Hubbostugan, Karbenning, Norrby, Kristina kyrka och Möklinta bygger på sökträffar, och läget är kyrkans. Årtalet för Salas schema framgick inte. Köping, Arboga, Kungsör, Fagersta och Bergslagen är inte klara.
+- Salas cykelfolder är från 2023. Sofielunds café och Fläckebo hembygdsgård och orgelmuseum behöver kontrolleras. Nässelbo bygdemuseum i foldern är troligen samma som Möklinta traktor- och nostalgimuseum, men lägena skiljer 11 km. Vi har kvar läget från Wikidata.
+- Inte med, eftersom läget saknas: hembygdsgården Torpet i Kolsva, Söderhammar i Ramnäs, kyrkans café på Skälby gård i Västerås, Lasses Loppis i Nora och Sörgårdens Lisselbruk.
+- Norberg, Sala och Skinnskatteberg är tunna. visitnorberg.se och destinationsala.se är inte tillåtna i miljöns nätverk, och skinnskatteberg.se gick inte att nå. ekomuseum.se har robotkontroll och läses inte.
+
 ### Gästrikland, 24 december 2026
 
 `data/gastrikland.json` har 80 nya ställen och 32 som fanns men fick bättre uppgifter. Nästan allt kommer från ungefär 190 sidor på visitgavle.se, som täcker Gävle, Sandviken, Ockelbo och Hofors och tillåter automatisk läsning i robots.txt. Axmar bruk kommer från Länsstyrelsen Gävleborg. Bort valdes boende, klädbutiker, vanliga restauranger och naturområden.

@@ -211,7 +211,7 @@ def automatiskt_urval():
 
 
 # Handplockade listor. Ordningen spelar roll: en senare lista kan förbättra ställen ur en tidigare
-LISTOR = ("dalarna", "fabodar", "smaland", "stockholm_malmo", "turistsidor", "skaraborg", "oland", "halsingland", "skane", "gastrikland")
+LISTOR = ("dalarna", "fabodar", "smaland", "stockholm_malmo", "turistsidor", "skaraborg", "oland", "halsingland", "skane", "gastrikland", "vastmanland")
 AUTO = os.path.join(UT, "automatiskt.json")
 if RA:
     res = automatiskt_urval()

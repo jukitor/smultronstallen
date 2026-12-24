@@ -83,5 +83,10 @@
  {"namn": "J.A. Jonssons traktormuseum", "behall": "0fec4b9805", "ta_bort": "7227c16f99"},
  {"namn": "Våffelstugan Lofsdalen", "behall": "2f46d5e962", "ta_bort": "297d4ddc91"},
  {"namn": "Karls i Bondarv", "behall": "682865e4aa", "ta_bort": "b00c05a76e"},
-{"namn": "Järnvägsmuseet", "behall": "4099b719ba", "ta_bort": "02f64de11c"}
+{"namn": "Järnvägsmuseet", "behall": "4099b719ba", "ta_bort": "02f64de11c"},
+ {"namn": "Västmanlands läns museum", "behall": "c8bcb0f913", "ta_bort": "ae4a88850f"},
+ {"namn": "Nora Järnvägsmuseum & Veteranjärnväg", "behall": "c956f5274b", "ta_bort": "0bfc899dde"},
+ {"namn": "Pershyttan", "behall": "ee46b1225a", "ta_bort": "22b26455e4"},
+ {"namn": "Industriarvet Västerås", "behall": "99499eadab", "ta_bort": "b95857e9ec"},
+ {"namn": "Västanfors hembygdsgård", "behall": "856a204978", "ta_bort": "c07b39510a"}
 ]

@@ -19,7 +19,7 @@ AGENT = "smultronstallen-datainsamling/0.1"
 # Stänger en sida ute någon av de här så läser vi den inte, även om vårt eget namn inte står där
 ROBOTAR = [AGENT, "ClaudeBot", "Claude-User", "anthropic-ai"]
 # Webbplatser som inte vill bli lästa av AI eller som har robotkontroll. Tillåtelse ska vara skriftlig innan någon tas bort härifrån
-SPARRADE = {"hembygd.se", "naturkartan.se", "visitsmaland.se", "visitskane.com", "visittrelleborg.se", "gavle.se", "jarvso.se", "roslagen.se", "destinationhalsingland.se"}
+SPARRADE = {"hembygd.se", "naturkartan.se", "visitsmaland.se", "visitskane.com", "visittrelleborg.se", "gavle.se", "jarvso.se", "roslagen.se", "destinationhalsingland.se", "ekomuseum.se"}
 VAKT = re.compile(r"one moment, please|just a moment|checking your browser|enable javascript and cookies|captcha-delivery|verify you are human", re.I)
 TAGGAR = set("hembygdsgard kyrkcafe sommarcafe tradgardscafe gardscafe slott_bruk_kvarn vaffelstuga bageri gardsbutik lanthandel loppis "
              "kaffestuga konditori hantverk museum fabod".split())
@@ -58,7 +58,7 @@ def ruta(s):
 
 def befintliga(r, monster="."):
     s, v, n, o = ruta(r)
-    t = [d for d in stallen() if s <= d["lat"] <= n and v <= d["lon"] <= o and re.search(monster, d["namn"] + " " + d.get("ort", ""), re.I)]
+    t = [d for d in stallen() if s <= d["lat"] <= n and v <= d["lon"] <= o and re.search(monster, d["namn"] + " " + (d.get("ort") or ""), re.I)]
     print("id|namn|lat|lon|taggar|ort|O=egen text, G=guidelänk, W=egen webb, K=ändras i kontrollerat.json")
     K = kontrollerade()
     for d in sorted(t, key=lambda d: -d["lat"]):

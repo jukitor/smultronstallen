@@ -127,5 +127,9 @@
  {"par": ["95645db252", "9fe190b267"], "namn": "Trelleborgen / Trelleborgs Museum"},
  {"par": ["0821e67309", "93c635d256"], "namn": "Vagnmuseet i Högbo / Högbo bruk"},
  {"par": ["0873fe2cd4", "b1661a9eaf"], "namn": "Järbo hembygdsgård / Järbo Lanthandel"},
- {"par": ["0169c16e4e", "0873fe2cd4"], "namn": "Järbo Gårdsbutik / Järbo hembygdsgård"}
+ {"par": ["0169c16e4e", "0873fe2cd4"], "namn": "Järbo Gårdsbutik / Järbo hembygdsgård"},
+ {"par": ["277295e552", "a723df8300"], "namn": "Strömsholms slott / Strömsholms Slottscafe"},
+ {"par": ["676e230179", "9dbaa95749"], "namn": "Noraglasskiosken / Selma G"},
+ {"par": ["1e34d0b563", "ee46b1225a"], "namn": "Göthlinska gården / Gamla Pershyttan bergsmansby"},
+ {"par": ["181c4fbbd3", "2912770abb"], "namn": "Sommarcafé vid Kristina kyrka / Sommarcafé i Klockargården, Norrby"}
 ]
