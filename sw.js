@@ -1,7 +1,7 @@
 // Sparar appen och databasen i telefonen, så att de fungerar utan täckning.
 // Kartbilder från OpenStreetMap sparas inte.
-const CACHE = "smultron-v3";
-const FILER = ["./", "app.css", "app.js", "manifest.webmanifest", "data/stallen.json", "data/orter.json", "data/karta.json",
+const CACHE = "smultron-v4";
+const FILER = ["./", "app.css", "app.js", "rutt.js", "manifest.webmanifest", "data/stallen.json", "data/orter.json", "data/karta.json", "data/vagnat.json",
   "vendor/leaflet.js", "vendor/leaflet.css", "vendor/leaflet.markercluster.js", "vendor/MarkerCluster.css",
   "vendor/overpass-latin-400-normal.woff2", "vendor/overpass-latin-700-normal.woff2", "ikoner/ikon-192.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILER)).then(() => self.skipWaiting())));

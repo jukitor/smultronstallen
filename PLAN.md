@@ -48,7 +48,7 @@ Tio ställen har uppgifter lästa på ställets egen sida. Kvar att kontrollera 
 
 1. **Första appen (klar):** nära mig, sök, filter, karta och ställets sida, med dagens databas.
 2. **Bättre data:** kyrkcaféer (Svenska kyrkans öppna data undersöks först), servering och säsong, ett landskap i taget. Varje uppgift får källa och kontrolldatum.
-3. **Bilturen:** längs vägen, favoriter, offline.
+3. **Bilturen:** längs vägen (klar), favoriter. Vägen räknas ut i telefonen med `data/vagnat.json`, så varken start eller mål skickas till någon tjänst.
 4. **Bidrag:** tipsa om ett ställe eller rätta en uppgift.
 
 ## Licenser
@@ -62,4 +62,6 @@ pip install pyarrow duckdb shapely
 python3 verktyg/hamta.py /tmp/radata
 python3 verktyg/bygg_databas.py /tmp/radata
 python3 verktyg/hamta_karta.py        # karta och ortregister, behövs sällan
+python3 verktyg/hamta_vagnat.py       # vägnät för Längs vägen, behövs sällan
+node verktyg/testa_rutt.js            # jämför med kända köravstånd
 ```

@@ -34,6 +34,8 @@
   const km = (d) => d < 1 ? Math.max(50, Math.round(d * 20) * 50) + " m" : d < 10 ? d.toFixed(1).replace(".", ",") + " km" : Math.round(d) + " km";
 
   let stallen = [], orter = [], antal = SIDA, vakt = null, vald = null, folj = false;
+  let rutt = null; // { fran, till, punkter, km } när Längs vägen är på
+  let bredd = minne.las("bredd") || 5;
   let utgang = minne.las("ort") || STARTORT; // { namn, lat, lon, jag }
   const sparade = minne.las("filter");
   const aktiva = new Set(Array.isArray(sparade) ? sparade : GRUPPER.filter((g) => g.pa).map((g) => g.id));
@@ -101,18 +103,30 @@
   karta.on("dragstart", () => { folj = false; });
 
   // ---------- Lista ----------
-  const synliga = () => stallen.filter((s) => s.grupper.some((g) => aktiva.has(g)));
+  const synliga = () => stallen.filter((s) => s.grupper.some((g) => aktiva.has(g)) && (!rutt || s.langs.fran <= bredd));
   const beskriv = (s) => [s.typ, s.ort].filter(Boolean).join(", ");
 
   function ritaLista() {
     if (!stallen.length) return;
     for (const s of stallen) s.avst = avstand(utgang, s);
-    const v = synliga().sort((a, b) => a.avst - b.avst);
-    $("rubrik").textContent = !v.length ? "Inga kategorier valda" : utgang.jag ? "Nära dig" : `Nära ${utgang.namn}`;
-    $("lista").replaceChildren(...v.slice(0, antal).map((s) => {
+    let v = synliga(), har = 0;
+    if (rutt) {
+      // Under färd räknas avståndet härifrån, och passerade ställen försvinner
+      const jag = utgang.jag && Rutt.langs(rutt, utgang);
+      if (jag && jag.fran < 10) har = jag.efter;
+      v = v.filter((s) => s.langs.efter >= har - 1).sort((a, b) => a.langs.efter - b.langs.efter);
+      $("rubrik").textContent = `${rutt.fran.jag ? "Härifrån" : rutt.fran.namn} till ${rutt.till.namn}, ${Math.round(rutt.km - har)}\u00a0km${har ? " kvar" : ""}`;
+    } else {
+      v.sort((a, b) => a.avst - b.avst);
+      $("rubrik").textContent = !v.length ? "Inga kategorier valda" : utgang.jag ? "Nära dig" : `Nära ${utgang.namn}`;
+    }
+    $("langs").textContent = rutt ? "Avsluta" : "Längs vägen";
+    $("bredd").hidden = !rutt;
+    if (rutt && !v.length) $("lista").replaceChildren(el("li", { textContent: "Inga ställen så nära vägen. Välj ett större avstånd eller fler kategorier." }));
+    else    $("lista").replaceChildren(...v.slice(0, antal).map((s) => {
       const m = el("span", { className: "marke" });
       m.innerHTML = glyf(s.grupp.id);
-      const b = el("button", { type: "button" }, m, el("span", {}, el("b", { textContent: s.namn }), el("small", { textContent: beskriv(s) + (s.oppet?.tider.length ? ", tider finns" : "") })), el("span", { className: "avst", textContent: km(s.avst) }));
+      const b = el("button", { type: "button" }, m, el("span", {}, el("b", { textContent: s.namn }), el("small", { textContent: beskriv(s) + (s.oppet?.tider.length ? ", tider finns" : "") + (rutt ? `, ${km(s.langs.fran)} från vägen` : "") })), el("span", { className: "avst", textContent: rutt ? `om ${km(Math.max(0, s.langs.efter - har))}` : km(s.avst) }));
       b.onclick = () => visa(s, true);
       return el("li", {}, b);
     }));
@@ -151,6 +165,7 @@
     const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent), mal = `${s.lat},${s.lon}`;
     const knappar = el("div", { className: "knappar" },
       lank(apple ? `https://maps.apple.com/?daddr=${mal}&dirflg=d` : `https://www.google.com/maps/dir/?api=1&destination=${mal}&travelmode=driving`, "Vägbeskrivning", true));
+    if (rutt) knappar.append(lank(`https://www.google.com/maps/dir/?api=1&destination=${rutt.till.lat},${rutt.till.lon}&waypoints=${mal}&travelmode=driving`, `Kör via hit till ${rutt.till.namn}`));
     if (apple) knappar.append(lank(`https://www.google.com/maps/dir/?api=1&destination=${mal}&travelmode=driving`, "Vägbeskrivning i Google Maps"));
     if (webb(s.webb)) knappar.append(lank(webb(s.webb), "Webbplats"));
     if (webb(s.social)) knappar.append(lank(webb(s.social), "Facebook eller annan sida"));
@@ -160,7 +175,7 @@
     m.innerHTML = glyf(s.grupp.id);
     $("stalle").replaceChildren(stang, el("h2", { id: "s-namn", textContent: s.namn }),
       el("p", { className: "kat" }, m, el("span", { textContent: beskriv(s) })),
-      el("p", { textContent: `${km(avstand(utgang, s))} från ${utgang.jag ? "dig" : utgang.namn}, fågelvägen.` + (!s.servering ? "" : s.oppet ? " Har servering." : " Har troligen servering.") }));
+      el("p", { textContent: (rutt ? `Ungefär ${km(s.langs.fran)} från vägen mellan ${rutt.fran.jag ? "din start" : rutt.fran.namn} och ${rutt.till.namn}.` : `${km(avstand(utgang, s))} från ${utgang.jag ? "dig" : utgang.namn}, fågelvägen.`) + (!s.servering ? "" : s.oppet ? " Har servering." : " Har troligen servering.") }));
     if (s.andra_namn) $("stalle").append(el("p", { className: "liten", textContent: "Kallas även: " + s.andra_namn.join(", ") }));
     const o = s.oppet;
     if (o?.om) $("stalle").append(el("p", { textContent: o.om }));
@@ -205,7 +220,7 @@
       const ny = { namn: "dig", lat: p.coords.latitude, lon: p.coords.longitude, jag: true };
       $("nara").removeAttribute("aria-busy");
       minne.spara("position", true);
-      if (!utgang.jag) return flyttaTill(ny, 11);
+      if (!utgang.jag) return flyttaTill(ny, rutt ? 0 : 11);
       harMarkor.setLatLng([ny.lat, ny.lon]);
       if (avstand(utgang, ny) < 0.2) return;
       utgang = ny;
@@ -238,6 +253,7 @@
       ...o.map((x) => knapp("Nära " + x.namn, "Ort i " + x.lan, () => {
         stoppaVakt();
         const u = { namn: x.namn, lat: x.lat, lon: x.lon };
+        avslutaRutt();
         minne.spara("ort", u);
         flyttaTill(u, 11);
       })),
@@ -252,6 +268,122 @@
     if (e.key === "Escape") $("traffar").hidden = true;
   });
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest("header")) $("traffar").hidden = true; });
+
+  // ---------- Längs vägen ----------
+  const ruttlager = L.layerGroup().addTo(karta);
+  const val = { fran: null, till: null }; // valda orter i formuläret
+  let vagnat = null;
+
+  const hittaOrter = (text, n) => {
+    const q = norm(text);
+    if (!q) return [];
+    const rang = (t) => t === q ? 0 : t.startsWith(q) ? 1 : 2;
+    return orter.filter((x) => x.sok.startsWith(q) || x.sok.includes(" " + q)).sort((a, b) => rang(a.sok) - rang(b.sok) || b.folk - a.folk).slice(0, n);
+  };
+  const plats = (x) => ({ namn: x.namn, lat: x.lat, lon: x.lon, ...(x.jag && { jag: true }) });
+  const resaFel = (t) => { $("resa-fel").textContent = t || ""; $("resa-fel").hidden = !t; };
+  const valj = (falt, x) => {
+    val[falt] = plats(x);
+    $(falt).value = x.jag ? "Min plats" : x.namn;
+    $(falt + "-forslag").replaceChildren();
+    resaFel();
+  };
+  for (const falt of ["fran", "till"]) {
+    $(falt).addEventListener("input", () => {
+      val[falt] = null;
+      const knappar = hittaOrter($(falt).value, 4).map((x) => {
+        const b = el("button", { type: "button" }, x.namn + " ", el("small", { textContent: x.lan }));
+        b.onclick = () => { valj(falt, x); if (falt === "fran") $("till").focus(); };
+        return b;
+      });
+      if (falt === "fran" && utgang.jag) {
+        const b = el("button", { type: "button", textContent: "Min plats" });
+        b.onclick = () => { valj("fran", utgang); $("till").focus(); };
+        knappar.unshift(b);
+      }
+      $(falt + "-forslag").replaceChildren(...knappar);
+    });
+    $(falt).addEventListener("focus", () => $(falt).select());
+  }
+
+  function ritaRutt() {
+    ruttlager.clearLayers();
+    if (!rutt) return;
+    const l = rutt.punkter.map((p) => [p[0], p[1]]);
+    L.polyline(l, { color: "#fff", weight: 9, opacity: 0.9, interactive: false }).addTo(ruttlager);
+    const linje = L.polyline(l, { color: "#c4152f", weight: 5, interactive: false }).addTo(ruttlager);
+    L.marker([rutt.till.lat, rutt.till.lon], { interactive: false, keyboard: false, zIndexOffset: 900, icon: L.divIcon({ className: "har ort", iconSize: [18, 18] }) }).addTo(ruttlager);
+    folj = false;
+    karta.fitBounds(linje.getBounds(), { padding: [24, 24] });
+  }
+  async function startaRutt(fran, till) {
+    if (!vagnat) {
+      vagnat = hamta("data/vagnat.json").then(Rutt.ladda);
+      vagnat.catch(() => { vagnat = null; });
+    }
+    await vagnat;
+    const ny = Rutt.rakna(fran, till);
+    if (!ny) return false;
+    for (const s of stallen) s.langs = Rutt.langs(ny, s);
+    rutt = { ...ny, fran, till };
+    minne.spara("rutt", { fran, till });
+    if (!fran.jag) { stoppaVakt(); utgang = fran; harMarkor.setLatLng([fran.lat, fran.lon]).setIcon(L.divIcon({ className: "har ort", iconSize: [18, 18] })).addTo(karta); }
+    antal = SIDA;
+    besked();
+    ritaRutt();
+    ritaLista();
+    ritaMarkorer();
+    $("listdel").scrollTop = 0;
+    return true;
+  }
+  function avslutaRutt() {
+    if (!rutt) return;
+    rutt = null;
+    minne.spara("rutt", null);
+    antal = SIDA;
+    ritaRutt();
+    ritaMarkorer();
+  }
+  $("langs").onclick = () => {
+    if (rutt) { avslutaRutt(); karta.setView([utgang.lat, utgang.lon], 11); return ritaLista(); }
+    if (!stallen.length) return;
+    valj("fran", utgang);
+    $("resa").showModal();
+    $("till").focus();
+  };
+  $("resa").querySelector(".stang").onclick = () => $("resa").close();
+  $("resa-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    for (const falt of ["fran", "till"]) {
+      if (val[falt]) continue;
+      const [x] = hittaOrter($(falt).value, 1);
+      if (!x) { resaFel(falt === "fran" ? "Skriv en ort att åka från." : "Skriv en ort att åka till."); return $(falt).focus(); }
+      valj(falt, x);
+    }
+    if (avstand(val.fran, val.till) < 1) return resaFel("Start och mål är samma plats.");
+    $("resa-visa").disabled = true;
+    try {
+      if (await startaRutt(val.fran, val.till)) $("resa").close();
+      else resaFel(`Hittar ingen bilväg mellan ${val.fran.jag ? "din plats" : val.fran.namn} och ${val.till.namn}. Färjor ingår inte, så välj till exempel hamnen som mål.`);
+    } catch (fel) {
+      console.error(fel);
+      resaFel("Kunde inte hämta vägarna. Kontrollera uppkopplingen och försök igen.");
+    }
+    $("resa-visa").disabled = false;
+  });
+  $("bredd").append(el("span", { textContent: "Från vägen" }), ...[2, 5, 10, 20].map((n) => {
+    const b = el("button", { type: "button", textContent: n + "\u00a0km" });
+    b.setAttribute("aria-pressed", n === bredd);
+    b.onclick = () => {
+      bredd = n;
+      minne.spara("bredd", n);
+      for (const k of $("bredd").querySelectorAll("button")) k.setAttribute("aria-pressed", k === b);
+      antal = SIDA;
+      ritaLista();
+      ritaMarkorer();
+    };
+    return b;
+  }));
 
   // ---------- Start ----------
   async function hamta(url) {
@@ -281,7 +413,9 @@
     ritaMarkorer();
     ritaOrter();
     ritaBotten().catch(console.error);
-    if (minne.las("position")) naraMig();
+    const resa = minne.las("rutt");
+    if (resa) await startaRutt(resa.fran, resa.till).catch(console.error);
+    if (minne.las("position") && (!resa || resa.fran.jag)) naraMig();
   }
   start();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { /* saknas i förhandsvisning */ });

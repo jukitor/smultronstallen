@@ -69,3 +69,10 @@ dialog p{margin:10px 0}
 @media(max-height:480px) and (min-width:560px){main{grid-template:minmax(0,1fr)/minmax(280px,45%) minmax(0,1fr)}#listdel{order:-1}h1{font-size:20px}.tyst{min-height:32px}header{padding-block:4px 8px}#filter{padding-block:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .tider{border:2px solid var(--linje);border-radius:8px;padding:10px 12px;margin:12px 0}.tider ul{margin:4px 0 0;padding-left:20px}
+.rubrikrad{align-items:flex-start;margin-bottom:6px}.rubrikrad h2{margin:0;padding-top:11px;overflow-wrap:anywhere}
+#langs{flex:none;border:2px solid var(--skylt);background:var(--skylt);color:#fff;font-weight:700;padding:2px 14px 0}
+#bredd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 8px}#bredd span{color:var(--svag);font-size:15px;margin-right:4px}
+#bredd button{background:none;border:2px solid var(--linje);padding:2px 8px 0}#bredd button[aria-pressed=true]{background:var(--skylt);border-color:var(--skylt);color:#fff;font-weight:700}
+#resa label{display:block;font-weight:700;margin:12px 0 4px}#resa input{width:100%;height:48px;border:2px solid var(--linje);border-radius:8px;padding:2px 12px 0;background:var(--bg)}
+.forslag{display:flex;flex-wrap:wrap;gap:6px}.forslag button{background:none;border:2px solid var(--linje);padding:4px 12px;margin-top:6px;text-align:left}.forslag small{color:var(--svag);font-size:14px}
+#resa-visa{width:100%;min-height:50px;margin-top:18px;background:var(--bar);color:#fff;font-weight:700}#resa-fel{border:2px solid var(--bar);border-radius:8px;padding:10px 12px}

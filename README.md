@@ -7,6 +7,7 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 | Fil | Innehåll |
 |---|---|
 | `index.html`, `app.css`, `app.js` | appen |
+| `rutt.js`, `data/vagnat.json` | ruttberäkning i telefonen och vägnätet den använder |
 | `sw.js` | gör att appen fungerar utan täckning. Höj `CACHE` om fillistan ändras |
 | `data/stallen.json` | ställena som visas |
 | `data/kontrollerat.json` | uppgifter lästa på ställets egen sida, med källa och datum. Redigeras för hand |
