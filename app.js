@@ -252,7 +252,8 @@
     if (rutt) knappar.append(lank(`https://www.google.com/maps/dir/?api=1&destination=${rutt.till.lat},${rutt.till.lon}&waypoints=${mal}&travelmode=driving`, `Kör via hit till ${rutt.till.namn}`));
     if (apple) knappar.append(lank(`https://www.google.com/maps/dir/?api=1&destination=${mal}&travelmode=driving`, "Vägbeskrivning i Google Maps"));
     if (webb(s.social)) knappar.append(lank(webb(s.social), "Facebook eller annan sida"));
-    if (webb(s.guide)) knappar.append(lank(webb(s.guide), "Läs mer hos Visit Dalarna"));
+    if (webb(s.guide)) knappar.append(lank(webb(s.guide), "Läs mer " + ({ "www.visitdalarna.se": "hos Visit Dalarna", "sv.wikipedia.org": "på Wikipedia", "fabod.se": "i fäbodbrukarnas lista" }[new URL(s.guide).hostname] || "")));
+    if (!webb(s.webb)) knappar.append(lank("https://www.google.com/search?q=" + encodeURIComponent(s.namn + " " + (s.ort || "")), "Sök efter en webbplats"));
     const stang = el("button", { className: "stang", type: "button", textContent: "×", ariaLabel: "Stäng" });
     stang.onclick = () => $("stalle").close();
     const m = el("span", { className: "marke" });

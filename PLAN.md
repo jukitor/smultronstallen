@@ -46,9 +46,16 @@ Tio ställen har uppgifter lästa på ställets egen sida. Kvar att kontrollera 
 
 ### Dalarna, 24 december 2026
 
-`data/dalarna.json` är ett handplockat urval av ungefär 220 ställen: hembygdsgårdar, fäbodar, museer och bruk, hantverk, konditorier och kaffestugor. Namn, läge och länkar kommer från Visit Dalarnas sidor, beskrivningarna är egna. Länkarna till ställenas egna sidor är inte provade. Webbadressen är viktigast. Öppettider läggs bara in när de är lätta att få tag på, eftersom de snabbt blir gamla. Kategorierna fäbod, museum, hantverk, konditori och kaffestuga finns än så länge bara i Dalarna.
+`data/dalarna.json` är ett handplockat urval av ungefär 220 ställen: hembygdsgårdar, fäbodar, museer och bruk, hantverk, konditorier och kaffestugor. Namn, läge och länkar kommer från Visit Dalarnas sidor, beskrivningarna är egna. Länkarna till ställenas egna sidor är inte provade. Webbadressen är viktigast. Öppettider läggs bara in när de är lätta att få tag på, eftersom de snabbt blir gamla.
 
 Kontrollera våren 2027: kyrkcaféerna i Falun, Mora, Avesta och Djurås, och Skräddar-Djurberga fäbod, där uppgifterna om servering går isär.
+
+### Hela landet, 24 december 2026
+
+- **Museer:** Wikidata (främst arbetslivsmuseer) och Overture. Konstmuseer, konsthallar, naturum och Skansens hus är borttagna. Ungefär 40 procent saknar länk, och där visar appen en sökknapp.
+- **Hantverk och konditorier:** Overture, bara med egen webbadress. Konditorier i städer med över 50 000 invånare är borttagna. Urvalet är automatiskt och kan innehålla vanliga konditorier utan nostalgi.
+- **Fäbodar:** `data/fabodar.json`, från listan hos Förbundet Svensk Fäbodkultur och utmarksbruk samt Wikipedia. Inga kontaktpersoner är sparade.
+
 
 ## Steg
 

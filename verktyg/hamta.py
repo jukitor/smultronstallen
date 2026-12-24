@@ -16,6 +16,12 @@ SPARQL = """SELECT ?i ?iLabel ?c ?w ?tLabel WHERE { ?i wdt:P17 wd:Q34; rdfs:labe
  OPTIONAL{?i wdt:P856 ?w} OPTIONAL{?i wdt:P31 ?t}
  SERVICE wikibase:label{bd:serviceParam wikibase:language "sv,en".} }"""
 
+MUSEER = """SELECT ?i (SAMPLE(?l) AS ?namn) (SAMPLE(?p) AS ?c) (SAMPLE(?ww) AS ?w) (SAMPLE(?a) AS ?wp) (SAMPLE(?d) AS ?om)
+ (GROUP_CONCAT(DISTINCT ?tl;separator="|") AS ?typer) WHERE { ?i wdt:P17 wd:Q34; wdt:P625 ?p; wdt:P31 ?t; rdfs:label ?l. ?t wdt:P279* wd:Q33506.
+ FILTER(LANG(?l)="sv") OPTIONAL{?t rdfs:label ?tl FILTER(LANG(?tl)="sv")} OPTIONAL{?i wdt:P856 ?ww}
+ OPTIONAL{?a schema:about ?i; schema:isPartOf <https://sv.wikipedia.org/>} OPTIONAL{?i schema:description ?d FILTER(LANG(?d)="sv")}
+ FILTER NOT EXISTS{?i wdt:P576 ?x} FILTER NOT EXISTS{?i wdt:P3999 ?y} } GROUP BY ?i"""
+
 os.makedirs(UT, exist_ok=True)
 s3 = {"anonymous": True, "region": "us-west-2"}
 if os.environ.get("HTTPS_PROXY"):
@@ -34,8 +40,9 @@ for tema, typ in (("places", "place"), ("buildings", "building"), ("base", "land
     pq.write_table(t, os.path.join(UT, typ + ".parquet"))
     print(typ, t.num_rows)
 
-r = urllib.request.Request("https://query.wikidata.org/sparql", data=urllib.parse.urlencode({"query": SPARQL}).encode(),
-    headers={"Accept": "application/sparql-results+json", "User-Agent": "smultronstallen-datainsamling/0.1"})
-wd = json.load(urllib.request.urlopen(r, timeout=90))
-json.dump(wd, open(os.path.join(UT, "wikidata.json"), "w"))
-print("wikidata", len(wd["results"]["bindings"]))
+for fil, fraga in (("wikidata", SPARQL), ("museer", MUSEER)):
+    r = urllib.request.Request("https://query.wikidata.org/sparql", data=urllib.parse.urlencode({"query": fraga}).encode(),
+        headers={"Accept": "application/sparql-results+json", "User-Agent": "smultronstallen-datainsamling/0.1"})
+    wd = json.load(urllib.request.urlopen(r, timeout=90))
+    json.dump(wd, open(os.path.join(UT, fil + ".json"), "w"))
+    print(fil, len(wd["results"]["bindings"]))

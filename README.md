@@ -12,6 +12,8 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 | `data/stallen.json` | ställena som visas |
 | `data/kontrollerat.json` | uppgifter lästa på ställets egen sida, med källa och datum. Redigeras för hand |
 | `data/dalarna.json` | handplockat urval för Dalarna: namn, sort, webbadress och egen kort beskrivning |
+| `data/fabodar.json` | fäbodar som tar emot besök, i samma format som `dalarna.json` |
+| `data/dubbletter.json` | dubbletter som slås ihop för hand |
 | `data/orter.json`, `data/karta.json` | ortregister och inbyggd karta |
 | `verktyg/` | skript som hämtar öppna data och bygger filerna i `data/` |
 | `vendor/` | Leaflet, Leaflet.markercluster och typsnittet Overpass |
