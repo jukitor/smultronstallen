@@ -36,6 +36,11 @@
   let stallen = [], orter = [], antal = SIDA, vakt = null, vald = null, folj = false;
   let rutt = null; // { fran, till, punkter, km } när Längs vägen är på
   let bredd = minne.las("bredd") || 5;
+  let baraMina = false;
+  // Mina ställen: [{ id, namn, lat, lon, sparad: true, besokt: "2026-07-01" }]. Namn och läge
+  // gör att de hittas igen även om databasen byggs om och id:t ändras.
+  let mina = minne.las("mina");
+  if (!Array.isArray(mina)) mina = [];
   let utgang = minne.las("ort") || STARTORT; // { namn, lat, lon, jag }
   const sparade = minne.las("filter");
   const aktiva = new Set(Array.isArray(sparade) ? sparade : GRUPPER.filter((g) => g.pa).map((g) => g.id));
@@ -56,7 +61,9 @@
     iconCreateFunction: (c) => L.divIcon({ className: "", iconSize: [38, 38], html: `<div class="klunga" style="width:38px;height:38px">${c.getChildCount()}</div>` }),
   }).addTo(karta);
   const harMarkor = L.marker([0, 0], { interactive: false, keyboard: false, zIndexOffset: 1000 });
-  const ikon = (s, ar) => L.divIcon({ className: "", iconSize: [32, 32], html: `<div class="marke${ar ? " vald" : ""}">${glyf(s.grupp.id)}</div>` });
+  // Märket på ett ställe: kategori, och en liten symbol om det är sparat eller besökt
+  const marke = (s) => glyf(s.grupp.id) + (s.mitt?.besokt ? `<i>${glyf("besokt")}</i>` : s.mitt?.sparad ? `<i>${glyf("mina")}</i>` : "");
+  const ikon = (s, ar) => L.divIcon({ className: "", iconSize: [32, 32], html: `<div class="marke${ar ? " vald" : ""}">${marke(s)}</div>` });
 
   // Inbyggd karta: ligger under kartbilderna och syns utan täckning
   async function ritaBotten() {
@@ -103,7 +110,7 @@
   karta.on("dragstart", () => { folj = false; });
 
   // ---------- Lista ----------
-  const synliga = () => stallen.filter((s) => s.grupper.some((g) => aktiva.has(g)) && (!rutt || s.langs.fran <= bredd));
+  const synliga = () => stallen.filter((s) => (baraMina ? s.mitt : s.grupper.some((g) => aktiva.has(g))) && (!rutt || s.langs.fran <= bredd));
   const beskriv = (s) => [s.typ, s.ort].filter(Boolean).join(", ");
 
   function ritaLista() {
@@ -120,13 +127,21 @@
       v.sort((a, b) => a.avst - b.avst);
       $("rubrik").textContent = !v.length ? "Inga kategorier valda" : utgang.jag ? "Nära dig" : `Nära ${utgang.namn}`;
     }
+    if (baraMina) {
+      if (!rutt) $("rubrik").textContent = "Mina ställen";
+      v.sort((a, b) => !!a.mitt.besokt - !!b.mitt.besokt); // kvar att besöka först
+    }
+    const borta = baraMina ? mina.filter((m) => !m.stalle) : [];
+    $("saknas").hidden = !borta.length;
+    $("saknas").textContent = "Finns inte längre i appen: " + borta.map((m) => m.namn).join(", ");
     $("langs").textContent = rutt ? "Avsluta" : "Längs vägen";
     $("bredd").hidden = !rutt;
-    if (rutt && !v.length) $("lista").replaceChildren(el("li", { textContent: "Inga ställen så nära vägen. Välj ett större avstånd eller fler kategorier." }));
+    if (baraMina && !v.length) $("lista").replaceChildren(el("li", { textContent: rutt && mina.length ? "Inget av dina ställen ligger så nära vägen." : "Du har inte sparat något ännu. Öppna ett ställe och tryck på Spara eller Har varit här." }));
+    else if (rutt && !v.length) $("lista").replaceChildren(el("li", { textContent: "Inga ställen så nära vägen. Välj ett större avstånd eller fler kategorier." }));
     else    $("lista").replaceChildren(...v.slice(0, antal).map((s) => {
       const m = el("span", { className: "marke" });
-      m.innerHTML = glyf(s.grupp.id);
-      const b = el("button", { type: "button" }, m, el("span", {}, el("b", { textContent: s.namn }), el("small", { textContent: beskriv(s) + (s.oppet?.tider.length ? ", tider finns" : "") + (rutt ? `, ${km(s.langs.fran)} från vägen` : "") })), el("span", { className: "avst", textContent: rutt ? `om ${km(Math.max(0, s.langs.efter - har))}` : km(s.avst) }));
+      m.innerHTML = marke(s);
+      const b = el("button", { type: "button" }, m, el("span", {}, el("b", { textContent: s.namn }), el("small", { textContent: beskriv(s) + (s.oppet?.tider.length ? ", tider finns" : "") + (rutt ? `, ${km(s.langs.fran)} från vägen` : "") + (s.mitt?.besokt ? `, besökt ${datum(s.mitt.besokt)}` : "") })), el("span", { className: "avst", textContent: rutt ? `om ${km(Math.max(0, s.langs.efter - har))}` : km(s.avst) }));
       b.onclick = () => visa(s, true);
       return el("li", {}, b);
     }));
@@ -138,13 +153,37 @@
   }
   $("fler").onclick = () => { antal += SIDA; ritaLista(); };
 
-  $("filter").append(...GRUPPER.map((g) => {
+  const minaKnapp = el("button", { type: "button", id: "f-mina" });
+  minaKnapp.innerHTML = glyf("mina");
+  minaKnapp.append("Mina ställen");
+  const visaMina = (pa) => {
+    baraMina = pa;
+    minaKnapp.setAttribute("aria-pressed", pa);
+    $("filter").classList.toggle("mina-pa", pa);
+    antal = SIDA;
+  };
+  visaMina(false);
+  minaKnapp.onclick = () => {
+    visaMina(!baraMina);
+    ritaLista();
+    ritaMarkorer();
+    $("listdel").scrollTop = 0;
+    if (baraMina && !rutt) {
+      const v = synliga();
+      folj = false;
+      if (v.length) karta.fitBounds(L.latLngBounds(v.map((s) => [s.lat, s.lon])), { padding: [40, 40], maxZoom: 12 });
+    } else if (!rutt) karta.setView([utgang.lat, utgang.lon], 11);
+  };
+  $("filter").append(minaKnapp, ...GRUPPER.map((g) => {
     const b = el("button", { type: "button", id: "f-" + g.id });
     b.innerHTML = glyf(g.id);
     b.append(g.namn);
     b.setAttribute("aria-pressed", aktiva.has(g.id));
     b.onclick = () => {
-      if (!aktiva.delete(g.id)) aktiva.add(g.id);
+      if (baraMina) { // tillbaka till kategorierna, och visa den man tryckte på
+        visaMina(false);
+        aktiva.add(g.id);
+      } else if (!aktiva.delete(g.id)) aktiva.add(g.id);
       b.setAttribute("aria-pressed", aktiva.has(g.id));
       minne.spara("filter", [...aktiva]);
       antal = SIDA;
@@ -153,6 +192,43 @@
     };
     return b;
   }));
+
+  // ---------- Mina ställen ----------
+  const idag = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, "0")).join("-"); };
+  const datum = (d) => { const [y, m, dag] = d.split("-").map(Number); return new Date(y, m - 1, dag).toLocaleDateString("sv-SE", { day: "numeric", month: "short", year: "numeric" }); };
+  function kopplaMina() {
+    const perId = new Map(stallen.map((s) => [s.id, s]));
+    for (const m of mina) {
+      let s = perId.get(m.id);
+      if (!s) {
+        const n = norm(m.namn);
+        s = stallen.filter((x) => avstand(m, x) < 3 && [x.namn, ...(x.andra_namn || [])].some((y) => norm(y) === n)).sort((a, b) => avstand(m, a) - avstand(m, b))[0];
+      }
+      if (!s || s.mitt) continue;
+      s.mitt = m;
+      m.stalle = s;
+      m.id = s.id;
+    }
+  }
+  function sparaMina() {
+    const v = mina.map(({ stalle, ...m }) => m);
+    minne.spara("mina", v);
+    return JSON.stringify(minne.las("mina")) === JSON.stringify(v);
+  }
+  // falt: "sparad" eller "besokt". Ger false om telefonen inte kunde spara
+  function markera(s, falt) {
+    const m = s.mitt || { id: s.id, namn: s.namn, lat: s.lat, lon: s.lon, stalle: s };
+    if (m[falt]) delete m[falt];
+    else m[falt] = falt === "besokt" ? idag() : true;
+    if (!s.mitt) { s.mitt = m; mina.push(m); }
+    if (!m.sparad && !m.besokt) { mina = mina.filter((x) => x !== m); s.mitt = null; }
+    const ok = sparaMina();
+    navigator.storage?.persist?.().catch(() => { /* webbläsaren bestämmer själv */ });
+    s.markor.setIcon(ikon(s, vald === s));
+    ritaLista();
+    if (baraMina) ritaMarkorer();
+    return ok;
+  }
 
   // ---------- Ett ställe ----------
   const webb = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
@@ -172,7 +248,21 @@
     const stang = el("button", { className: "stang", type: "button", textContent: "×", ariaLabel: "Stäng" });
     stang.onclick = () => $("stalle").close();
     const m = el("span", { className: "marke" });
-    m.innerHTML = glyf(s.grupp.id);
+    m.innerHTML = marke(s);
+    const minfel = el("p", { hidden: true, textContent: "Telefonen kunde inte spara. Är webbläsaren i privat läge?" });
+    minfel.setAttribute("role", "alert");
+    const minrad = el("div", { className: "mina" }, ...[["sparad", "mina", "Spara", () => "Sparad"], ["besokt", "besokt", "Har varit här", (d) => "Besökt " + datum(d)]].map(([falt, g, av, pa]) => {
+      const b = el("button", { type: "button", id: "m-" + falt });
+      const rita = () => {
+        const v = s.mitt?.[falt];
+        b.innerHTML = glyf(g);
+        b.append(v ? pa(v) : av);
+        b.setAttribute("aria-pressed", !!v);
+      };
+      b.onclick = () => { minfel.hidden = markera(s, falt); rita(); m.innerHTML = marke(s); };
+      rita();
+      return b;
+    }));
     $("stalle").replaceChildren(stang, el("h2", { id: "s-namn", textContent: s.namn }),
       el("p", { className: "kat" }, m, el("span", { textContent: beskriv(s) })),
       el("p", { textContent: (rutt ? `Ungefär ${km(s.langs.fran)} från vägen mellan ${rutt.fran.jag ? "din start" : rutt.fran.namn} och ${rutt.till.namn}.` : `${km(avstand(utgang, s))} från ${utgang.jag ? "dig" : utgang.namn}, fågelvägen.`) + (!s.servering ? "" : s.oppet ? " Har servering." : " Har troligen servering.") }));
@@ -184,7 +274,7 @@
         el("p", { className: "liten", textContent: `Tiderna kan ändras från år till år. Läst på ställets sida ${o.last}. Kontrollera innan du kör.` }));
     } else $("stalle").append(el("p", { textContent: "Vi vet inte öppettiderna. Kontrollera innan du kör." }));
     if (webb(o?.kalla)) knappar.append(lank(webb(o.kalla), "Källa för uppgifterna"));
-    $("stalle").append(knappar);
+    $("stalle").append(minrad, minfel, knappar);
     if (!$("stalle").open) $("stalle").showModal();
   }
   $("om-knapp").onclick = () => $("om").showModal();
@@ -409,6 +499,8 @@
       return besked("Kontrollera uppkopplingen och ladda om sidan.");
     }
     $("antal").textContent = `Just nu finns ${stallen.length.toLocaleString("sv-SE")} ställen.`;
+    kopplaMina();
+    for (const m of mina) m.stalle?.markor.setIcon(ikon(m.stalle));
     flyttaTill(utgang);
     ritaMarkorer();
     ritaOrter();

@@ -34,6 +34,7 @@
     <div class="rad rubrikrad"><h2 id="rubrik">Hämtar ställen …</h2><button id="langs" type="button">Längs vägen</button></div>
     <div id="bredd" role="group" aria-label="Högst så långt från vägen" hidden></div>
     <ul id="lista"></ul>
+    <p id="saknas" class="liten" hidden></p>
     <button id="fler" type="button" hidden>Visa fler</button>
   </section>
 </main>
@@ -61,11 +62,14 @@
   <p><b>Öppettider saknas för de flesta ställen.</b> De som finns gäller sommaren 2026. Många har bara öppet några veckor, så kontrollera på ställets egen sida innan du kör en omväg.</p>
   <p>De flesta uppgifter är hämtade automatiskt ur öppna data, så fel förekommer. Avstånden är fågelvägen.</p>
   <p>Din position används bara i din telefon. Även vägen i Längs vägen räknas ut där. Kartbilderna hämtas från OpenStreetMap, som därför ser vilket kartområde du tittar på.</p>
-  <p>Appen sparar inga personuppgifter: inga telefonnummer, e-postadresser eller kontaktpersoner. Vill du få bort ett ställe, <a href="https://github.com/jukitor/smultronstallen/issues" target="_blank" rel="noopener">skriv här</a>.</p>
+  <p>Mina ställen sparas bara i den här telefonen och webbläsaren. Rensar du webbläsarens data försvinner de. Lägg appen på hemskärmen, så är de säkrare.</p>
+  <p>Databasen innehåller inga kontaktuppgifter till personer: inga telefonnummer, e-postadresser eller kontaktpersoner. Vill du få bort ett ställe, <a href="https://github.com/jukitor/smultronstallen/issues" target="_blank" rel="noopener">skriv här</a>.</p>
   <p class="liten">Data: © OpenStreetMaps bidragsgivare (ODbL), Overture Maps Foundation, Wikidata. Karta: Leaflet.</p>
 </dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="g-hembygd" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M8 8h8v8H8zM8 8V5.500A2.500 2.500 0 1 0 5.500 8zM16 8h2.500A2.500 2.500 0 1 0 16 5.500zM16 16v2.500a2.500 2.500 0 1 0 2.500-2.500zM8 16H5.500A2.500 2.500 0 1 0 8 18.500z"/></symbol>
+  <symbol id="g-mina" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12.500 2 8.500A5.300 5.300 0 0 1 12 6a5.300 5.300 0 0 1 10 2.500C22 12.500 19 16 12 21z"/></symbol>
+  <symbol id="g-besokt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.500" d="m4 12.500 5.500 5.500L20 6.500"/></symbol>
   <symbol id="g-kyrkcafe" viewBox="0 0 24 24"><path fill="currentColor" d="M11 1h2v2h2v2h-2v2l3 5h6v10h-8v-5h-4v5H2V12h6l3-5V5H9V3h2z"/></symbol>
   <symbol id="g-cafe" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h14v1h1.500a4 4 0 0 1 0 8H16a5 5 0 0 1-4 2H8a5 5 0 0 1-5-5zm14 3v4h1.500a2 2 0 0 0 0-4zM3 20h14v2H3zM7 2h2v4H7zm4 0h2v4h-2z"/></symbol>
   <symbol id="g-vaffla" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM7 7h4v4H7zm6 0h4v4h-4zm-6 6h4v4H7zm6 0h4v4h-4z"/></symbol>

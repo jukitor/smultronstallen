@@ -48,7 +48,7 @@ Tio ställen har uppgifter lästa på ställets egen sida. Kvar att kontrollera 
 
 1. **Första appen (klar):** nära mig, sök, filter, karta och ställets sida, med dagens databas.
 2. **Bättre data:** kyrkcaféer (Svenska kyrkans öppna data undersöks först), servering och säsong, ett landskap i taget. Varje uppgift får källa och kontrolldatum.
-3. **Bilturen:** längs vägen (klar), favoriter. Vägen räknas ut i telefonen med `data/vagnat.json`, så varken start eller mål skickas till någon tjänst.
+3. **Bilturen:** längs vägen (klar), favoriter (klar). Vägen räknas ut i telefonen med `data/vagnat.json`, så varken start eller mål skickas till någon tjänst.
 4. **Bidrag:** tipsa om ett ställe eller rätta en uppgift.
 
 ## Licenser
