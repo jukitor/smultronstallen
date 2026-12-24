@@ -200,8 +200,9 @@ for p in [r for r in res if r["kategori"] == "museum"]:
 
 # Handplockat urval: fler sorters ställen, bättre namn och egna webbadresser
 perid = {r["id"]: r for r in res}
-for k in json.load(open(os.path.join(UT, "dalarna.json"))) + json.load(open(os.path.join(UT, "fabodar.json"))):
+for k in [k for fil in ("dalarna", "fabodar", "smaland") for k in json.load(open(os.path.join(UT, fil + ".json")))]:
     kalla, gammal = k.pop("kalla"), perid.get(k.pop("ersatter", None))
+    egen = k.pop("egen", False)  # eget ställe även om något annat ligger intill
     if gammal:  # id:t behålls, så att sparade favoriter hittar rätt
         namn = {gammal["namn"], *gammal.get("andra_namn", []), *k.get("andra_namn", [])}
         namn = {n for n in namn if n.lower() != k["namn"].lower()}
@@ -210,7 +211,7 @@ for k in json.load(open(os.path.join(UT, "dalarna.json"))) + json.load(open(os.p
             del gammal["andra_namn"]
     else:
         ny = {"id": hashlib.sha1(kalla.encode()).hexdigest()[:10], "kallor": [kalla], **k}
-        for p in [r for r in res if r["kategori"] in NYA and r["kallor"][0].startswith(("overture", "wikidata")) and abs(r["lat"] - ny["lat"]) < 0.05]:
+        for p in [r for r in res if not egen and r["kategori"] in NYA and r["kallor"][0].startswith(("overture", "wikidata")) and abs(r["lat"] - ny["lat"]) < 0.05]:
             if avstand(ny, p) < 0.04 or samma_mal(ny, p, 4):
                 slaihop(ny, p)
                 res.remove(p)

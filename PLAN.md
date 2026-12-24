@@ -50,6 +50,14 @@ Tio ställen har uppgifter lästa på ställets egen sida. Kvar att kontrollera 
 
 Kontrollera våren 2027: kyrkcaféerna i Falun, Mora, Avesta och Djurås, och Skräddar-Djurberga fäbod, där uppgifterna om servering går isär.
 
+### Småland, 24 december 2026
+
+`data/smaland.json` är ett handplockat urval för landskapet Småland (inte Öland, Habo eller Mullsjö). Namn, läge och webbadresser kommer främst från Overture, samt från jkpg.com, Visit Tingsryd och Visit Hultsfred. Beskrivningarna är egna och finns bara där vi har underlag. Kyrkcaféerna i `kontrollerat.json` är lästa på svenskakyrkan.se.
+
+- **Används inte:** Visit Småland har en robotkontroll och Naturkartan tillåter inte vår sorts insamling i sin robots.txt. Hembygd.se svarar med 403.
+- **Ungefärliga lägen:** Virserums hembygdspark, Lönneberga hembygdsgård, Dalsebo väderkvarn, Fröreda Storegård, Humlegårdens Café och Sommarcafé i Ålem.
+- **Kontrollera våren 2027:** vägkyrkorna i Bankeryd och Pelarne, sommarcaféerna i Ålem och Björkö, samt vägkyrkan i Sandseryd, sommarcafét i Villstad och öppna sommarkyrkor i Nybro, som inte gick att läsa eller placera nu.
+
 ### Hela landet, 24 december 2026
 
 - **Museer:** Wikidata (främst arbetslivsmuseer) och Overture. Konstmuseer, konsthallar, naturum och Skansens hus är borttagna. Ungefär 40 procent saknar länk, och där visar appen en sökknapp.

@@ -278,5 +278,12 @@
    "sommarcafe"
   ],
   "webb": "https://www.svenskakyrkan.se/gagnef"
- }
+ },
+{"namn": "Bankeryds vägkyrka", "kategori": "kyrkcafe", "taggar": ["kyrkcafe", "sommarcafe"], "lat": 57.85077, "lon": 14.11148, "ort": "Bankeryd", "servering": true, "oppet": {"sasong": "Sommaren 2026", "tider": ["27 juli–16 augusti: alla dagar 14–18"], "kalla": "https://www.svenskakyrkan.se/bankeryd/vagkyrka", "last": "2026-12-24", "om": "Fika på hembygdsgården från 14.15, med hantverk och ett litet museum."}},
+{"namn": "Pelarne kyrka", "kategori": "kyrkcafe", "lat": 57.62715, "lon": 15.71247, "ort": "Pelarne", "servering": true, "webb": "https://www.svenskakyrkan.se/vimmerby/pelarne", "om": "Medeltida träkyrka som brukar vara vägkyrka på sommaren, med fika och försäljning."},
+{"namn": "Café Lilla torg", "kategori": "kyrkcafe", "lat": 56.87818, "lon": 14.81231, "ort": "Växjö", "servering": true, "oppet": {"sasong": "Vintern 2026", "tider": ["Torsdag 12–16", "Söndag 12–17"], "kalla": "https://www.svenskakyrkan.se/vaxjo/domkyrkocentrum", "last": "2026-12-24", "om": "Kyrkans kafé i Domkyrkocentrum, intill domkyrkan."}},
+{"namn": "Sommarcafé i Ålem", "kategori": "kyrkcafe", "taggar": ["kyrkcafe", "sommarcafe"], "lat": 56.95587, "lon": 16.40393, "ort": "Ålem", "servering": true, "oppet": {"sasong": "Sommaren 2026", "tider": ["11, 18 och 25 augusti från 14"], "kalla": "https://www.svenskakyrkan.se/alem/nyheter/sommarcafe-i-alems-forsamling", "last": "2026-12-24", "om": "I församlingshemmet och dess trädgård, med musik och program. Kartan visar Ålems kyrka."}},
+{"namn": "Prästgårdscafé i Björkö", "kategori": "kyrkcafe", "taggar": ["kyrkcafe", "sommarcafe"], "lat": 57.51566, "lon": 14.90638, "ort": "Björköby", "servering": true, "oppet": {"sasong": "Sommaren 2026", "tider": ["Tisdagar på sommaren"], "kalla": "https://www.svenskakyrkan.se/vaxjostift/oppna-sommarkyrkor-sprider-gladje", "last": "2026-12-24", "om": "Hembakat vid Björkö kyrka."}},
+{"namn": "Våffelcafé i Skirögården", "kategori": "kyrkcafe", "taggar": ["kyrkcafe", "vaffelstuga"], "lat": 57.37365, "lon": 15.3694, "ort": "Skirö", "servering": true, "oppet": {"sasong": "Hösten 2026", "tider": ["En onsdag i månaden från 18.30"], "kalla": "https://www.svenskakyrkan.se/vetlanda/vaffelkvall-i-skiro", "last": "2026-12-24", "om": "Våfflor, musik och program."}},
+{"namn": "Rättvist Butik & Café", "kategori": "kyrkcafe", "lat": 57.18398, "lon": 14.04723, "ort": "Värnamo", "servering": true, "social": "https://www.facebook.com/266286420200415", "om": "Svenska kyrkans butik och kafé."}
 ]
