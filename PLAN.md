@@ -105,7 +105,7 @@ De 26 ställen som byggde på Visit Skåne har kvar sina id:n i `data/turistsido
 Osäkert, att kontrollera våren 2027:
 
 - Turistkartan över Söderslätt är från 2020. Ställena som bara kommer därifrån finns i Overture men kan ha ändrats.
-- Bara sökträffar, ingen läst sida: Mölle Krukmakeri, Emmpatus Fredriksdal, Eslövs Leksaksmuseum, Birgit Nilsson Museum, Kaffestugan Alunbruket, Örum 119, Österlenchoklad och Österlenkryddor.
+- Bara sökträffar, ingen läst sida: Mölle Krukmakeri, Emmpatus Fredriksdal, Birgit Nilsson Museum, Örum 119 och Österlenkryddor.
 - Östarps gästgivaregård får ny drift av Torna Hällestad Lanthandel.
 - Inte med, eftersom läget saknas eller är osäkert: Antikt & Design i Kämpinge, Kullalamm, Köksträdgården i Hällestad, Bondekockens bod och Anne-Britts kuriosa.
 - Läses inte automatiskt: visittrelleborg.se har robotkontroll och ilandskrona.se kräver tio minuter mellan sidorna.
