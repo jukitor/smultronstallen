@@ -8,12 +8,13 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 |---|---|
 | `index.html`, `app.css`, `app.js` | appen |
 | `rutt.js`, `data/vagnat.json` | ruttberäkning i telefonen och vägnätet den använder |
-| `sw.js` | gör att appen fungerar utan täckning. Höj numret i `CACHE` vid varje ändring, annars kan telefoner visa en gammal version |
+| `sw.js` | gör att appen fungerar utan täckning. Kör `python3 verktyg/ny_version.py` vid varje ändring, annars kan telefoner visa en gammal version |
 | `data/stallen.json` | ställena som visas |
 | `data/kontrollerat.json` | uppgifter lästa på ställets egen sida, med källa och datum. Redigeras för hand |
 | `data/dalarna.json` | handplockat urval för Dalarna: namn, sort, webbadress och egen kort beskrivning |
 | `data/fabodar.json` | fäbodar som tar emot besök, i samma format som `dalarna.json` |
 | `data/smaland.json` | handplockat urval för Småland, i samma format. `egen` betyder att stället är ett eget även om något annat ligger intill |
+| `data/stockholm_malmo.json`, `data/turistsidor.json` | handplockat längs E4 och E6, och från fem turistsidor. Samma format |
 | `data/dubbletter.json` | dubbletter som slås ihop för hand |
 | `data/orter.json`, `data/karta.json` | städer och större byar, och inbyggd karta |
 | `data/smaorter.json` | småbyar, stadsdelar, öar och kommuner, byggs av `verktyg/hamta_orter.py` |

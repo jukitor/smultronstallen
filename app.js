@@ -1,5 +1,8 @@
 "use strict";
 {
+  // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
+  const VERSION = "17";
+  const UPPDATERAD = "24 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
     { id: "hembygd", namn: "Hembygdsgårdar", ental: "Hembygdsgård", taggar: ["hembygdsgard"], pa: true },
@@ -331,12 +334,13 @@
     if (o?.om || s.om) $("stalle").append(el("p", { textContent: o?.om || s.om }));
     if (o?.tider.length) {
       $("stalle").append(el("div", { className: "tider" }, el("b", { textContent: o.sasong }), el("ul", {}, ...o.tider.map((t) => el("li", { textContent: t })))),
-        el("p", { className: "liten", textContent: `Tiderna kan ändras från år till år. Läst på ställets sida ${o.last}. Kontrollera innan du kör.` }));
+        el("p", { className: "liten", textContent: `Tiderna kan ändras från år till år. Uppgifterna lästes ${o.last}. Kontrollera innan du kör.` }));
     } else $("stalle").append(el("p", { textContent: "Vi vet inte öppettiderna. Kontrollera innan du kör." }));
     if (webb(o?.kalla)) knappar.append(lank(webb(o.kalla), "Källa för uppgifterna"));
     $("stalle").append(minrad, minfel, knappar);
     if (!$("stalle").open) $("stalle").showModal();
   }
+  $("version").textContent = `Version ${VERSION}, uppdaterad ${UPPDATERAD}`;
   $("om-knapp").onclick = () => $("om").showModal();
   $("stalle").addEventListener("close", () => { if (vald) vald.markor.setIcon(ikon(vald)); vald = null; });
   $("om").querySelector(".stang").onclick = () => $("om").close();
@@ -680,6 +684,5 @@
       // En app på hemskärmen kan ligga öppen i dagar: leta efter ny version när den visas igen
       document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
     }).catch(() => { /* saknas i förhandsvisning */ });
-    caches.keys().then((k) => { $("version").textContent = "Version " + (k.filter((n) => n.startsWith("smultron-")).sort().pop() || "").replace("smultron-v", ""); }).catch(() => {});
   }
 }
