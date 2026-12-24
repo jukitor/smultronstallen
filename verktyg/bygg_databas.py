@@ -9,6 +9,8 @@ Inga personuppgifter sparas: inga telefonnummer eller e-postadresser, inga före
 import collections, hashlib, json, math, os, re, sys
 import duckdb
 
+from dubbletter import misstankta
+
 RA = sys.argv[1]
 UT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 CAFE = r"(?:caf[eéè]|kaf[eéè]|(?<!s)kaffe(?!r|kvarn)|fika|servering)"
@@ -39,7 +41,7 @@ EXTRA = [
 EJ_EXTRA = re.compile(r"konst|moderna|\bart\b|of\b|\bthe\b|nordi|national|statens|science|natur|förening|förbund|förlag|skolan|gatan|okq8|hotel|swedish|\band\b|\bab\b", re.I)
 EJ_MUSEUM = re.compile(r"konst|skulptur|naturum|national|naturhist|vetenskap|etnograf|slott|zoolog|biolog|science|samtid|moderna|besökscent|Skansen|tidigare|nedlag|före detta|planera", re.I)
 BORT = re.compile(r"ekomuseum bergslagen|fritidsgård|ungdomsgård|kyrkogård|begravning|förskola|internetcaf|kattcaf|hembygdsgatan|hembygdsvägen|"
-                  r"massage|kaffemaskin|barnloppis|\bsocken, |socken\)|pizzeria|kaffeautomat|förbund|busshåll|redovisning", re.I)
+                  r"massage|kaffemaskin|barnloppis|\bsocken, |socken\)|pizzeria|kaffeautomat|förbund|busshåll|redovisning|hundbutik|hund och hem", re.I)
 UTFYLLNAD = re.compile(r"hembygds?\w*|förening\w*|fornminnes\w*|sockens?|gammelgård\w*|museum|\bcaf\w*|\bkaf\w*|\boch\b|\bi\b|\bvid\b|\bpå\b|&", re.I)
 
 
@@ -181,6 +183,8 @@ NYA = {"museum", "hantverk", "konditori", "kaffestuga", "fabod"}
 
 
 def slaihop(q, p):
+    # Favoriter sparas med id: appen hittar rätt även om den sparade posten har slagits ihop med en annan
+    q["tidigare"] = [*q.get("tidigare", []), *([p["id"]] if "id" in p else []), *p.get("tidigare", [])]
     q["kallor"] = q["kallor"] + p["kallor"]
     q["taggar"] = sorted({*q["taggar"], *p["taggar"]})
     namn = {n for n in (*q.get("andra_namn", []), p["namn"], *p.get("andra_namn", [])) if n.lower() != q["namn"].lower()}
@@ -223,6 +227,20 @@ for k in json.load(open(os.path.join(UT, "dubbletter.json"))):
     if k["behall"] in perid and k["ta_bort"] in perid:
         slaihop(perid[k["behall"]], perid[k["ta_bort"]])
         res.remove(perid[k["ta_bort"]])
+        if "nytt_namn" in k:
+            q = perid[k["behall"]]
+            q["andra_namn"] = sorted({*q.get("andra_namn", []), q["namn"]} - {k["nytt_namn"]})
+            q["namn"] = k["nytt_namn"]
+# Säkra dubbletter: samma sort och samma namn bortsett från prickar, eller samma webbsida och ett gemensamt ord
+bort = set()
+for saker, orsak, km, a, b in misstankta(res):
+    if saker and not {a["id"], b["id"]} & bort:
+        # Behåll den med egen beskrivning, helst med å, ä och ö i namnet och flest källor
+        a, b = sorted((a, b), key=lambda r: ("om" in r, not r["namn"].isascii(), len(r["kallor"])), reverse=True)
+        slaihop(a, b)
+        bort.add(b["id"])
+        print(f"slår ihop ({orsak}, {km:.2f} km): {a['namn']} + {b['namn']}")
+res = [r for r in res if r["id"] not in bort]
 # Uppgifter som är lästa på ställets egen sida går före de automatiska
 for k in json.load(open(os.path.join(UT, "kontrollerat.json"))):
     if "uppdaterar" in k:

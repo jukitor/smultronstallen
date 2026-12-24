@@ -1,133 +1,85 @@
 [
- {
-  "namn": "Fågelsjö Gammelgård",
-  "behall": "b2305c5a50",
-  "ta_bort": "b102260648"
- },
- {
-  "namn": "Hembygdsmuseet Åsgårdarna",
-  "behall": "c88faba656",
-  "ta_bort": "69d1c24daa"
- },
- {
-  "namn": "Sågmyra Hembygdsmuseum",
-  "behall": "484309c705",
-  "ta_bort": "cf442ea082"
- },
- {
-  "namn": "Långsjöns kaffestuga",
-  "behall": "1d0256eca8",
-  "ta_bort": "7a1a3b4e44"
- },
- {
-  "namn": "Marias Salong & Presentbutik & 50-tals nostalgicafé",
-  "behall": "4390a152bc",
-  "ta_bort": "2d484a1e64"
- },
- {
-  "namn": "Flogbergets gruvor",
-  "behall": "d12e8100c7",
-  "ta_bort": "b4e09d4b15"
- },
- {
-  "namn": "Lomkällan- Särna Skogs- och försvarsmuseum & Café",
-  "behall": "101f92e4f2",
-  "ta_bort": "d74f34bd73"
- },
- {
-  "namn": "Norsk Veteranmuseum i Furudals Bruk",
-  "behall": "0bd9a28f96",
-  "ta_bort": "fd384f40fc"
- },
- {
-  "namn": "Skattlösbergs By och Luossastugan",
-  "behall": "c3fd778dc1",
-  "ta_bort": "4664b836a6"
- },
- {
-  "namn": "Smedja och dagkarlstugan i Strömsdal",
-  "behall": "95170bce2e",
-  "ta_bort": "2046acd668"
- },
- {
-  "namn": "Säters Biograf och TV museum",
-  "behall": "ba18245a4a",
-  "ta_bort": "46f3253334"
- },
- {
-  "namn": "Görasgården med skogsmuseum",
-  "behall": "4feae33c5c",
-  "ta_bort": "efecf9fca5"
- },
- {
-  "namn": "Traryds Hembygdspark",
-  "behall": "2c0a1d4576",
-  "ta_bort": "0223bb9e37"
- },
- {
-  "namn": "Norrahammars industri- och bygdemuseum",
-  "behall": "0bc15217e9",
-  "ta_bort": "17ba83f32e"
- },
- {
-  "namn": "Husqvarna Museum",
-  "behall": "d95f8efe74",
-  "ta_bort": "5d209ad895"
- },
- {
-  "namn": "Linnés Råshult",
-  "behall": "964b881c06",
-  "ta_bort": "6a30243e56"
- },
- {
-  "namn": "Torekällberget",
-  "behall": "49a3b529d8",
-  "ta_bort": "150122af15"
- },
- {
-  "namn": "Café Färgargården",
-  "behall": "ee70a717a2",
-  "ta_bort": "749869c950"
- },
- {
-  "namn": "Café Färgargården",
-  "behall": "ee70a717a2",
-  "ta_bort": "c91e3f2909"
- },
- {
-  "namn": "Hulda's Kaffestuga",
-  "behall": "b8d44d356f",
-  "ta_bort": "924726393e"
- },
- {
-  "namn": "Kulla Gunnarstorp Gårdsbutik",
-  "behall": "6e5c83c276",
-  "ta_bort": "07919758ce"
- },
- {
-  "namn": "F11 Museum",
-  "behall": "b70bb524ba",
-  "ta_bort": "1eb965d13a"
- },
- {
-  "namn": "Gruvmuséet",
-  "behall": "74e59ba347",
-  "ta_bort": "6c99e99cc0"
- },
- {
-  "namn": "Oxelosunds Sjofartsmuseum",
-  "behall": "7102b01d29",
-  "ta_bort": "0b181a26d5"
- },
- {
-  "namn": "Norrköpings Stadsmuseum",
-  "behall": "bf1c102ef5",
-  "ta_bort": "e46639a66c"
- },
- {
-  "namn": "Slottsträdgårdens Kafé",
-  "behall": "4f61f892da",
-  "ta_bort": "0de9a80945"
- },
- {"namn": "Krapperups Kaffestuga", "behall": "a5d0d302dd", "ta_bort": "72eba56258"}
+ {"namn": "Fågelsjö Gammelgård", "behall": "b2305c5a50", "ta_bort": "b102260648"},
+ {"namn": "Hembygdsmuseet Åsgårdarna", "behall": "c88faba656", "ta_bort": "69d1c24daa"},
+ {"namn": "Sågmyra Hembygdsmuseum", "behall": "484309c705", "ta_bort": "cf442ea082"},
+ {"namn": "Långsjöns kaffestuga", "behall": "1d0256eca8", "ta_bort": "7a1a3b4e44"},
+ {"namn": "Marias Salong & Presentbutik & 50-tals nostalgicafé", "behall": "4390a152bc", "ta_bort": "2d484a1e64"},
+ {"namn": "Flogbergets gruvor", "behall": "d12e8100c7", "ta_bort": "b4e09d4b15"},
+ {"namn": "Lomkällan- Särna Skogs- och försvarsmuseum & Café", "behall": "101f92e4f2", "ta_bort": "d74f34bd73"},
+ {"namn": "Norsk Veteranmuseum i Furudals Bruk", "behall": "0bd9a28f96", "ta_bort": "fd384f40fc"},
+ {"namn": "Skattlösbergs By och Luossastugan", "behall": "c3fd778dc1", "ta_bort": "4664b836a6"},
+ {"namn": "Smedja och dagkarlstugan i Strömsdal", "behall": "95170bce2e", "ta_bort": "2046acd668"},
+ {"namn": "Säters Biograf och TV museum", "behall": "ba18245a4a", "ta_bort": "46f3253334"},
+ {"namn": "Görasgården med skogsmuseum", "behall": "4feae33c5c", "ta_bort": "efecf9fca5"},
+ {"namn": "Traryds Hembygdspark", "behall": "2c0a1d4576", "ta_bort": "0223bb9e37"},
+ {"namn": "Norrahammars industri- och bygdemuseum", "behall": "0bc15217e9", "ta_bort": "17ba83f32e"},
+ {"namn": "Husqvarna Museum", "behall": "d95f8efe74", "ta_bort": "5d209ad895"},
+ {"namn": "Linnés Råshult", "behall": "964b881c06", "ta_bort": "6a30243e56"},
+ {"namn": "Torekällberget", "behall": "49a3b529d8", "ta_bort": "150122af15"},
+ {"namn": "Café Färgargården", "behall": "ee70a717a2", "ta_bort": "749869c950"},
+ {"namn": "Café Färgargården", "behall": "ee70a717a2", "ta_bort": "c91e3f2909"},
+ {"namn": "Hulda's Kaffestuga", "behall": "b8d44d356f", "ta_bort": "924726393e"},
+ {"namn": "Kulla Gunnarstorp Gårdsbutik", "behall": "6e5c83c276", "ta_bort": "07919758ce"},
+ {"namn": "F11 Museum", "behall": "b70bb524ba", "ta_bort": "1eb965d13a"},
+ {"namn": "Gruvmuséet", "behall": "74e59ba347", "ta_bort": "6c99e99cc0"},
+ {"namn": "Oxelosunds Sjofartsmuseum", "behall": "7102b01d29", "ta_bort": "0b181a26d5"},
+ {"namn": "Norrköpings Stadsmuseum", "behall": "bf1c102ef5", "ta_bort": "e46639a66c"},
+ {"namn": "Slottsträdgårdens Kafé", "behall": "4f61f892da", "ta_bort": "0de9a80945"},
+ {"namn": "Krapperups Kaffestuga", "behall": "a5d0d302dd", "ta_bort": "72eba56258"},
+ {"namn": "Åbergs Museum", "behall": "eef6332601", "ta_bort": "e846d92be4"},
+ {"namn": "Åbergs Museum", "behall": "eef6332601", "ta_bort": "e4209de207"},
+ {"namn": "Flygmuseet F21", "behall": "f1b97794c6", "ta_bort": "88fae51360"},
+ {"namn": "Judiska museet", "behall": "cbab50ce7c", "ta_bort": "950950b940"},
+ {"namn": "Vikingamuseet", "behall": "c52295078b", "ta_bort": "92b2e3e732", "nytt_namn": "Vikingamuseet"},
+ {"namn": "Häxmuseet", "behall": "a62f41926e", "ta_bort": "23224c960c"},
+ {"namn": "Göteborgs stadsmuseum", "behall": "c26e888eb3", "ta_bort": "5f5b8d8f2c"},
+ {"namn": "Stigbergets borgarrum", "behall": "214a17d0d4", "ta_bort": "7aa24eedd9"},
+ {"namn": "Surte Glasbruksmuseum", "behall": "240d9652d6", "ta_bort": "302b485935"},
+ {"namn": "Upplandsmuseet", "behall": "e4948837ac", "ta_bort": "a73edff151"},
+ {"namn": "F 15 Flygmuseum", "behall": "a1deeb17a9", "ta_bort": "9b2ee3ceaf"},
+ {"namn": "Gotlands Veteranbilmuseum", "behall": "c7560ded99", "ta_bort": "5fb9b4e2fb"},
+ {"namn": "Gotlands Veteranbilmuseum", "behall": "c7560ded99", "ta_bort": "f92cd2123c"},
+ {"namn": "Radiomuseet, Göteborg", "behall": "e9d0d41e92", "ta_bort": "9de4d3e445"},
+ {"namn": "Sveriges Fängelsemuseum", "behall": "56472c80d4", "ta_bort": "8db354ed2b"},
+ {"namn": "Skövde stadsmuseum", "behall": "bd7b383b07", "ta_bort": "c72716eca9", "nytt_namn": "Skövde stadsmuseum"},
+ {"namn": "Hembygdsmuseet Jonsered", "behall": "af51d84967", "ta_bort": "d1ae9ead12"},
+ {"namn": "Artillerimuseet", "behall": "0c41aa07d4", "ta_bort": "5de415ea36"},
+ {"namn": "Bungemuseet", "behall": "babf200741", "ta_bort": "2d841770ad"},
+ {"namn": "Oxelösunds järnvägsmuseum", "behall": "9c128c6545", "ta_bort": "db1c02ca47"},
+ {"namn": "Mariefreds Museijärnväg", "behall": "6885af2038", "ta_bort": "a6aedf00c6"},
+ {"namn": "Mariefreds Museijärnväg", "behall": "6885af2038", "ta_bort": "3fe584d8f3"},
+ {"namn": "Grängesbergsbanornas Järnvägsmuseum GBBJ", "behall": "ea52a44dac", "ta_bort": "712d3c401c"},
+ {"namn": "Litografiska museet", "behall": "3dcae3f0ee", "ta_bort": "af01e45e78"},
+ {"namn": "Stockholms leksaksmuseum", "behall": "e2187c02dc", "ta_bort": "cbf6dbece2", "nytt_namn": "Stockholms leksaksmuseum"},
+ {"namn": "Bergdala glastekniska museum", "behall": "dcd9b31a7a", "ta_bort": "e1b78c5d99"},
+ {"namn": "Zarah Leandermuseet", "behall": "25787911c5", "ta_bort": "4e9037f5d3"},
+ {"namn": "Zarah Leandermuseet", "behall": "25787911c5", "ta_bort": "921be32f59"},
+ {"namn": "Bottarvegården", "behall": "d5f73c7780", "ta_bort": "b15c38f7cb"},
+ {"namn": "Birkamuseet", "behall": "849da3d926", "ta_bort": "839d8c08a9"},
+ {"namn": "Döderhultar- & Sjöfartsmuseet", "behall": "495f90e7bf", "ta_bort": "4583b737cd"},
+ {"namn": "Radiomuseet På Bondebacka", "behall": "c797ac4c3c", "ta_bort": "184458b000"},
+ {"namn": "Gustavianum", "behall": "db8b8403b0", "ta_bort": "933b1bf7dd"},
+ {"namn": "Gårdsbutiken Bandsjön", "behall": "84b28a5e34", "ta_bort": "ff40db8cfb"},
+ {"namn": "Fors Hembygdsgård", "behall": "c717104760", "ta_bort": "66370ebb55"},
+ {"namn": "Helénsgårdens Kaffestuga", "behall": "f1571891df", "ta_bort": "d630971875"},
+ {"namn": "Repslagarbanan Karlskrona", "behall": "42d60d5857", "ta_bort": "d63cbd0ce4"},
+ {"namn": "Eldnäsets Flottningsmuseum & Sommarcafé", "behall": "0664358c9e", "ta_bort": "2fe88628e5"},
+ {"namn": "Holmöns båtmuseum", "behall": "d6003b16a0", "ta_bort": "1fda734241"},
+ {"namn": "Viksta traktormuseum", "behall": "ff0359d439", "ta_bort": "77bddaecee"},
+ {"namn": "Kyrkeby gårdsbränneri", "behall": "e619238c35", "ta_bort": "ffc9b2f793"},
+ {"namn": "Gällivare Hembygdsgård", "behall": "a381b3d29b", "ta_bort": "d5e21ddf6f"},
+ {"namn": "Tollebols Kvarnkafe", "behall": "5f72698505", "ta_bort": "e9a7321884"},
+ {"namn": "Sjöräddningsmuseet i Kåseberga", "behall": "4950a893c8", "ta_bort": "512d0902e1"},
+ {"namn": "Strömsholms Slottscafe", "behall": "a723df8300", "ta_bort": "f7e0085759"},
+ {"namn": "Kulturparken Småland", "behall": "14fdeec946", "ta_bort": "9d4de6f518"},
+ {"namn": "Sörbyn-Sundsnäs Landsbygdsmuseum", "behall": "5b96b07020", "ta_bort": "f70de72ac0"},
+ {"namn": "Åsle tå", "behall": "fea46b8a0c", "ta_bort": "dec5294718"},
+ {"namn": "Pukebergs Glasbruk", "behall": "6048131157", "ta_bort": "e9aefab56a"},
+ {"namn": "Bruksmuseet Smedsgården", "behall": "5c423a66fc", "ta_bort": "c0755470fd"},
+ {"namn": "Gamla krukmakarverkstaden på Övre Stortorpet", "behall": "b8ee1bde30", "ta_bort": "36d2453898"},
+ {"namn": "Norrbys Museum Farm, Väte", "behall": "a54b2ddf94", "ta_bort": "63db2fbb68"},
+ {"namn": "Försvarsmuseum Boden", "behall": "bf0026bbce", "ta_bort": "40f83a789e"},
+ {"namn": "Sägnernas hus", "behall": "6327c9801d", "ta_bort": "3be4da70d9"},
+ {"namn": "J.A. Jonssons traktormuseum", "behall": "0fec4b9805", "ta_bort": "7227c16f99"},
+ {"namn": "Våffelstugan Lofsdalen", "behall": "2f46d5e962", "ta_bort": "297d4ddc91"}
 ]

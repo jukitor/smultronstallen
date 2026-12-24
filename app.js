@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "18";
+  const VERSION = "19";
   const UPPDATERAD = "24 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -258,14 +258,20 @@
   const idag = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, "0")).join("-"); };
   const datum = (d) => { const [y, m, dag] = d.split("-").map(Number); return new Date(y, m - 1, dag).toLocaleDateString("sv-SE", { day: "numeric", month: "short", year: "numeric" }); };
   function kopplaMina() {
-    const perId = new Map(stallen.map((s) => [s.id, s]));
+    const perId = new Map(stallen.flatMap((s) => [s.id, ...(s.tidigare || [])].map((id) => [id, s])));
     for (const m of mina) {
       let s = perId.get(m.id);
       if (!s) {
         const n = norm(m.namn);
         s = stallen.filter((x) => avstand(m, x) < 3 && [x.namn, ...(x.andra_namn || [])].some((y) => norm(y) === n)).sort((a, b) => avstand(m, a) - avstand(m, b))[0];
       }
-      if (!s || s.mitt) continue;
+      if (!s || s.mitt === m) continue;
+      if (s.mitt) { // två sparade ställen har visat sig vara samma
+        s.mitt.sparad ||= m.sparad;
+        s.mitt.besokt ||= m.besokt;
+        mina = mina.filter((x) => x !== m);
+        continue;
+      }
       s.mitt = m;
       m.stalle = s;
       m.id = s.id;

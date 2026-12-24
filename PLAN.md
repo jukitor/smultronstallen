@@ -72,6 +72,18 @@ Kontrollera våren 2027: kyrkcaféerna i Falun, Mora, Avesta och Djurås, och Sk
 - **Kyrkcaféer:** 18 kyrkor med servering står i Linköpings stifts häfte Sommaröppna kyrkor 2026 och på Göta kanals sida. De ligger i `data/kontrollerat.json`. Häftet är en PDF på 41 MB, så `kalla` går till sidan som länkar till det. Tiderna gäller sommaren 2026: läs det nya häftet våren 2027.
 - **Medvetet utelämnat:** kyrkor med servering en enda dag eller högst en vecka, utom Pelarne som redan fanns. Nyköpings församlings övriga sommarkaféer, eftersom datumen på sidan var från 2024.
 
+### Dubbletter, 24 december 2026
+
+Samma ställe kan finnas flera gånger i källorna: med engelskt namn, utan å, ä och ö eller med fel läge. Tre skydd:
+
+1. `bygg_databas.py` slår ihop säkra fall: samma sort inom 3 km, med samma namn bortsett från prickar eller med samma webbsida och ett gemensamt ord.
+2. `data/dubbletter.json` har de fall som en människa har bedömt.
+3. `verktyg/dubbletter.py` visar misstänkta par som ingen har granskat. `ny_version.py` vägrar höja versionen så länge det finns sådana.
+
+Fältet `tidigare` i `stallen.json` har id:n för de poster som slogs ihop, så att sparade favoriter hittar rätt.
+
+Osäkert, ligger kvar som två ställen: Eda hembygdsgård (6 km isär) och Prästgårdens Café i Mörbylånga (13 km isär). Troligen är det ena läget fel, men vi vet inte vilket.
+
 ### Hela landet, 24 december 2026
 
 - **Museer:** Wikidata (främst arbetslivsmuseer) och Overture. Konstmuseer, konsthallar, naturum och Skansens hus är borttagna. Ungefär 40 procent saknar länk, och där visar appen en sökknapp.
