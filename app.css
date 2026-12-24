@@ -116,3 +116,5 @@ dialog{padding:9px 12px max(12px,env(safe-area-inset-bottom))}dialog h2{font-siz
 .knappar,.mina{gap:6px;margin-top:8px}.knappar a,.mina button,#tathet span,#resa-visa{min-height:36px}#resa input{height:38px}}
 @media(min-width:760px){[data-tathet] main{grid-template:minmax(0,1fr)/minmax(330px,400px) minmax(0,1fr)}}
 @media(max-height:480px) and (min-width:560px){[data-tathet] main{grid-template:minmax(0,1fr)/minmax(280px,45%) minmax(0,1fr)}}
+/* Overpass sitter högt i sin rad. Flytta ner texten så att luften blir lika stor över versalerna som under sista raden. */
+#lista button>span:not(.marke){position:relative;top:.14em}#lista button>.avst{top:.1em}
