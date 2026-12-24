@@ -116,7 +116,43 @@
     }
   }
   karta.on("moveend", ritaOrter);
-  karta.on("dragstart", () => { folj = false; });
+  karta.on("dragstart", () => { folj = false; hemvy = null; });
+
+  // ---------- Stället högst upp i listan visas på kartan ----------
+  let hemvy = null, sattZoom = null, topp = null, toppVakt = 0; // hemvy: kartan innan listan började styra den
+  const pekare = L.marker([0, 0], { keyboard: false, zIndexOffset: 2000 });
+  pekare.on("click", () => { if (topp) visa(topp); });
+  const listaUpp = () => { hemvy = null; $("listdel").scrollTop = 0; };
+  function markeraTopp() {
+    const kant = $("listdel").getBoundingClientRect().top;
+    const rad = [...$("lista").children].find((li) => { const r = li.getBoundingClientRect(); return li.stalle && r.bottom - kant > r.height * 0.4; });
+    $("lista").querySelector(".topp")?.classList.remove("topp");
+    topp = rad?.stalle || null;
+    if (!topp) return pekare.remove();
+    rad.classList.add("topp");
+    pekare.setLatLng([topp.lat, topp.lon]).setIcon(L.divIcon({ className: "", iconSize: [42, 42], html: `<div class="marke pekare">${marke(topp)}</div>` })).addTo(karta);
+  }
+  // Zoomar ut så mycket som behövs för att stället ska synas, och in igen när man scrollar tillbaka
+  function visaTopp() {
+    if (!topp || document.querySelector("dialog[open]")) return;
+    const animate = !matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if (rutt) return karta.panInside([topp.lat, topp.lon], { padding: [32, 32], animate });
+    if (!hemvy || karta.getZoom() !== sattZoom) hemvy = { mitt: karta.getCenter(), zoom: karta.getZoom() };
+    const mitt = folj ? L.latLng(utgang.lat, utgang.lon) : hemvy.mitt, ruta = karta.getSize();
+    let z = hemvy.zoom;
+    for (; z > 5; z--) {
+      const d = karta.project([topp.lat, topp.lon], z).subtract(karta.project(mitt, z));
+      if (Math.abs(d.x) < ruta.x / 2 - 26 && Math.abs(d.y) < ruta.y / 2 - 26) break;
+    }
+    sattZoom = z;
+    if (z !== karta.getZoom()) karta.setView(mitt, z, { animate });
+  }
+  $("listdel").addEventListener("scroll", () => {
+    requestAnimationFrame(markeraTopp);
+    clearTimeout(toppVakt);
+    // Efter ett eget hopp till listans början ska kartan stå kvar
+    if ($("listdel").scrollTop > 0 || hemvy) toppVakt = setTimeout(visaTopp, 180);
+  }, { passive: true });
 
   // ---------- Lista ----------
   const synliga = () => stallen.filter((s) => (baraMina ? s.mitt : s.grupper.some((g) => aktiva.has(g))) && (!rutt || s.langs.fran <= bredd));
@@ -152,9 +188,10 @@
       m.innerHTML = marke(s);
       const b = el("button", { type: "button" }, m, el("span", {}, el("b", { textContent: s.namn }), el("small", { textContent: beskriv(s) + (s.oppet?.tider.length ? ", tider finns" : "") + (rutt ? `, ${km(s.langs.fran)} från vägen` : "") + (s.mitt?.besokt ? `, besökt ${datum(s.mitt.besokt)}` : "") })), el("span", { className: "avst", textContent: rutt ? `om ${km(Math.max(0, s.langs.efter - har))}` : km(s.avst) }));
       b.onclick = () => visa(s, true);
-      return el("li", {}, b);
+      return el("li", { stalle: s }, b);
     }));
     $("fler").hidden = v.length <= antal;
+    markeraTopp();
   }
   function ritaMarkorer() {
     klungor.clearLayers();
@@ -176,7 +213,7 @@
     visaMina(!baraMina);
     ritaLista();
     ritaMarkorer();
-    $("listdel").scrollTop = 0;
+    listaUpp();
     if (baraMina && !rutt) {
       const v = synliga();
       folj = false;
@@ -245,7 +282,7 @@
     if (vald) vald.markor.setIcon(ikon(vald));
     vald = s;
     s.markor.setIcon(ikon(s, true));
-    if (flytta) { folj = false; karta.setView([s.lat, s.lon], Math.max(karta.getZoom(), 13)); }
+    if (flytta) { folj = false; hemvy = null; karta.setView([s.lat, s.lon], Math.max(karta.getZoom(), 13)); }
     const lank = (href, text, stor) => el("a", { href, textContent: text, target: "_blank", rel: "noopener", className: stor ? "stor" : "" });
     const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent), mal = `${s.lat},${s.lon}`;
     const knappar = el("div", { className: "knappar" },
@@ -289,6 +326,7 @@
     if (!$("stalle").open) $("stalle").showModal();
   }
   $("om-knapp").onclick = () => $("om").showModal();
+  $("stalle").addEventListener("close", () => { if (vald) vald.markor.setIcon(ikon(vald)); vald = null; });
   $("om").querySelector(".stang").onclick = () => $("om").close();
   for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", (e) => { if (e.target === d && e.offsetY < 0) d.close(); });
 
@@ -301,7 +339,7 @@
     harMarkor.setLatLng([u.lat, u.lon]).setIcon(L.divIcon({ className: "har" + (u.jag ? "" : " ort"), iconSize: [18, 18] })).addTo(karta);
     if (zoom) karta.setView([u.lat, u.lon], zoom);
     ritaLista();
-    $("listdel").scrollTop = 0;
+    listaUpp();
   }
   function stoppaVakt() {
     if (vakt !== null) navigator.geolocation.clearWatch(vakt);
@@ -527,7 +565,7 @@
     ritaRutt();
     ritaLista();
     ritaMarkorer();
-    $("listdel").scrollTop = 0;
+    listaUpp();
     return true;
   }
   function avslutaRutt() {
@@ -539,7 +577,7 @@
     ritaMarkorer();
   }
   $("langs").onclick = () => {
-    if (rutt) { avslutaRutt(); karta.setView([utgang.lat, utgang.lon], utgang.zoom || 11); return ritaLista(); }
+    if (rutt) { avslutaRutt(); listaUpp(); karta.setView([utgang.lat, utgang.lon], utgang.zoom || 11); return ritaLista(); }
     if (!stallen.length) return;
     valj("fran", utgang);
     $("resa").showModal();
