@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "20";
+  const VERSION = "21";
   const UPPDATERAD = "24 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -350,6 +350,21 @@
   $("om-knapp").onclick = () => $("om").showModal();
   $("stalle").addEventListener("close", () => { if (vald) vald.markor.setIcon(ikon(vald)); vald = null; });
   $("om").querySelector(".stang").onclick = () => $("om").close();
+  // Hur kompakt appen är: 0, 1 eller 2. Storlekarna står i app.css, och index.html sätter läget innan sidan ritas.
+  const rot = document.documentElement;
+  $("inst-knapp").onclick = () => $("inst").showModal();
+  $("inst").querySelector(".stang").onclick = () => $("inst").close();
+  for (const val of $("tathet").elements) {
+    val.checked = val.value === (rot.dataset.tathet || "0");
+    val.onchange = () => {
+      minne.spara("tathet", +val.value);
+      const rad = $("lista").querySelector(".topp"), lista = $("listdel"), forut = lista.scrollTop;
+      rot.dataset.tathet = val.value;
+      // Samma ställe ska ligga överst även när raderna får en annan höjd
+      if (forut && rad) lista.scrollTop += rad.getBoundingClientRect().top - lista.getBoundingClientRect().top;
+      egetHopp = lista.scrollTop !== forut;
+    };
+  }
   for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", (e) => { if (e.target === d && e.offsetY < 0) d.close(); });
 
   // ---------- Position ----------

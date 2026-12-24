@@ -13,12 +13,16 @@
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.css">
 <link rel="stylesheet" href="app.css">
+<script>try { document.documentElement.dataset.tathet = +localStorage.getItem("smultron.tathet") || 0 } catch { /* privat läge */ }</script>
 </head>
 <body>
 <header>
   <div class="rad">
     <h1><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#g-hembygd"/></svg>Smultronställen</h1>
-    <button id="om-knapp" class="tyst" type="button">Om</button>
+    <div class="hoger">
+      <button id="inst-knapp" class="tyst" type="button" aria-label="Inställningar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M3 7h9m6 0h3M3 17h3m6 0h9"/><circle cx="15" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      <button id="om-knapp" class="tyst" type="button">Om</button>
+    </div>
   </div>
   <div class="rad sokrad">
     <input id="sok" type="search" placeholder="Sök ort eller ställe" aria-label="Sök ort eller ställe" autocomplete="off" enterkeyhint="search">
@@ -54,6 +58,17 @@
     <button id="resa-visa" type="submit">Visa ställen</button>
   </form>
   <p class="liten">Vägen räknas ut i din telefon och är ungefärlig. Den tar inte hänsyn till vägarbeten eller färjor.</p>
+</dialog>
+<dialog id="inst" aria-labelledby="inst-rubrik">
+  <button class="stang" type="button" aria-label="Stäng">×</button>
+  <h2 id="inst-rubrik">Inställningar</h2>
+  <fieldset id="tathet">
+    <legend>Hur tätt ska det vara?</legend>
+    <label><input type="radio" name="tathet" value="0"><span>Luftigt</span></label>
+    <label><input type="radio" name="tathet" value="1"><span>Kompakt</span></label>
+    <label><input type="radio" name="tathet" value="2"><span>Tätast</span></label>
+  </fieldset>
+  <p class="liten">Tätare ger mindre text och fler ställen i listan. Valet sparas i den här telefonen.</p>
 </dialog>
 <dialog id="om" aria-labelledby="om-rubrik">
   <button class="stang" type="button" aria-label="Stäng">×</button>

@@ -83,3 +83,25 @@ dialog p{margin:10px 0}
 .mina svg{width:20px;height:20px;flex:none}.mina button[aria-pressed=true]{background:var(--skylt);border-color:var(--skylt);color:#fff}
 .marke{position:relative}.marke i{position:absolute;right:-9px;top:-9px;width:20px;height:20px;border-radius:50%;background:var(--bar);color:#fff;border:2px solid #fff;display:grid;place-items:center}.marke i svg,#karta .marke i svg{width:11px;height:11px}
 #filter #f-mina[aria-pressed=true]{background:var(--bar);border-color:var(--bar)}#filter.mina-pa button:not(#f-mina){opacity:.45}
+.hoger{display:flex;flex:none}#inst-knapp{width:44px;display:grid;place-items:center;margin:0}#inst-knapp svg{width:24px;height:24px}
+#inst::backdrop{background:#1b131055}/* ljusare, så att man ser ändringen bakom */
+#tathet{border:0;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#tathet legend{font-weight:700;padding:0 0 8px}
+#tathet label{position:relative}#tathet input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#tathet span{display:grid;place-items:center;min-height:50px;border:2px solid var(--linje);border-radius:8px;padding:4px 6px 0}
+#tathet :checked+span{background:var(--skylt);border-color:var(--skylt);color:#fff;font-weight:700}#tathet :focus-visible+span{outline:3px solid var(--bar);outline-offset:2px}
+/* Tätare lägen. Skrivfälten stannar på 16px, annars zoomar iPhone in när man skriver. */
+[data-tathet="1"]{body{font-size:16px;line-height:1.4}button{min-height:40px}input{font-size:16px}
+header{padding:4px 14px 9px}h1{font-size:21px}h1 svg{width:24px;height:24px}#sok,#nara{height:42px}
+#filter{padding:7px 14px;gap:7px}#listdel{padding:9px 14px max(24px,env(safe-area-inset-bottom))}h2{font-size:19px}.rubrikrad h2{padding-top:10px}
+#lista button{padding:7px 0;gap:11px;grid-template-columns:36px minmax(0,1fr) auto}#lista .marke{width:34px;height:34px}#lista .marke svg{width:20px;height:20px}#lista .marke i svg{width:11px;height:11px}
+#lista small,.liten,#traffar span,#bredd span{font-size:14px}#traffar button{padding:7px 14px}
+dialog{padding:16px 16px max(20px,env(safe-area-inset-bottom))}dialog h2{font-size:23px}dialog p{margin:8px 0}.knappar a,.mina button,#tathet span{min-height:46px}}
+[data-tathet="2"]{body{font-size:15px;line-height:1.35}button{min-height:36px}input{font-size:16px}
+header{padding:2px 12px 7px}h1{font-size:19px}h1 svg{width:21px;height:21px}#sok,#nara{height:38px}
+#filter{padding:5px 12px;gap:6px}#filter button{padding-inline:7px 10px;gap:5px}#filter svg{width:17px;height:17px}
+#listdel{padding:5px 12px max(20px,env(safe-area-inset-bottom))}h2{font-size:17px}.rubrikrad{margin-bottom:2px}.rubrikrad h2{padding-top:9px}
+#lista button{padding:4px 0;gap:10px;grid-template-columns:30px minmax(0,1fr) auto}#lista b{line-height:1.2}#lista small{display:block;line-height:1.25}
+#lista .marke{width:28px;height:28px;border-radius:6px}#lista .marke svg{width:17px;height:17px}#lista .marke i{width:17px;height:17px;right:-7px;top:-7px}#lista .marke i svg{width:9px;height:9px}
+#lista small,.liten,#traffar span,#bredd span{font-size:13px}#traffar button{padding:5px 12px}
+dialog{padding:12px 14px max(16px,env(safe-area-inset-bottom))}dialog h2{font-size:20px}dialog p{margin:6px 0}.stang{right:6px;top:4px}
+.knappar,.mina{gap:8px;margin-top:10px}.knappar a,.mina button,#tathet span,#resa-visa{min-height:42px}#resa input{height:42px}#resa label{margin-top:8px}}
