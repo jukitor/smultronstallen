@@ -510,5 +510,11 @@
     if (minne.las("position") && (!resa || resa.fran.jag)) naraMig();
   }
   start();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { /* saknas i förhandsvisning */ });
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+      // En app på hemskärmen kan ligga öppen i dagar: leta efter ny version när den visas igen
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
+    }).catch(() => { /* saknas i förhandsvisning */ });
+    caches.keys().then((k) => { $("version").textContent = "Version " + (k.filter((n) => n.startsWith("smultron-")).sort().pop() || "").replace("smultron-v", ""); }).catch(() => {});
+  }
 }

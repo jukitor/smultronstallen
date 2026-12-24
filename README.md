@@ -8,7 +8,7 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 |---|---|
 | `index.html`, `app.css`, `app.js` | appen |
 | `rutt.js`, `data/vagnat.json` | ruttberäkning i telefonen och vägnätet den använder |
-| `sw.js` | gör att appen fungerar utan täckning. Höj `CACHE` om fillistan ändras |
+| `sw.js` | gör att appen fungerar utan täckning. Höj numret i `CACHE` vid varje ändring, annars kan telefoner visa en gammal version |
 | `data/stallen.json` | ställena som visas |
 | `data/kontrollerat.json` | uppgifter lästa på ställets egen sida, med källa och datum. Redigeras för hand |
 | `data/orter.json`, `data/karta.json` | ortregister och inbyggd karta |
