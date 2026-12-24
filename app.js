@@ -156,6 +156,15 @@
   const synliga = () => stallen.filter((s) => (baraMina ? s.mitt : s.grupper.some((g) => aktiva.has(g))) && (!rutt || s.langs.fran <= bredd));
   const beskriv = (s) => [s.typ, s.ort].filter(Boolean).join(", ");
 
+  // Fyller på listan innan man når slutet av den
+  let fyllPa = () => {};
+  const slutvakt = new IntersectionObserver((h) => { if (h.at(-1).isIntersecting) fyllPa(); }, { root: $("listdel"), rootMargin: "0px 0px 1000px" });
+  function vaktaSlutet(finnsFler) {
+    slutvakt.disconnect();
+    $("fler").hidden = !finnsFler;
+    if (finnsFler) slutvakt.observe($("fler")); // börjar om, så att den även säger till när slutet redan är nära
+  }
+
   function ritaLista() {
     if (!stallen.length) return;
     for (const s of stallen) s.avst = avstand(utgang, s);
@@ -181,21 +190,26 @@
     $("bredd").hidden = !rutt;
     if (baraMina && !v.length) $("lista").replaceChildren(el("li", { textContent: rutt && mina.length ? "Inget av dina ställen ligger så nära vägen." : "Du har inte sparat något ännu. Öppna ett ställe och tryck på Spara eller Har varit här." }));
     else if (rutt && !v.length) $("lista").replaceChildren(el("li", { textContent: "Inga ställen så nära vägen. Välj ett större avstånd eller fler kategorier." }));
-    else    $("lista").replaceChildren(...v.slice(0, antal).map((s) => {
+    else $("lista").replaceChildren(...v.slice(0, antal).map(rad));
+    fyllPa = () => {
+      $("lista").append(...v.slice(antal, antal + SIDA).map(rad));
+      antal += SIDA;
+      vaktaSlutet(v.length > antal);
+    };
+    vaktaSlutet(v.length > antal);
+    markeraTopp();
+    function rad(s) {
       const m = el("span", { className: "marke" });
       m.innerHTML = marke(s);
       const b = el("button", { type: "button" }, m, el("span", {}, el("b", { textContent: s.namn }), el("small", { textContent: beskriv(s) + (s.oppet?.tider.length ? ", tider finns" : "") + (rutt ? `, ${km(s.langs.fran)} från vägen` : "") + (s.mitt?.besokt ? `, besökt ${datum(s.mitt.besokt)}` : "") })), el("span", { className: "avst", textContent: rutt ? `om ${km(Math.max(0, s.langs.efter - har))}` : km(s.avst) }));
       b.onclick = () => visa(s, true);
       return el("li", { stalle: s }, b);
-    }));
-    $("fler").hidden = v.length <= antal;
-    markeraTopp();
+    }
   }
   function ritaMarkorer() {
     klungor.clearLayers();
     klungor.addLayers(synliga().map((s) => s.markor));
   }
-  $("fler").onclick = () => { antal += SIDA; ritaLista(); };
 
   const minaKnapp = el("button", { type: "button", id: "f-mina" });
   minaKnapp.innerHTML = glyf("mina");

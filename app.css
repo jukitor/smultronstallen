@@ -51,7 +51,7 @@ h2{font-size:21px;line-height:1.15;margin:0 0 6px}
 .ortnamn{color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land);pointer-events:none}
 .har{background:#0b67c2;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 6px #0b67c244}
 .har.ort{background:var(--bar);box-shadow:0 0 0 6px #c4152f44}
-#fler{width:100%;margin-top:14px;background:var(--skylt);color:#fff;font-weight:700}
+#fler{height:1px}
 dialog{background:var(--bg);color:var(--ink);border:0;border-radius:16px 16px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:85%;margin:auto auto 0;overflow-y:auto}
 dialog::backdrop{background:#1b1310a6}
 dialog h2{font-size:26px;padding-right:44px;overflow-wrap:anywhere}
