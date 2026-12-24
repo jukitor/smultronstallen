@@ -1,0 +1,18 @@
+const {chromium,devices}=require('playwright');(async()=>{const S=(process.env.BILDER||require('os').tmpdir())+'/',U=process.argv[2]||'http://localhost:8123/',ok=(n,v,x)=>console.log(v?'OK  ':'FEL ',n,v?'':x??'');
+const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],defaultBrowserType:undefined,deviceScaleFactor:1});const p=await c.newPage();p.on('pageerror',e=>console.log('FEL  sidfel',e.message));
+const L1=p.waitForResponse(/smaorter/);await p.goto(U);await p.waitForSelector('#lista li');await L1;await p.waitForTimeout(400);
+const topp=()=>p.innerText('#lista .topp b'),scroll=async y=>{await p.evaluate(y=>{document.getElementById('listdel').scrollTop=y},y);await p.waitForTimeout(700)};
+const inne=()=>p.evaluate(()=>{const e=document.querySelector('.pekare');if(!e)return false;const r=e.getBoundingClientRect(),k=document.getElementById('karta').getBoundingClientRect();return r.left>=k.left-1&&r.right<=k.right+1&&r.top>=k.top-1&&r.bottom<=k.bottom+1});
+const mitt=k=>p.evaluate(k=>{const h=document.querySelector(k).getBoundingClientRect(),m=document.getElementById('karta').getBoundingClientRect();return Math.hypot(h.x+h.width/2-m.x-m.width/2,h.y+h.height/2-m.y-m.height/2)},k),har=()=>mitt('.leaflet-marker-icon.har'),pek=()=>mitt('.pekare');
+const skala=()=>p.evaluate(()=>{const t=[...document.querySelectorAll('.leaflet-tile')].map(x=>+(x.src.match(/org\/(\d+)\//)||[])[1]);return t.at(-1)});
+const forst=()=>p.innerText('#lista li:first-child b');
+ok('första raden markerad från start',await topp()===await forst()&&await p.$$eval('.pekare',x=>x.length)===1);
+await p.fill('#sok','Älvsjö');await p.keyboard.press('Enter');await p.waitForTimeout(800);const z0=await skala();ok('orten kvar i mitten',await har()<3);
+await scroll(130);const a=await topp();ok('andra stället efter scroll',a!==await forst(),a);await p.screenshot({path:S+'p1.png'});
+let alla=true;for(const y of[600,1200,2000,2900]){await scroll(y);if(await pek()>4){alla=false;console.log('    inte i mitten vid',y,await pek(),await topp())}}ok('stället alltid i mitten',alla);await p.screenshot({path:S+'p2.png'});ok('zoomen kvar',await skala()===z0);
+await p.evaluate(()=>{window.n=0;const e=document.getElementById('listdel');e.scrollTop=0;let y=0;window.q=setInterval(()=>{e.scrollTop=y+=25},30)});await p.waitForTimeout(700);const t1=await topp(),d1=await pek();await p.waitForTimeout(500);const t2=await topp();await p.evaluate(()=>clearInterval(window.q));await p.waitForTimeout(600);ok('kartan följer med under scroll',t1!==t2&&await pek()<4);console.log('     avstånd mitt i rörelsen',Math.round(d1));
+await scroll(0);ok('första stället i mitten när man scrollat upp',await pek()<4&&await topp()===await forst());
+await scroll(800);await p.fill('#sok','Leksand');await p.keyboard.press('Enter');await p.waitForTimeout(900);ok('ny ort efter scroll',await topp()===await forst()&&await har()<3&&/Leksand/.test(await p.innerText('#rubrik')));
+const n=await topp();await p.evaluate(()=>document.querySelector('.pekare').click());await p.waitForTimeout(300);ok('tryck på markören öppnar stället',(await p.innerText('#stalle h2'))===n);await p.click('#stalle .stang');await p.waitForTimeout(200);ok('bara en röd markör efter stängning',await p.$$eval('#karta .marke.vald',x=>x.length)===0);
+await p.click('#langs');await p.fill('#fran','Leksand');await p.fill('#till','Uppsala');await p.click('#resa-visa');await p.waitForSelector('#resa:not([open])',{state:'attached'});await p.waitForTimeout(500);alla=true;for(const y of[400,1500,2800]){await scroll(y);alla=alla&&await pek()<4}ok('längs vägen',alla);await p.screenshot({path:S+'p3.png'});
+await b.close()})().catch(e=>{console.log('FEL ',e.message.slice(0,400));process.exit(1)})

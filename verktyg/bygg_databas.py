@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Bygger data/stallen.json av rådata från hamta.py och de handplockade filerna i data/.
+"""Bygger data/stallen.json i två steg:
+
+1. Automatiskt urval ur rådata från hamta.py. Resultatet sparas i data/automatiskt.json.
+2. De handplockade filerna i data/ läggs ovanpå och dubbletter slås ihop.
+
+  python3 verktyg/bygg_databas.py                steg 2. Räcker när man lägger till eller ändrar ställen för hand
+  python3 verktyg/bygg_databas.py <rådatamapp>   båda stegen. Behövs bara med ny rådata eller ändrade urvalsregler
 
 Inga personuppgifter sparas: inga telefonnummer eller e-postadresser, inga föreningar utan känt besöksmål
-(läget kan vara någons hem) och inga loppisar utan egen webbplats (de är ofta hemma hos någon). Kräver: pip install duckdb
-
-  python3 verktyg/bygg_databas.py <rådatamapp>
+(läget kan vara någons hem) och inga loppisar utan egen webbplats (de är ofta hemma hos någon). Steg 1 kräver: pip install duckdb
 """
 import collections, hashlib, json, math, os, re, sys
-import duckdb
 
 from dubbletter import misstankta
 
-RA = sys.argv[1]
+RA = sys.argv[1] if len(sys.argv) > 1 else None
 UT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 CAFE = r"(?:caf[eéè]|kaf[eéè]|(?<!s)kaffe(?!r|kvarn)|fika|servering)"
 # Första träffen blir huvudkategori, alla träffar sparas.
@@ -60,6 +63,7 @@ def doman(p):
 
 
 def poster():
+    import duckdb
     c = duckdb.connect()
     q = f"""select id, names.primary, bbox.xmin, bbox.ymin, addresses[1].locality, websites[1], socials[1],
             confidence, sources[1].dataset, basic_category from '{RA}/place.parquet'
@@ -125,60 +129,6 @@ def samma(a, b):
     return d < 0.3 and bool(ka & kb)
 
 
-alla = []
-for p in poster():
-    n = (p["namn"] or "").strip()
-    kat = [k for k, m in KATEGORIER if re.search(m, n, re.I)]
-    p["ny"] = bool(p.get("museum")) or not kat
-    if not kat and extra(p, n):
-        kat = [extra(p, n)]
-    if not kat or BORT.search(n):
-        continue
-    p.update(namn=n, kategori=kat[0], taggar=kat)
-    # En förening är inte säkert ett besöksmål: adressen kan vara en kontaktpersons
-    p["kontrollera"] = bool(re.search(r"förening|hembygdsvård", n, re.I)) and not re.search(rf"gård|museum|{CAFE}", n, re.I)
-    p["servering"] = True if kat[0] in ("kaffestuga", "konditori") or re.search(CAFE + "|våff", n, re.I) else None
-    alla.append(p)
-
-# Besöksmål före föreningar, sedan säkrast först: bästa posten ger namn och läge
-# Det som bara är med tack vare extra() kommer sist, så att äldre ställen behåller sitt id
-alla.sort(key=lambda p: (p["kontrollera"], p["ny"], -p["saker"], p["kalla"]))
-rutor, ut = collections.defaultdict(list), []
-for p in alla:
-    r = (int(p["lat"] * 10), int(p["lon"] * 10))
-    nara = [q for y in (-1, 0, 1) for x in (-1, 0, 1) for q in rutor[r[0] + y, r[1] + x] if samma(p, q)]
-    if nara:
-        q = min(nara, key=lambda q: avstand(p, q))
-        q["kallor"].append(p["kalla"])
-        q["namnlista"].add(p["namn"])
-        if not karna(q["namn"]) and karna(p["namn"]) and not (p["ny"] and "förening" in p["namn"]):
-            q["namn"] = p["namn"]  # "Hembygdsgården" får det namn som har ortnamnet med
-        q["taggar"] = sorted(set(q["taggar"]) | set(p["taggar"]))
-        for f in ("ort", "webb", "social", "guide", "servering"):
-            q[f] = q.get(f) or p.get(f)
-        continue
-    p["kallor"] = [p["kalla"]]
-    p["namnlista"] = {p["namn"]}
-    rutor[r].append(p)
-    ut.append(p)
-
-res = []
-for p in sorted(ut, key=lambda p: (p["kategori"], p["namn"], p["kalla"])):
-    # Kan vara en privatpersons hem: sparas inte
-    if p["kontrollera"] or (set(p["taggar"]) <= {"loppis"} and not p.get("webb")):
-        continue
-    for f in ("webb", "social"):
-        if p.get(f) and re.search(r"mailto|@|/people/|profile\.php|groups/", p[f]):
-            p[f] = None
-        if p.get(f):  # spårningskoder ska inte följa med när man trycker på länken
-            p[f] = re.sub(r"[?&]$", "", re.sub(r"(?:(?<=[?&])(?:utm_\w+|fbclid|igsh\w*|gclid|eid|__tn__)=[^&#]*&?)+", "", p[f]))
-    if p.get("ort"):
-        p["ort"] = p["ort"].title() if p["ort"].isupper() else p["ort"]
-    rad = dict(id=hashlib.sha1(p["kalla"].encode()).hexdigest()[:10], namn=p["namn"], andra_namn=sorted(p["namnlista"] - {p["namn"]}) or None, kategori=p["kategori"], taggar=p["taggar"],
-               lat=round(p["lat"], 5), lon=round(p["lon"], 5), ort=p.get("ort"), webb=p.get("webb"), social=p.get("social"), guide=p.get("guide"),
-               servering=p.get("servering"), kallor=p["kallor"])
-    res.append({k: v for k, v in rad.items() if v is not None})
-# Museum på en hembygdsgård är samma besöksmål
 NYA = {"museum", "hantverk", "konditori", "kaffestuga", "fabod"}
 
 
@@ -195,16 +145,86 @@ def slaihop(q, p):
             q.setdefault(f, p[f])
 
 
-gardar = [r for r in res if r["kategori"] == "hembygdsgard"]
-for p in [r for r in res if r["kategori"] == "museum"]:
-    q = next((q for q in gardar if abs(q["lat"] - p["lat"]) < 0.02 and samma_mal(q, p, 1)), None)
-    if q:
-        slaihop(q, p)
-        res.remove(p)
+def automatiskt_urval():
+    alla = []
+    for p in poster():
+        n = (p["namn"] or "").strip()
+        kat = [k for k, m in KATEGORIER if re.search(m, n, re.I)]
+        p["ny"] = bool(p.get("museum")) or not kat
+        if not kat and extra(p, n):
+            kat = [extra(p, n)]
+        if not kat or BORT.search(n):
+            continue
+        p.update(namn=n, kategori=kat[0], taggar=kat)
+        # En förening är inte säkert ett besöksmål: adressen kan vara en kontaktpersons
+        p["kontrollera"] = bool(re.search(r"förening|hembygdsvård", n, re.I)) and not re.search(rf"gård|museum|{CAFE}", n, re.I)
+        p["servering"] = True if kat[0] in ("kaffestuga", "konditori") or re.search(CAFE + "|våff", n, re.I) else None
+        alla.append(p)
+
+    # Besöksmål före föreningar, sedan säkrast först: bästa posten ger namn och läge
+    # Det som bara är med tack vare extra() kommer sist, så att äldre ställen behåller sitt id
+    alla.sort(key=lambda p: (p["kontrollera"], p["ny"], -p["saker"], p["kalla"]))
+    rutor, ut = collections.defaultdict(list), []
+    for p in alla:
+        r = (int(p["lat"] * 10), int(p["lon"] * 10))
+        nara = [q for y in (-1, 0, 1) for x in (-1, 0, 1) for q in rutor[r[0] + y, r[1] + x] if samma(p, q)]
+        if nara:
+            q = min(nara, key=lambda q: avstand(p, q))
+            q["kallor"].append(p["kalla"])
+            q["namnlista"].add(p["namn"])
+            if not karna(q["namn"]) and karna(p["namn"]) and not (p["ny"] and "förening" in p["namn"]):
+                q["namn"] = p["namn"]  # "Hembygdsgården" får det namn som har ortnamnet med
+            q["taggar"] = sorted(set(q["taggar"]) | set(p["taggar"]))
+            for f in ("ort", "webb", "social", "guide", "servering"):
+                q[f] = q.get(f) or p.get(f)
+            continue
+        p["kallor"] = [p["kalla"]]
+        p["namnlista"] = {p["namn"]}
+        rutor[r].append(p)
+        ut.append(p)
+
+    res = []
+    for p in sorted(ut, key=lambda p: (p["kategori"], p["namn"], p["kalla"])):
+        # Kan vara en privatpersons hem: sparas inte
+        if p["kontrollera"] or (set(p["taggar"]) <= {"loppis"} and not p.get("webb")):
+            continue
+        for f in ("webb", "social"):
+            if p.get(f) and re.search(r"mailto|@|/people/|profile\.php|groups/", p[f]):
+                p[f] = None
+            if p.get(f):  # spårningskoder ska inte följa med när man trycker på länken
+                p[f] = re.sub(r"[?&]$", "", re.sub(r"(?:(?<=[?&])(?:utm_\w+|fbclid|igsh\w*|gclid|eid|__tn__)=[^&#]*&?)+", "", p[f]))
+        if p.get("ort"):
+            p["ort"] = p["ort"].title() if p["ort"].isupper() else p["ort"]
+        rad = dict(id=hashlib.sha1(p["kalla"].encode()).hexdigest()[:10], namn=p["namn"], andra_namn=sorted(p["namnlista"] - {p["namn"]}) or None, kategori=p["kategori"], taggar=p["taggar"],
+                   lat=round(p["lat"], 5), lon=round(p["lon"], 5), ort=p.get("ort"), webb=p.get("webb"), social=p.get("social"), guide=p.get("guide"),
+                   servering=p.get("servering"), kallor=p["kallor"])
+        res.append({k: v for k, v in rad.items() if v is not None})
+    # Museum på en hembygdsgård är samma besöksmål
+    gardar = [r for r in res if r["kategori"] == "hembygdsgard"]
+    for p in [r for r in res if r["kategori"] == "museum"]:
+        q = next((q for q in gardar if abs(q["lat"] - p["lat"]) < 0.02 and samma_mal(q, p, 1)), None)
+        if q:
+            slaihop(q, p)
+            res.remove(p)
+    print(len(alla), "poster in")
+    return res
+
+
+# Handplockade listor. Ordningen spelar roll: en senare lista kan förbättra ställen ur en tidigare
+LISTOR = ("dalarna", "fabodar", "smaland", "stockholm_malmo", "turistsidor", "skaraborg", "oland", "halsingland")
+AUTO = os.path.join(UT, "automatiskt.json")
+if RA:
+    res = automatiskt_urval()
+    with open(AUTO, "w") as f:
+        f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in res) + "\n]\n")
+else:
+    with open(AUTO) as f:
+        res = json.load(f)
 
 # Handplockat urval: fler sorters ställen, bättre namn och egna webbadresser
 perid = {r["id"]: r for r in res}
-for k in [k for fil in ("dalarna", "fabodar", "smaland", "stockholm_malmo", "turistsidor", "skaraborg", "oland", "halsingland") for k in json.load(open(os.path.join(UT, fil + ".json")))]:
+# Ett nytt område läggs sist i LISTOR, se LAGG_TILL_OMRADE.md
+for k in [k for fil in LISTOR for k in json.load(open(os.path.join(UT, fil + ".json")))]:
     kalla, gammal = k.pop("kalla"), perid.get(k.pop("ersatter", None))
     egen = k.pop("egen", False)  # eget ställe även om något annat ligger intill
     if gammal:  # id:t behålls, så att sparade favoriter hittar rätt
@@ -269,7 +289,7 @@ for r in res:
 
 with open(os.path.join(UT, "stallen.json"), "w") as f:
     f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in res) + "\n]\n")
-print(len(alla), "poster in,", len(res), "ställen ut")
+print(len(res), "ställen ut")
 for k, n in collections.Counter(r["kategori"] for r in res).most_common():
     v = [r for r in res if r["kategori"] == k]
     print(f"  {k:18}{n:5}  servering {sum('servering' in r for r in v):4}  webb/social {sum('webb' in r or 'social' in r for r in v):4}")

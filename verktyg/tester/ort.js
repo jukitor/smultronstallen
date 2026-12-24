@@ -1,0 +1,26 @@
+const {chromium,devices}=require('playwright');(async()=>{const S=(process.env.BILDER||require('os').tmpdir())+'/',U=process.argv[2]||'http://localhost:8123/',ok=(n,v,x)=>console.log(v?'OK  ':'FEL ',n,v?'':x||'');
+const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],defaultBrowserType:undefined,deviceScaleFactor:1});const p=await c.newPage();p.on('pageerror',e=>console.log('FEL  sidfel',e.message));
+let osm=0;await p.route('**://nominatim.openstreetmap.org/**',r=>{osm++;const q=new URL(r.request().url()).searchParams.get('q');r.fulfill({status:q==='krasch nu'?500:200,headers:{'access-control-allow-origin':'*'},contentType:'application/json',body:JSON.stringify(/storgatan/i.test(q)?[{name:'Storgatan',display_name:'Storgatan, Växjö',lat:'56.878',lon:'14.81',place_rank:26,address:{municipality:'Växjö kommun',county:'Kronobergs län'}}]:[])})});
+const L=p.waitForResponse(/smaorter/);await p.goto(U);await p.waitForSelector('#lista li');await L;await p.waitForTimeout(500);
+// Var hamnar orten på kartan? Pricken ska ligga mitt i kartrutan
+const mitt=()=>p.evaluate(()=>{const k=document.getElementById('karta').getBoundingClientRect(),h=document.querySelector('.leaflet-marker-icon.har').getBoundingClientRect();return Math.hypot(h.x+h.width/2-k.x-k.width/2,h.y+h.height/2-k.y-k.height/2)});
+const traffar=async q=>{await p.fill('#sok',q);return p.$$eval('#traffar button',x=>x.map(y=>y.innerText.replace(/\n/g,' | ')))};
+for(const [q,vill] of [['Älvsjö',/Nära Älvsjö \| Stadsdel i Stockholms/],['alvsjo',/Älvsjö.*Stockholm/],['Södermalm',/Stockholms kommun/],['Vasastan',/Vasastaden.*(Stockholm|Göteborg)/],['Hisingen',/Ö i Göteborg/],['Utö',/Ö i Haninge/],['Röttle',/By i Jönköping/],['Leksand',/Ort i Dalarnas/],['Uppsala',/Ort i Uppsala/],['Haga Orust',/Haga \| By i Orust/],['Stáloluokta',/Jokkmokk|Kvikkjokk|Stálo/]]){
+ const t=await traffar(q);ok('sök '+q,vill.test(t[0]),t.slice(0,3).join(' // '));await p.keyboard.press('Enter');await p.waitForTimeout(350);const m=await mitt();ok('  mitt på kartan',m<3,m)}
+await traffar('Älvsjö');await p.screenshot({path:S+'o1.png'});await p.keyboard.press('Enter');await p.waitForTimeout(1500);await p.screenshot({path:S+'o2.png'});
+ok('rubrik',/Nära Älvsjö/.test(await p.innerText('#rubrik')));
+await p.reload();await p.waitForSelector('#lista li');ok('orten minns efter omladdning',/Älvsjö/.test(await p.innerText('#rubrik'))&&await mitt()<3);await p.waitForTimeout(800);
+ok('ingen fråga till OSM medan man skriver',osm===0);
+await p.fill('#sok','');await p.focus('#sok');await p.keyboard.type('Storgatan 1 Växjö',{delay:60});await p.waitForTimeout(300);ok('väntar tills man skrivit klart',osm===0);await p.waitForFunction(()=>/Kronoberg/.test(document.querySelector('#traffar').innerText));await p.keyboard.press('Enter');await p.waitForTimeout(400);ok('OSM-träff centreras',/Storgatan/.test(await p.innerText('#rubrik'))&&await mitt()<3);
+ok('en enda fråga',osm===1,osm);await traffar('qwxqwx');await p.waitForTimeout(1900);ok('OSM hittar inget',/hittar inte heller/.test(await p.innerText('#traffar')));
+await traffar('krasch nu');await p.keyboard.press('Enter');await p.waitForTimeout(300);ok('OSM svarar inte',/inget svar/.test(await p.innerText('#traffar')));
+await p.fill('#sok','');
+// Längs vägen
+await p.click('#langs');await p.fill('#fran','Älvsjö');await p.click('#fran-forslag button');await p.fill('#till','Röttle');await p.screenshot({path:S+'o3.png'});await p.click('#till-forslag button');await p.click('#resa-visa');await p.waitForSelector('#resa:not([open])',{state:'attached'});
+ok('väg Älvsjö–Röttle',/Älvsjö till Röttle, 2[5-9]\d/.test(await p.innerText('#rubrik')),await p.innerText('#rubrik'));await p.screenshot({path:S+'o4.png'});await p.click('#langs');
+await p.click('#langs');await p.fill('#fran','Leksand');await p.fill('#till','Torpa');await p.click('#resa-visa');ok('flera med samma namn ger val',/flera orter/.test(await p.innerText('#resa-fel'))&&(await p.$$('#till-forslag button')).length>5);
+await p.fill('#till','Torpa Vetlanda');await p.waitForTimeout(100);console.log('    ',await p.$$eval('#till-forslag button',x=>x.slice(0,3).map(y=>y.innerText)));
+await p.fill('#till','Storgatan 1 Växjö');await p.focus('#till');await p.waitForFunction(()=>/Kronoberg/.test(document.querySelector('#till-forslag').innerText));await p.click('#till-forslag button');await p.click('#resa-visa');await p.waitForSelector('#resa:not([open])',{state:'attached'});ok('väg till OSM-träff',/till Storgatan/.test(await p.innerText('#rubrik')));await p.click('#langs');
+await p.click('#langs');await p.fill('#fran','Uppsala');await p.fill('#till','Stáloluokta');await p.click('#resa-visa');await p.waitForSelector('#resa:not([open])',{state:'attached'});ok('väg till fjälls',/till St/.test(await p.innerText('#rubrik')));await p.click('#langs');
+const t=await p.evaluate(()=>{const s=document.getElementById('sok'),t=performance.now();for(const q of ['al','alv','sto','torpa','haga orust']){s.value=q;s.dispatchEvent(new Event('input'))}return (performance.now()-t)/5});ok('snabb sökning '+Math.round(t)+' ms',t<150);
+ok('ingen sidscroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await b.close()})().catch(e=>{console.log('FEL ',e.message.slice(0,400));process.exit(1)})

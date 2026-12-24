@@ -67,7 +67,7 @@ Kontrollera våren 2027: kyrkcaféerna i Falun, Mora, Avesta och Djurås, och Sk
 
 ### Turistsidor längs Stockholm–Malmö, 24 december 2026
 
-`data/turistsidor.json` bygger på sidor som vi har läst hos Nyköpingsguiden, Visit Linköping, Göta kanal, Upplev Vadstena och Visit Skåne. Alla fem tillåter automatisk läsning i robots.txt. Vi hämtade en sida i taget och tog bara med namn, läge, länk och en egen kort beskrivning. Fältet `guide` länkar till källan.
+`data/turistsidor.json` bygger på sidor som vi har läst hos Nyköpingsguiden, Visit Linköping, Göta kanal, Upplev Vadstena och Visit Skåne. Fyra av dem tillåter automatisk läsning i robots.txt. Visit Skåne säger nej till AI-robotar, vilket vi missade vid insamlingen och upptäckte den 24 december 2026. De 26 ställena därifrån ligger kvar tills ägaren har bestämt, och sidan läses inte igen. Vi hämtade en sida i taget och tog bara med namn, läge, länk och en egen kort beskrivning. Fältet `guide` länkar till källan.
 
 - **Kyrkcaféer:** 18 kyrkor med servering står i Linköpings stifts häfte Sommaröppna kyrkor 2026 och på Göta kanals sida. De ligger i `data/kontrollerat.json`. Häftet är en PDF på 41 MB, så `kalla` går till sidan som länkar till det. Tiderna gäller sommaren 2026: läs det nya häftet våren 2027.
 - **Medvetet utelämnat:** kyrkor med servering en enda dag eller högst en vecka, utom Pelarne som redan fanns. Nyköpings församlings övriga sommarkaféer, eftersom datumen på sidan var från 2024.
@@ -137,12 +137,19 @@ OpenStreetMap-data har licensen ODbL: appen ska visa "© OpenStreetMaps bidragsg
 
 ## Uppdatera databasen
 
+Så lägger man till ett område, steg för steg: [LAGG_TILL_OMRADE.md](LAGG_TILL_OMRADE.md).
+
+Efter en ändring i någon av de handplockade filerna i `data/` räcker `python3 verktyg/bygg_databas.py`. Det automatiska urvalet ligger sparat i `data/automatiskt.json`, så rådata behövs inte.
+
+Rådata behövs bara för att söka lägen, ändra urvalsreglerna eller hämta en nyare utgåva:
+
 ```
 pip install pyarrow duckdb shapely
-python3 verktyg/hamta.py /tmp/radata
-python3 verktyg/bygg_databas.py /tmp/radata
+python3 verktyg/hamta.py /tmp/radata [utgåva]
+python3 verktyg/bygg_databas.py /tmp/radata   # gör om urvalet och skriver över data/automatiskt.json
 python3 verktyg/hamta_karta.py        # karta och ortregister, behövs sällan
 python3 verktyg/hamta_orter.py        # småbyar, stadsdelar och öar, behövs sällan
 python3 verktyg/hamta_vagnat.py       # vägnät för Längs vägen, behövs sällan
-node verktyg/testa_rutt.js            # jämför med kända köravstånd
 ```
+
+En ny utgåva av Overture kan ge ställen nya id:n. Då tappar `ersatter`, `dubbletter.json` och telefonernas sparade favoriter kontakten med dem. Jämför därför alltid id:n före och efter, och gör det som ett eget arbete, aldrig samtidigt som ett nytt område.

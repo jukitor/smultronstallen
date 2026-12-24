@@ -1,6 +1,6 @@
 # Smultronställen
 
-Webbapp för mobilen som hittar hembygdsgårdar, kyrkcaféer, sommarcaféer och andra svenska smultronställen nära dig på bilturen. Se [PLAN.md](PLAN.md) för plan, databasens luckor och licenser.
+Webbapp för mobilen som hittar hembygdsgårdar, kyrkcaféer, sommarcaféer och andra svenska smultronställen nära dig på bilturen. Se [PLAN.md](PLAN.md) för plan, databasens luckor och licenser, och [LAGG_TILL_OMRADE.md](LAGG_TILL_OMRADE.md) för hur man lägger till fler landskap och orter.
 
 Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.server` och öppna http://localhost:8000. Positionen kräver https eller localhost.
 
@@ -18,11 +18,14 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 | `data/skaraborg.json` | handplockat i Skaraborg från vastsverige.com. Samma format |
 | `data/oland.json` | handplockat på Öland från oland.se. Samma format |
 | `data/halsingland.json` | handplockat i Hälsingland från gladahudik.se, visitsoderhamn.se, bollnas.se och Region Gävleborgs guide till hälsingegårdarna. Samma format |
+| `data/automatiskt.json` | det automatiska urvalet ur öppna data, före de handplockade listorna. Skrivs av `verktyg/bygg_databas.py`, ändras inte för hand |
 | `data/dubbletter.json` | dubbletter som slås ihop för hand |
 | `data/ej_dubbletter.json` | par som liknar varandra men är granskade och är olika ställen. Se `verktyg/dubbletter.py` |
 | `data/orter.json`, `data/karta.json` | städer och större byar, och inbyggd karta |
 | `data/smaorter.json` | småbyar, stadsdelar, öar och kommuner, byggs av `verktyg/hamta_orter.py` |
 | `verktyg/` | skript som hämtar öppna data och bygger filerna i `data/` |
+| `verktyg/omrade.py` | hjälp för att samla ställen i ett nytt område |
+| `verktyg/tester/` | tester i en riktig webbläsare. Kör `bash verktyg/tester/kor.sh` |
 | `vendor/` | Leaflet, Leaflet.markercluster och typsnittet Overpass |
 
 Data: © OpenStreetMaps bidragsgivare (ODbL), Overture Maps Foundation, Wikidata.

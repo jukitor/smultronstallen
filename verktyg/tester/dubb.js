@@ -1,0 +1,8 @@
+const {chromium,devices}=require('playwright');(async()=>{const U=process.argv[2],ok=(n,v,x)=>console.log(v?'OK  ':'FEL ',n,v?'':x??'');
+const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],defaultBrowserType:undefined,deviceScaleFactor:1});
+await c.addInitScript(()=>{if(!localStorage.getItem('smultron.mina'))localStorage.setItem('smultron.mina',JSON.stringify([{id:'e846d92be4',namn:'Lasse Åbergs Museum',lat:59.57779,lon:17.52539,sparad:true},{id:'e4209de207',namn:'Abergs Museum',lat:59.55793,lon:17.52025,besokt:'2026-07-01'},{id:'e1b78c5d99',namn:'Bergdala Glasmuseum',lat:56.83467,lon:15.22222,sparad:true}]))});
+const p=await c.newPage();p.on('pageerror',e=>console.log('FEL ',e.message));await p.goto(U);await p.waitForSelector('#lista li');
+await p.click('#f-mina');await p.waitForTimeout(500);const l=await p.$$eval('#lista li b',x=>x.map(y=>y.textContent));ok('favoriter följer med',l.length===2&&l.includes('Åbergs Museum')&&l.includes('Bergdala glastekniska museum'),JSON.stringify(l));
+await p.click('#lista li button:has-text("Åbergs")');await p.waitForSelector('#stalle[open]');const t=await p.innerText('#stalle');ok('sparad och besökt båda kvar',/Sparad/.test(t)&&/Besökt/.test(t),t);ok('kallas även',/Lasse Åbergs/.test(t));
+await p.click('#stalle .stang');await p.click('#f-mina');for(const q of ['åbergs museum','lasse åberg']){await p.fill('#sok',q);await p.waitForTimeout(700);const n=(await p.innerText('#traffar')).match(/Åbergs Museum/g)?.length;ok('sök '+q,n===1,await p.innerText('#traffar'))}
+await b.close()})().catch(e=>{console.log('FEL ',e.message.slice(0,300));process.exit(1)})
