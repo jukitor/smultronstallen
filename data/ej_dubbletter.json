@@ -124,5 +124,8 @@
  {"par": ["46e5b7e652", "a9651f6f76"], "namn": "Edhs snickerimuseum / Ol-Nils i Hårga - Hembygdsgården"},
  {"par": ["3c7c8cb6fd", "ceb981d38e"], "namn": "Lanthandelsmuseet i Önneköp / Önneköps Lanthandel"},
  {"par": ["5ed979715d", "eb1a311a5f"], "namn": "Glass- och våffelstugan i Hembygdsparken / Ängelholms hembygdspark"},
- {"par": ["95645db252", "9fe190b267"], "namn": "Trelleborgen / Trelleborgs Museum"}
+ {"par": ["95645db252", "9fe190b267"], "namn": "Trelleborgen / Trelleborgs Museum"},
+ {"par": ["0821e67309", "93c635d256"], "namn": "Vagnmuseet i Högbo / Högbo bruk"},
+ {"par": ["0873fe2cd4", "b1661a9eaf"], "namn": "Järbo hembygdsgård / Järbo Lanthandel"},
+ {"par": ["0169c16e4e", "0873fe2cd4"], "namn": "Järbo Gårdsbutik / Järbo hembygdsgård"}
 ]

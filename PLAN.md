@@ -110,6 +110,18 @@ Osäkert, att kontrollera våren 2027:
 - Inte med, eftersom läget saknas eller är osäkert: Antikt & Design i Kämpinge, Kullalamm, Köksträdgården i Hällestad, Bondekockens bod och Anne-Britts kuriosa.
 - Läses inte automatiskt: visittrelleborg.se har robotkontroll och ilandskrona.se kräver tio minuter mellan sidorna.
 
+### Gästrikland, 24 december 2026
+
+`data/gastrikland.json` har 80 nya ställen och 32 som fanns men fick bättre uppgifter. Nästan allt kommer från ungefär 190 sidor på visitgavle.se, som täcker Gävle, Sandviken, Ockelbo och Hofors och tillåter automatisk läsning i robots.txt. Axmar bruk kommer från Länsstyrelsen Gävleborg. Bort valdes boende, klädbutiker, vanliga restauranger och naturområden.
+
+Osäkert, att kontrollera våren 2027:
+
+- Sidorna på visitgavle.se saknar datum och är olika gamla. Ställenas egna sidor är inte lästa.
+- Kyrkcaféer: svenskakyrkan.se svarade 403. Ansgariikyrkan och Gamla prästgården i Hedesunda och Kyrkans hus i Ockelbo bygger på sökträffar. Gävle, Valbo, Sandviken, Ovansjö-Järbo, Torsåker, Hofors och Hille är inte klara.
+- Lars Pers i Fors, Oklagård och Åttersta hytta tar bara emot den som ringer innan. Lyckebo Hantverk är mest en webbutik.
+- Inte med, eftersom läget saknas eller är osäkert: Hjärte-saken i Järbo, Loppismagasinet i Oslättfors, Majas Kaffestuga i Gamla Gefle och sommarkaféet på Limön.
+- gavle.se svarar 403 på automatisk läsning och läses inte. wij.se och www2.sandviken.se gick inte att nå.
+
 ### Öland, 24 december 2026
 
 `data/oland.json` täcker hela Öland och bygger på ungefär 300 sidor som vi har läst på oland.se, som tillåter automatisk läsning i robots.txt. 115 ställen är nya och 27 fanns redan men fick bättre uppgifter. Med är kaféer, gårdsbutiker, loppisar, hantverk, museer och väderkvarnar. Bort valdes boende, klädbutiker, vanliga restauranger, fyrar utan verksamhet och naturområden.
