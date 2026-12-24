@@ -1,0 +1,16 @@
+# Smultronställen
+
+Webbapp för mobilen som hittar hembygdsgårdar, kyrkcaféer, sommarcaféer och andra svenska smultronställen nära dig på bilturen. Se [PLAN.md](PLAN.md) för plan, databasens luckor och licenser.
+
+Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.server` och öppna http://localhost:8000. Positionen kräver https eller localhost.
+
+| Fil | Innehåll |
+|---|---|
+| `index.html`, `app.css`, `app.js` | appen |
+| `sw.js` | gör att appen fungerar utan täckning. Höj `CACHE` om fillistan ändras |
+| `data/stallen.json` | ställena som visas |
+| `data/orter.json`, `data/karta.json` | ortregister och inbyggd karta |
+| `verktyg/` | skript som hämtar öppna data och bygger filerna i `data/` |
+| `vendor/` | Leaflet, Leaflet.markercluster och typsnittet Overpass |
+
+Data: © OpenStreetMaps bidragsgivare (ODbL), Overture Maps Foundation, Wikidata.

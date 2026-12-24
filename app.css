@@ -1,0 +1,70 @@
+@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(vendor/overpass-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Overpass;font-weight:700;font-display:swap;src:url(vendor/overpass-latin-700-normal.woff2) format("woff2")}
+/* Färgerna kommer från den bruna turistskylten och smultronet */
+:root{color-scheme:light dark;--skylt:#5a3220;--vit:#fff;--bar:#c4152f;--bg:light-dark(#fff,#1b1310);--ink:light-dark(#2a1810,#f6ece6);--svag:light-dark(#6d574c,#c4aea2);--linje:light-dark(#e3d9d3,#43312a);--lank:light-dark(#a80f26,#ff9aa6);--hav:light-dark(#b9d9e6,#1d3440);--land:light-dark(#eef0df,#2b2c22);--vag:light-dark(#d58b5a,#8a5a3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Overpass,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:8px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+header{background:var(--skylt);color:var(--vit);padding:8px 16px 12px;position:relative;z-index:1100}
+header :focus-visible{outline-color:#fff}
+.rad{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:24px;line-height:1.1;margin:0;display:flex;align-items:center;gap:9px}
+h1 svg{width:27px;height:27px;flex:none}
+.tyst{background:none;padding:0 8px;margin-right:-8px}
+#sok{flex:1;height:46px;border:0;border-radius:8px;padding:2px 12px 0;background:#fff;color:#2a1810;color-scheme:light}
+#sok::placeholder{color:#6d574c}
+#nara{background:var(--bar);color:#fff;font-weight:700;padding:2px 14px 0;display:flex;align-items:center;gap:7px;white-space:nowrap;height:46px;border:2px solid #fff}
+#nara svg{width:17px;fill:currentColor;transform:rotate(45deg)}
+#nara[aria-busy=true]{opacity:.7}
+#traffar{position:absolute;left:16px;right:16px;top:calc(100% - 6px);background:var(--bg);color:var(--ink);border-radius:8px;box-shadow:0 8px 28px #0006;max-height:55vh;overflow:auto;max-width:620px}
+#traffar button{display:block;width:100%;text-align:left;background:none;border-radius:0;padding:9px 14px;border-bottom:1px solid var(--linje)}
+#traffar p{margin:0;padding:14px}
+#traffar span{display:block;color:var(--svag);font-size:15px}
+#filter{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;flex:none;border-bottom:1px solid var(--linje);scrollbar-width:none}
+#filter::-webkit-scrollbar{display:none}
+#filter button{flex:none;display:flex;align-items:center;gap:7px;padding:2px 13px 0 10px;background:none;border:2px solid var(--linje);color:var(--svag)}
+#filter button[aria-pressed=true]{background:var(--skylt);border-color:var(--skylt);color:#fff;font-weight:700}
+#filter svg{width:19px;height:19px}
+main{flex:1;min-height:0;display:grid;grid-template-rows:42% minmax(0,1fr)}
+#karta{background:var(--hav);z-index:0;isolation:isolate;font:inherit}
+#listdel{overflow-y:auto;padding:14px 16px max(28px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+h2{font-size:21px;line-height:1.15;margin:0 0 6px}
+#besked{margin:0 0 12px;padding:10px 12px;border:2px solid var(--bar);border-radius:8px}
+#lista{list-style:none;margin:0;padding:0}
+#lista button{width:100%;text-align:left;background:none;border-radius:0;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linje)}
+#lista b,.kat{overflow-wrap:anywhere}
+#lista b{display:block;line-height:1.25}
+#lista small{color:var(--svag);font-size:15px}
+.avst{font-weight:700;white-space:nowrap}
+.marke{background:var(--skylt);color:#fff;border:2px solid #fff;outline:1px solid var(--skylt);border-radius:7px;display:grid;place-items:center;width:38px;height:38px}
+.marke svg{width:23px;height:23px}
+#karta .marke{width:32px;height:32px;box-shadow:0 2px 5px #0005}#karta .marke svg{width:19px;height:19px}
+#karta .marke.vald{background:var(--bar);outline-color:var(--bar)}
+.klunga{background:var(--skylt);color:#fff;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;box-shadow:0 2px 5px #0005}
+.ortnamn{color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land);pointer-events:none}
+.har{background:#0b67c2;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 6px #0b67c244}
+.har.ort{background:var(--bar);box-shadow:0 0 0 6px #c4152f44}
+#fler{width:100%;margin-top:14px;background:var(--skylt);color:#fff;font-weight:700}
+dialog{background:var(--bg);color:var(--ink);border:0;border-radius:16px 16px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:85%;margin:auto auto 0;overflow-y:auto}
+dialog::backdrop{background:#1b1310a6}
+dialog h2{font-size:26px;padding-right:44px;overflow-wrap:anywhere}
+dialog p{margin:10px 0}
+.stang{position:absolute;right:10px;top:10px;width:44px;background:none;font-size:30px;line-height:1}
+.liten,.kat{color:var(--svag)}.liten{font-size:15px}
+.kat{display:flex;gap:10px;align-items:center}
+.knappar{display:grid;gap:10px;margin-top:16px}
+.knappar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:8px;font-weight:700;text-decoration:none;padding:4px 12px;color:var(--ink);border:2px solid var(--linje)}
+.knappar a.stor{background:var(--bar);border-color:var(--bar);color:#fff}
+.leaflet-container a{color:var(--lank)}
+.leaflet-control-attribution{background:var(--bg)!important;color:var(--ink);font-size:13px}
+.leaflet-bar a{background:var(--bg)!important;color:var(--ink)!important;width:40px!important;height:40px!important;line-height:40px!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .osm{filter:brightness(.75) contrast(1.1)}}
+:root[data-theme=dark] .osm{filter:brightness(.75) contrast(1.1)}
+@media(min-width:760px){main{grid-template:minmax(0,1fr)/minmax(330px,400px) minmax(0,1fr)}#listdel{order:-1;border-right:1px solid var(--linje)}.sokrad{max-width:640px}dialog{margin:auto;border-radius:16px}}
+@media(max-height:480px) and (min-width:560px){main{grid-template:minmax(0,1fr)/minmax(280px,45%) minmax(0,1fr)}#listdel{order:-1}h1{font-size:20px}.tyst{min-height:32px}header{padding-block:4px 8px}#filter{padding-block:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

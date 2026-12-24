@@ -1,0 +1,61 @@
+# Smultronställen: plan
+
+En webbapp för mobilen som visar hembygdsgårdar, kyrkcaféer, sommarcaféer och andra smultronställen nära dig på bilturen.
+
+## Så ska appen fungera
+
+- **Nära mig:** appen frågar efter din position och visar de närmaste ställena som lista och på karta, med avstånd.
+- **Sök:** på namn, ort och kategori.
+- **Filter:** kategori, "har servering" och senare "öppet nu".
+- **Ställets sida:** beskrivning, webb/Facebook, knapp för vägbeskrivning i mobilens kartapp.
+- **Längs vägen:** ange ett mål och se ställen med liten omväg.
+- **Mina smultronställen:** spara favoriter, markera besökta.
+- **Offline:** listan och en enkel inbyggd karta fungerar utan täckning. Den detaljerade kartan kräver nät.
+
+## Teknik
+
+En statisk webbapp (PWA) i ren HTML, CSS och JavaScript, publicerad på GitHub Pages. Den kan läggas på hemskärmen, kräver ingen server och kan utvecklas helt från mobilen. Positionen stannar i telefonen. Karta: Leaflet med OpenStreetMaps kartbilder, som är till för måttlig användning. Får appen många användare behövs en annan kartleverantör. Favoriter sparas i telefonen.
+
+Databasen är filen `data/stallen.json`. En riktig databasserver behövs först om flera personer ska kunna lägga in ställen.
+
+## Databasen
+
+`python3 verktyg/bygg_databas.py` skriver ut antalet per kategori. Källor: Overture Maps (öppna platsdata), OpenStreetMap via Overture och Wikidata, med urval på ord i namnet, samt handkontrollerade uppgifter i `data/kontrollerat.json`.
+
+### Personuppgifter
+
+Databasen ska inte innehålla personuppgifter. Därför sparas inte:
+
+- telefonnummer, e-postadresser eller namn på kontaktpersoner
+- föreningar utan känt besöksmål, eftersom läget kan vara någons hem
+- loppisar utan egen webbplats, eftersom de ofta är hemma hos någon
+
+Företagsnamn kan innehålla ett förnamn ("Kerstins sommarcafé"). Den som vill få bort sitt ställe ska kunna få det. Användarens position lämnar aldrig telefonen.
+
+### Kända luckor
+
+- **Öppettider saknas helt.** Det är den viktigaste luckan, eftersom många ställen bara har öppet några sommarveckor.
+- **Kyrkcaféer är få.** De syns sällan i kartdata utan står på församlingarnas egna sidor.
+- **Servering** är bara känd när den syns i namnet. En hembygdsgård utan märkning kan mycket väl ha kafé.
+- Ställen med namn som inte avslöjar vad de är saknas. Felträffar finns också, eftersom inget är kontrollerat för hand.
+- hembygd.se har ett robotskydd och kan inte läsas automatiskt. Sveriges Hembygdsförbund bör tillfrågas om en lista.
+
+## Steg
+
+1. **Första appen (klar):** nära mig, sök, filter, karta och ställets sida, med dagens databas.
+2. **Bättre data:** kyrkcaféer (Svenska kyrkans öppna data undersöks först), servering och säsong, ett landskap i taget. Varje uppgift får källa och kontrolldatum.
+3. **Bilturen:** längs vägen, favoriter, offline.
+4. **Bidrag:** tipsa om ett ställe eller rätta en uppgift.
+
+## Licenser
+
+OpenStreetMap-data har licensen ODbL: appen ska visa "© OpenStreetMaps bidragsgivare", och en databas som bygger på den ska delas på samma villkor. Overture Places har CDLA-Permissive 2.0, Apache 2.0 eller CC0 beroende på post. Wikidata har CC0. Varje ställe har sina källor i fältet `kallor`.
+
+## Uppdatera databasen
+
+```
+pip install pyarrow duckdb shapely
+python3 verktyg/hamta.py /tmp/radata
+python3 verktyg/bygg_databas.py /tmp/radata
+python3 verktyg/hamta_karta.py        # karta och ortregister, behövs sällan
+```
