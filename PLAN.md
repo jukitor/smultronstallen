@@ -110,6 +110,19 @@ Osäkert, att kontrollera våren 2027:
 - Inte med, eftersom läget saknas eller är osäkert: Antikt & Design i Kämpinge, Kullalamm, Köksträdgården i Hällestad, Bondekockens bod och Anne-Britts kuriosa.
 - Läses inte automatiskt: visittrelleborg.se har robotkontroll och ilandskrona.se kräver tio minuter mellan sidorna.
 
+### Närke, 24 december 2026
+
+`data/narke.json` har 69 nya ställen och 23 som fanns men fick bättre uppgifter. Källorna är ungefär 110 sidor på visitorebro.se, visitaskersund.se, visitkumla.se, hallsberg.se, lekeberg.se och laxa.se, som alla tillåter automatisk läsning i robots.txt. Bort valdes boende, vanliga restauranger, kedjor, stora second hand-butiker och ateljéer som bara tar emot efter överenskommelse.
+
+Osäkert, att kontrollera våren 2027:
+
+- Nästan alla sidor saknar läge. Lägena kommer från Overture och OpenStreetMap. Ungefärliga: Ormesta Glasskafé (stadsdelen), Bageri Sonja (bruket) och kyrkcaféerna i Edsberg, Längbro och Skagershult (kyrkan, inte församlingshemmet).
+- Kyrkcaféer: svenskakyrkan.se svarade 403 efter en sida. De 13 kyrkcaféerna och Tångeråsagården bygger på sökträffar från sommaren 2026. Längbro har en egen sida utan årtal. Inte klara: Askersund, Hallsberg, Lerbäck, Viby, Sköllersta, Glanshammar, Asker och Tived.
+- Café Tonic i Hammar beskrivs som nytt 2023. Kolla att det finns kvar. Kaffestugan på Kvarntorpshögen i Kumla var stängd sommaren 2026 och är inte med.
+- Inte med, eftersom läget saknas: Café Bakfickan och Hjälmarfrukt på Vinön, Åmmebergs grönsaker, konstmuseet Kvarnenart i Mårsäter, Lokal surdegsbageri i Kumla, Rasch-Retro i Knutstorp, Bergsgården i Närkesberg, kyrkans sommarcafé Paradiset i Kumla och Loppans trädgård vid Hjälmare docka.
+- Hembygdsföreningarna i Adolfsberg, Axberg-Hovsta, Kilsbergen, Svennevad, Bo och Åmmeberg är inte med, för ingen källa säger om de har en gård att besöka. hembygd.se läses inte.
+- Loppisar och musterier som bara finns i Overture är inte med.
+
 ### Västmanland, 24 december 2026
 
 `data/vastmanland.json` täcker landskapet, alltså även Nora, Lindesberg och Kopparberg i Örebro län. 140 ställen är nya och 50 fanns men fick bättre uppgifter. Källorna är ungefär 330 sidor på visitvasteras.se, visithallstahammar.se, fagersta.se, surahammar.se, visitkopparberg.se, visitlindesberg.se, visitnora.se och turistsidorna för Köping, Arboga och Kungsör, som alla tillåter automatisk läsning i robots.txt. Salas ställen kommer från silvergruvans sida och kommunens cykelfolder från 2023. Bort valdes boende, kedjor, vanliga restauranger och stora second hand-butiker.

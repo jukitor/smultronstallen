@@ -21,6 +21,7 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 | `data/skane.json` | handplockat i Skåne från Øresundsbrons guider, Visit Lund och kommunernas guider. Samma format |
 | `data/gastrikland.json` | handplockat i Gästrikland från Visit Gävles guide till hela landskapet. Samma format |
 | `data/vastmanland.json` | handplockat i landskapet Västmanland, även Nora, Lindesberg och Kopparberg, från kommunernas turistsidor. Samma format |
+| `data/narke.json` | handplockat i Närke, från Visit Örebro, Visit Askersund, Visit Kumla och Hallsbergs och Lekebergs kommuner. Samma format |
 | `data/automatiskt.json` | det automatiska urvalet ur öppna data, före de handplockade listorna. Skrivs av `verktyg/bygg_databas.py`, ändras inte för hand |
 | `data/dubbletter.json` | dubbletter som slås ihop för hand |
 | `data/ej_dubbletter.json` | par som liknar varandra men är granskade och är olika ställen. Se `verktyg/dubbletter.py` |

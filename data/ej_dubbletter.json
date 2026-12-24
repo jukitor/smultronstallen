@@ -131,5 +131,12 @@
  {"par": ["277295e552", "a723df8300"], "namn": "Strömsholms slott / Strömsholms Slottscafe"},
  {"par": ["676e230179", "9dbaa95749"], "namn": "Noraglasskiosken / Selma G"},
  {"par": ["1e34d0b563", "ee46b1225a"], "namn": "Göthlinska gården / Gamla Pershyttan bergsmansby"},
- {"par": ["181c4fbbd3", "2912770abb"], "namn": "Sommarcafé vid Kristina kyrka / Sommarcafé i Klockargården, Norrby"}
+ {"par": ["181c4fbbd3", "2912770abb"], "namn": "Sommarcafé vid Kristina kyrka / Sommarcafé i Klockargården, Norrby"},
+ {"par": ["bd996957e2", "ce363d4a8f"], "namn": "Wadköping / Wadköpings handelsbod"},
+ {"par": ["2262829e73", "71dfbc5a1a"], "namn": "Hallsbergs modelljärnväg / Bergööska huset"},
+ {"par": ["02857abef7", "24e8fd4267"], "namn": "Vinöns museum vid gamla skolan / Vinöns Glasscafé"},
+ {"par": ["02857abef7", "cd54ceb16f"], "namn": "Vinöns museum vid gamla skolan / Tröskverksbón"},
+ {"par": ["24e8fd4267", "cd54ceb16f"], "namn": "Vinöns Glasscafé / Tröskverksbón"},
+ {"par": ["b780760310", "bfa333f631"], "namn": "Öppen kyrka i Kumla / Våffelcafé i Hällabrottets kyrka"},
+ {"par": ["8bc2782fd4", "a8aa9f998c"], "namn": "Konditori Vasa / Konditori Vasa, Vasagatan"}
 ]
