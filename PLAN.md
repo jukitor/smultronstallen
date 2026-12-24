@@ -34,11 +34,15 @@ Företagsnamn kan innehålla ett förnamn ("Kerstins sommarcafé"). Den som vill
 
 ### Kända luckor
 
-- **Öppettider saknas helt.** Det är den viktigaste luckan, eftersom många ställen bara har öppet några sommarveckor.
+- **Öppettider saknas nästan överallt.** Det är den viktigaste luckan, eftersom många ställen bara har öppet några sommarveckor.
 - **Kyrkcaféer är få.** De syns sällan i kartdata utan står på församlingarnas egna sidor.
 - **Servering** är bara känd när den syns i namnet. En hembygdsgård utan märkning kan mycket väl ha kafé.
 - Ställen med namn som inte avslöjar vad de är saknas. Felträffar finns också, eftersom inget är kontrollerat för hand.
 - hembygd.se har ett robotskydd och kan inte läsas automatiskt. Sveriges Hembygdsförbund bör tillfrågas om en lista.
+
+### Uppland, läst 24 december 2026
+
+Tio ställen har uppgifter lästa på ställets egen sida. Kvar att kontrollera våren 2027, när sommarsidorna brukar komma upp igen: Odensala kyrka, Norrsunda församling, Vaksala kyrka, våffelcaféet i Espesta (Skepptuna), Börstils sockenstuga, Rimbo, Vallentuna klockargård, Vaxholms kyrka och Össeby hembygdsgård (Kvarnstugan, läget är okänt).
 
 ## Steg
 

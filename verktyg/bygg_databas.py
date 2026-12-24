@@ -128,6 +128,24 @@ for p in sorted(ut, key=lambda p: (p["kategori"], p["namn"], p["kalla"])):
                lat=round(p["lat"], 5), lon=round(p["lon"], 5), ort=p.get("ort"), webb=p.get("webb"), social=p.get("social"),
                servering=p.get("servering"), kallor=p["kallor"])
     res.append({k: v for k, v in rad.items() if v is not None})
+# Uppgifter som är lästa på ställets egen sida går före de automatiska
+for k in json.load(open(os.path.join(UT, "kontrollerat.json"))):
+    if "uppdaterar" in k:
+        gamla = k.pop("uppdaterar")
+        t = [r for r in res if r["namn"] == gamla and r.get("ort") == k["ort"]]
+        if len(t) != 1:
+            sys.exit(f"kontrollerat.json: {gamla}, {k['ort']} finns {len(t)} gånger")
+        r = t[0]
+        if k.get("namn", gamla) != gamla:
+            r["andra_namn"] = sorted({gamla, *r.get("andra_namn", [])})
+        if "kategori" in k:
+            k.setdefault("taggar", sorted({k["kategori"], *r["taggar"]}))
+        r.update(k)
+    else:
+        if any(avstand(k, r) < 0.15 and k["kategori"] in r["taggar"] for r in res):
+            sys.exit(f"kontrollerat.json: {k['namn']} finns redan, använd uppdaterar")
+        res.append({"id": hashlib.sha1(("kontrollerat:" + k["namn"]).encode()).hexdigest()[:10], "taggar": [k["kategori"]], "kallor": ["kontrollerat"], **k})
+
 with open(os.path.join(UT, "stallen.json"), "w") as f:
     f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in res) + "\n]\n")
 print(len(alla), "poster in,", len(res), "ställen ut")

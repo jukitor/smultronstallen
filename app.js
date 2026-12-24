@@ -112,7 +112,7 @@
     $("lista").replaceChildren(...v.slice(0, antal).map((s) => {
       const m = el("span", { className: "marke" });
       m.innerHTML = glyf(s.grupp.id);
-      const b = el("button", { type: "button" }, m, el("span", {}, el("b", { textContent: s.namn }), el("small", { textContent: beskriv(s) })), el("span", { className: "avst", textContent: km(s.avst) }));
+      const b = el("button", { type: "button" }, m, el("span", {}, el("b", { textContent: s.namn }), el("small", { textContent: beskriv(s) + (s.oppet?.tider.length ? ", tider finns" : "") })), el("span", { className: "avst", textContent: km(s.avst) }));
       b.onclick = () => visa(s, true);
       return el("li", {}, b);
     }));
@@ -160,9 +160,16 @@
     m.innerHTML = glyf(s.grupp.id);
     $("stalle").replaceChildren(stang, el("h2", { id: "s-namn", textContent: s.namn }),
       el("p", { className: "kat" }, m, el("span", { textContent: beskriv(s) })),
-      el("p", { textContent: `${km(avstand(utgang, s))} från ${utgang.jag ? "dig" : utgang.namn}, fågelvägen.` + (s.servering ? " Har troligen servering." : "") }));
+      el("p", { textContent: `${km(avstand(utgang, s))} från ${utgang.jag ? "dig" : utgang.namn}, fågelvägen.` + (!s.servering ? "" : s.oppet ? " Har servering." : " Har troligen servering.") }));
     if (s.andra_namn) $("stalle").append(el("p", { className: "liten", textContent: "Kallas även: " + s.andra_namn.join(", ") }));
-    $("stalle").append(el("p", { textContent: "Vi vet inte öppettiderna. Kontrollera innan du kör." }), knappar);
+    const o = s.oppet;
+    if (o?.om) $("stalle").append(el("p", { textContent: o.om }));
+    if (o?.tider.length) {
+      $("stalle").append(el("div", { className: "tider" }, el("b", { textContent: o.sasong }), el("ul", {}, ...o.tider.map((t) => el("li", { textContent: t })))),
+        el("p", { className: "liten", textContent: `Tiderna kan ändras från år till år. Läst på ställets sida ${o.last}. Kontrollera innan du kör.` }));
+    } else $("stalle").append(el("p", { textContent: "Vi vet inte öppettiderna. Kontrollera innan du kör." }));
+    if (webb(o?.kalla)) knappar.append(lank(webb(o.kalla), "Källa för uppgifterna"));
+    $("stalle").append(knappar);
     if (!$("stalle").open) $("stalle").showModal();
   }
   $("om-knapp").onclick = () => $("om").showModal();

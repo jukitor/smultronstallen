@@ -9,6 +9,7 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 | `index.html`, `app.css`, `app.js` | appen |
 | `sw.js` | gör att appen fungerar utan täckning. Höj `CACHE` om fillistan ändras |
 | `data/stallen.json` | ställena som visas |
+| `data/kontrollerat.json` | uppgifter lästa på ställets egen sida, med källa och datum. Redigeras för hand |
 | `data/orter.json`, `data/karta.json` | ortregister och inbyggd karta |
 | `verktyg/` | skript som hämtar öppna data och bygger filerna i `data/` |
 | `vendor/` | Leaflet, Leaflet.markercluster och typsnittet Overpass |
