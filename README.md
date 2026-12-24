@@ -6,7 +6,7 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 
 | Fil | Innehåll |
 |---|---|
-| `index.html`, `app.css`, `app.js` | appen. Storlekarna för de tätare lägena står sist i `app.css` |
+| `index.html`, `app.css`, `app.js` | appen. Storlekarna för de tre lägena (större, standard, tätast) står sist i `app.css` |
 | `rutt.js`, `data/vagnat.json` | ruttberäkning i telefonen och vägnätet den använder |
 | `sw.js` | gör att appen fungerar utan täckning. Kör `python3 verktyg/ny_version.py` vid varje ändring, annars kan telefoner visa en gammal version |
 | `data/stallen.json` | ställena som visas |
