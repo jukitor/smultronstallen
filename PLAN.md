@@ -84,6 +84,16 @@ Fältet `tidigare` i `stallen.json` har id:n för de poster som slogs ihop, så 
 
 Osäkert, ligger kvar som två ställen: Eda hembygdsgård (6 km isär) och Prästgårdens Café i Mörbylånga (13 km isär). Troligen är det ena läget fel, men vi vet inte vilket.
 
+### Skaraborg, 24 december 2026
+
+`data/skaraborg.json` täcker de 15 kommunerna i Skaraborg och bygger på ungefär 420 sidor som vi har läst på vastsverige.com, som tillåter automatisk läsning i robots.txt. Med är museer, hembygdsgårdar, kaféer, loppisar, gårdsbutiker och hantverk. Bort valdes boende, klädbutiker, naturområden och eventföretag. Beskrivningarna är egna och `guide` länkar till källan. Ställenas egna sidor är inte lästa.
+
+Kvar att göra:
+
+- Kyrkkaféer. Mariestads församling har haft ett sommarcafé i Prästgårdens trädgård, men sidan gick inte att läsa på vintern. Kontrollera våren 2027.
+- Vretens sågverk ligger på olika platser i Wikidata och på vastsverige.com (4 km isär). Vi behöll läget från Wikidata.
+- Några sidor saknar läge och är inte med: Clay Krukmakeri, Stenugnsbageri Mysten, Marcusgården, Nemas Problemas Loppis, Jockes Bageri och Örnstugan.
+
 ### Hela landet, 24 december 2026
 
 - **Museer:** Wikidata (främst arbetslivsmuseer) och Overture. Konstmuseer, konsthallar, naturum och Skansens hus är borttagna. Ungefär 40 procent saknar länk, och där visar appen en sökknapp.
