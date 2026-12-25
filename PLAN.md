@@ -144,6 +144,10 @@ Osäkert, att kontrollera våren 2027:
 - Inte med, eftersom läget saknas eller är osäkert: Antikt & Design i Kämpinge, Kullalamm, Köksträdgården i Hällestad, Bondekockens bod och Anne-Britts kuriosa.
 - Läses inte automatiskt: visittrelleborg.se har robotkontroll och ilandskrona.se kräver tio minuter mellan sidorna.
 
+### Värmland, påbörjat 25 december 2026
+
+Inga ställen är tillagda. Turistsidan visitvarmland.com täcker alla kommuner och robots.txt säger ja, men sidkartan över produkter svarade med en robotkontroll. Därför läses den inte och står i `SPARRADE`. Inga sidor om ställen hann läsas. Be Visit Värmland om skriftligt tillstånd, eller använd ställenas egna webbplatser. svenskakyrkan.se svarade 403 efter en sida.
+
 ### Närke, 24 december 2026
 
 `data/narke.json` har 69 nya ställen och 23 som fanns men fick bättre uppgifter. Källorna är ungefär 110 sidor på visitorebro.se, visitaskersund.se, visitkumla.se, hallsberg.se, lekeberg.se och laxa.se, som alla tillåter automatisk läsning i robots.txt. Bort valdes boende, vanliga restauranger, kedjor, stora second hand-butiker och ateljéer som bara tar emot efter överenskommelse.
