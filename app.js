@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "41";
+  const VERSION = "43";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -190,6 +190,7 @@
     const bakom = forsta ? iListan.filter((s) => s !== topp && Math.abs(s.lat - topp.lat) < 1 && karta.project([s.lat, s.lon]).distanceTo(p) < 16).length : 0;
     pekare.setLatLng([topp.lat, topp.lon]).setIcon(L.divIcon({ className: "", iconSize: [32, 32], html: `<div class="marke pekare">${marke(topp)}${bakom ? `<b>+${bakom}</b>` : ""}</div>` })).addTo(karta);
   }
+  const lugnt = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
   // Kartans läge när både första träffen och det markerade stället ska synas: mitt emellan dem.
   // Raderna ovanför räknas med, så att zoomen inte hoppar fram och tillbaka när man scrollar nedåt
   const KANT = { v: 28, h: 58, o: 28, n: 34 }; // plats för markörerna, zoomknapparna och källan
@@ -214,10 +215,10 @@
     if (!topp || document.querySelector("dialog[open]")) return;
     if (zoomar) { vantar = true; return; } // kartan tar inte emot nya lägen mitt i en zoomning
     folj = false; // annars drar positionen tillbaka kartan
-    const lugnt = matchMedia("(prefers-reduced-motion:reduce)").matches, { mitt, zoom } = lageForTopp();
-    if (zoom === karta.getZoom()) return karta.panTo(mitt, { animate: !lugnt, duration: 0.25 });
+    const stilla = lugnt(), { mitt, zoom } = lageForTopp();
+    if (zoom === karta.getZoom()) return karta.panTo(mitt, { animate: !stilla, duration: 0.25 });
     egenZoom = true;
-    karta.setView(mitt, zoom, lugnt ? { animate: false } : {});
+    karta.setView(mitt, zoom, stilla ? { animate: false } : {});
   }
   $("listdel").addEventListener("scroll", () => {
     requestAnimationFrame(markeraTopp);
@@ -392,12 +393,31 @@
 
   // ---------- Ett ställe ----------
   const webb = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
+  let listplats = 0; // platsen i listan för stället som visas, även om det hinner försvinna därifrån
+  // Föregående (-1) eller nästa (1) ställe i listan
+  const granne = (steg) => {
+    const i = iListan.indexOf(vald);
+    return iListan[i >= 0 ? i + steg : steg > 0 ? listplats : listplats - 1];
+  };
+  function bladdra(steg, fokus) {
+    const s = granne(steg);
+    if (!s) return;
+    const i = iListan.indexOf(s);
+    while (i >= antal) fyllPa();
+    // Listan följer med, så att man är på rätt ställe när rutan stängs
+    const rad = [...$("lista").children].find((li) => li.stalle === s), lista = $("listdel"), forut = lista.scrollTop;
+    if (rad) lista.scrollTop += rad.getBoundingClientRect().top - lista.getBoundingClientRect().top;
+    egetHopp = lista.scrollTop !== forut;
+    visa(s, true);
+    $("stalle").scrollTop = 0;
+    if (fokus) $("stalle").querySelector(steg > 0 ? ".nasta" : ".forra").focus({ preventScroll: true });
+    if (!lugnt()) $("stalle").querySelector(".kort").animate([{ transform: `translateX(${steg * 60}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 180, easing: "ease-out" });
+  }
   function visa(s, flytta) {
     if (vald) vald.markor.setIcon(ikon(vald));
     vald = s;
     s.markor.setIcon(ikon(s, true));
-    if (flytta) { folj = false; karta.setView([s.lat, s.lon], Math.max(karta.getZoom(), 13)); }
-    const lank = (href, text, stor) => el("a", { href, textContent: text, target: "_blank", rel: "noopener", className: stor ? "stor" : "" });
+        const lank = (href, text, stor) => el("a", { href, textContent: text, target: "_blank", rel: "noopener", className: stor ? "stor" : "" });
     const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent), mal = `${s.lat},${s.lon}`;
     const knappar = el("div", { className: "knappar" },
       lank(apple ? `https://maps.apple.com/?daddr=${mal}&dirflg=d` : `https://www.google.com/maps/dir/?api=1&destination=${mal}&travelmode=driving`, "Vägbeskrivning", true));
@@ -411,6 +431,13 @@
     stang.onclick = () => $("stalle").close();
     const m = el("span", { className: "marke" });
     m.innerHTML = marke(s);
+    if (iListan.includes(s)) listplats = iListan.indexOf(s);
+    const bladknapp = (steg, namn, klass, tecken) => {
+      const b = el("button", { type: "button", className: klass, textContent: tecken, ariaLabel: namn, disabled: !granne(steg) });
+      b.onclick = () => bladdra(steg, true);
+      return b;
+    };
+    const blad = el("span", { className: "blad", hidden: !iListan.includes(s) }, bladknapp(-1, "Föregående ställe", "forra", "‹"), bladknapp(1, "Nästa ställe", "nasta", "›"));
     const minfel = el("p", { hidden: true, textContent: "Telefonen kunde inte spara. Är webbläsaren i privat läge?" });
     minfel.setAttribute("role", "alert");
     const minrad = el("div", { className: "mina" }, ...[["sparad", "mina", "Spara", () => "Sparad"], ["besokt", "besokt", "Har varit här", (d) => "Besökt " + datum(d)]].map(([falt, g, av, pa]) => {
@@ -425,19 +452,53 @@
       rita();
       return b;
     }));
-    $("stalle").replaceChildren(stang, el("h2", { id: "s-namn", textContent: s.namn }),
-      el("p", { className: "kat" }, m, el("span", { textContent: beskriv(s) })),
+    const kort = el("div", { className: "kort" }, el("h2", { id: "s-namn", textContent: s.namn }),
+      el("p", { className: "kat" }, m, el("span", { textContent: beskriv(s) }), blad),
       el("p", { textContent: (rutt ? `Ungefär ${km(s.langs.fran)} från vägen mellan ${rutt.fran.jag ? "din start" : rutt.fran.namn} och ${rutt.till.namn}.` : `${km(avstand(utgang, s))} från ${utgang.jag ? "dig" : utgang.namn}, fågelvägen.`) + (!s.servering ? "" : s.oppet ? " Har servering." : " Har troligen servering.") }));
-    if (s.andra_namn) $("stalle").append(el("p", { className: "liten", textContent: "Kallas även: " + s.andra_namn.join(", ") }));
+    if (s.andra_namn) kort.append(el("p", { className: "liten", textContent: "Kallas även: " + s.andra_namn.join(", ") }));
     const o = s.oppet;
-    if (o?.om || s.om) $("stalle").append(el("p", { textContent: o?.om || s.om }));
+    if (o?.om || s.om) kort.append(el("p", { textContent: o?.om || s.om }));
     if (o?.tider.length) {
-      $("stalle").append(el("div", { className: "tider" }, el("b", { textContent: o.sasong }), el("ul", {}, ...o.tider.map((t) => el("li", { textContent: t })))),
+      kort.append(el("div", { className: "tider" }, el("b", { textContent: o.sasong }), el("ul", {}, ...o.tider.map((t) => el("li", { textContent: t })))),
         el("p", { className: "liten", textContent: `Tiderna kan ändras från år till år. Uppgifterna lästes ${o.last}. Kontrollera innan du kör.` }));
-    } else $("stalle").append(el("p", { textContent: "Vi vet inte öppettiderna. Kontrollera innan du kör." }));
+    } else kort.append(el("p", { textContent: "Vi vet inte öppettiderna. Kontrollera innan du kör." }));
     if (webb(o?.kalla)) knappar.append(lank(webb(o.kalla), "Källa för uppgifterna"));
-    $("stalle").append(minrad, minfel, knappar);
+    kort.append(minrad, minfel, knappar);
+    $("stalle").replaceChildren(stang, kort);
     if (!$("stalle").open) $("stalle").showModal();
+    if (flytta) {
+      // Mitt i den del av kartan som syns ovanför rutan, om den är stor nog
+      const yta = $("karta").getBoundingClientRect(), zoom = Math.max(karta.getZoom(), 13), ruta = $("stalle").getBoundingClientRect();
+      const tackt = ruta.left > yta.left + yta.width / 2 || ruta.top - yta.top < 60 ? 0 : Math.max(0, yta.bottom - ruta.top);
+      folj = false;
+      karta.setView(karta.unproject(karta.project([s.lat, s.lon], zoom).add([0, tackt / 2]), zoom), zoom);
+    }
+  }
+  // Svep åt vänster för nästa ställe och åt höger för föregående, eller piltangenterna
+  {
+    let start = null, dx = 0;
+    const ruta = $("stalle"), kort = () => ruta.querySelector(".kort");
+    const slapp = () => { start = null; if (kort()) kort().style.transform = ""; };
+    ruta.addEventListener("touchstart", (e) => {
+      if (e.touches.length > 1) return slapp();
+      start = { x: e.touches[0].clientX, y: e.touches[0].clientY, vagrat: null };
+      dx = 0;
+    }, { passive: true });
+    ruta.addEventListener("touchmove", (e) => {
+      if (!start) return;
+      dx = e.touches[0].clientX - start.x;
+      const dy = e.touches[0].clientY - start.y;
+      if (start.vagrat === null && Math.hypot(dx, dy) > 10) start.vagrat = Math.abs(dx) > Math.abs(dy) * 1.3;
+      if (start.vagrat === false) return slapp();
+      if (start.vagrat) kort().style.transform = `translateX(${granne(dx < 0 ? 1 : -1) ? dx : dx / 5}px)`;
+    }, { passive: true });
+    ruta.addEventListener("touchend", () => {
+      const steg = dx < 0 ? 1 : -1, langt = start?.vagrat && Math.abs(dx) > 50 && granne(steg);
+      slapp();
+      if (langt) bladdra(steg);
+    });
+    ruta.addEventListener("touchcancel", slapp);
+    ruta.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") bladdra(1); if (e.key === "ArrowLeft") bladdra(-1); });
   }
   $("version").textContent = `Version ${VERSION}, uppdaterad ${UPPDATERAD}`;
   $("om-knapp").onclick = () => $("om").showModal();
@@ -714,16 +775,43 @@
       resaFel(fel);
     }, sjalv);
   };
+  // Fyller i Från med platsen där man är. Skriver man något själv under tiden gäller det
+  let soker = null;
+  function franMinPlats() {
+    val.fran = null;
+    $("fran").value = "Hämtar din plats …";
+    $("fran-forslag").replaceChildren();
+    resaFel();
+    const denna = soker = new Promise((klar) => {
+      const miss = (fel) => {
+        if (soker === denna) {
+          soker = null;
+          $("fran").value = "";
+          resaFel(fel?.code === 1 ? "Appen fick inte läsa din position. Skriv en ort att åka från." : "Hittar inte din position just nu. Skriv en ort att åka från.");
+        }
+        klar();
+      };
+      if (!navigator.geolocation) return setTimeout(miss, 0);
+      navigator.geolocation.getCurrentPosition((p) => {
+        if (soker === denna) {
+          soker = null;
+          valj("fran", { namn: "dig", lat: p.coords.latitude, lon: p.coords.longitude, jag: true });
+        }
+        klar();
+      }, miss, { enableHighAccuracy: true, maximumAge: 60000, timeout: 15000 });
+    });
+  }
   for (const falt of ["fran", "till"]) {
     $(falt).addEventListener("input", () => {
       val[falt] = null;
+      if (falt === "fran") soker = null;
       resaFel();
       const knappar = ortval(falt, hittaOrter($(falt).value, 5));
       const langd = norm($(falt).value).length;
       if (langd > 2) knappar.push(osmForslag(falt, langd > 3 && !knappar.length));
-      if (falt === "fran" && utgang.jag) {
+      if (falt === "fran" && (utgang.jag || navigator.geolocation && "min plats".startsWith(norm($(falt).value)))) {
         const b = el("button", { type: "button", textContent: "Min plats" });
-        b.onclick = () => { valj("fran", utgang); $("till").focus(); };
+        b.onclick = () => { if (utgang.jag) valj("fran", utgang); else franMinPlats(); if (!val.till) $("till").focus(); };
         knappar.unshift(b);
       }
       $(falt + "-forslag").replaceChildren(...knappar);
@@ -752,6 +840,11 @@
     for (const s of stallen) s.langs = Rutt.langs(ny, s);
     rutt = { ...ny, fran, till };
     minne.spara("rutt", { fran, till });
+    if (fran.jag && !utgang.jag) { // härifrån, fast man tittade på en annan ort
+      utgang = fran;
+      harMarkor.setLatLng([fran.lat, fran.lon]).setIcon(L.divIcon({ className: "har", iconSize: [18, 18] })).addTo(karta);
+      if (vakt === null) naraMig();
+    }
     if (!fran.jag) { stoppaVakt(); utgang = fran; harMarkor.setLatLng([fran.lat, fran.lon]).setIcon(L.divIcon({ className: "har ort", iconSize: [18, 18] })).addTo(karta); }
     antal = SIDA;
     besked();
@@ -772,13 +865,27 @@
   $("langs").onclick = () => {
     if (rutt) { avslutaRutt(); listaUpp(); kartaTill(utgang); return ritaLista(); }
     if (!stallen.length) return;
-    valj("fran", utgang);
+    const sokt = minne.las("ort");
+    soker = null;
     $("resa").showModal();
+    if (!utgang.jag && sokt && sokt.lat === utgang.lat && sokt.lon === utgang.lon) {
+      // Man har sökt på en ort: föreslå vägen dit härifrån, så räcker det att trycka på Visa ställen
+      valj("till", utgang);
+      franMinPlats();
+      return $("resa-visa").focus();
+    }
+    valj("fran", utgang);
     $("till").focus();
   };
   $("resa").querySelector(".stang").onclick = () => $("resa").close();
   $("resa-form").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (soker) {
+      $("resa-visa").disabled = true;
+      await soker;
+      $("resa-visa").disabled = false;
+      if (!val.fran && !$("fran").value) return $("fran").focus(); // felet står redan i rutan
+    }
     for (const falt of ["fran", "till"]) {
       if (val[falt]) continue;
       const text = $(falt).value, q = norm(text), [x, y] = hittaOrter(text, 2);
