@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "38";
+  const VERSION = "39";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -72,7 +72,8 @@
   let kartbilder = false;
   osm.on("tileload", () => { if (!kartbilder) { kartbilder = true; ritaOrter(); } });
   const klungor = L.markerClusterGroup({
-    showCoverageOnHover: false, maxClusterRadius: 44, chunkedLoading: true,
+    showCoverageOnHover: false, maxClusterRadius: (z) => (z > 10 ? 28 : 44), // nära orten ska ställena synas var för sig
+    chunkedLoading: true,
     iconCreateFunction: (c) => L.divIcon({ className: "", iconSize: [38, 38], html: `<div class="klunga" style="width:38px;height:38px">${c.getChildCount()}</div>` }),
   }).addTo(karta);
   const harMarkor = L.marker([0, 0], { interactive: false, keyboard: false, zIndexOffset: 1000 });
@@ -125,14 +126,34 @@
   karta.on("dragstart", () => { folj = false; });
 
   // ---------- Stället högst upp i listan visas på kartan ----------
-  let topp = null, toppVakt = 0, egetHopp = false;
+  let topp = null, iListan = [], toppVakt = 0, egetHopp = false;
   // Zoomen man själv eller sökningen valt. Kartan zoomar ut från den vid behov och tillbaka när man scrollar upp
   let grundzoom = karta.getZoom(), egenZoom = false, zoomar = false, vantar = false;
-  const kartaTill = (u, zoom) => { grundzoom = zoom; karta.setView([u.lat, u.lon], zoom); };
+  // Zoomen där flest ställen nära orten syns var för sig. Räcker det till sex väljs den närmaste
+  function lagomZoom(u) {
+    const yta = karta.getSize(), nara = synliga().map((s) => [avstand(u, s), s]).filter((x) => x[0] < 60).sort((a, b) => a[0] - b[0]).slice(0, 150);
+    const antalVid = (zoom) => {
+      const c = karta.project([u.lat, u.lon], zoom), egna = [];
+      for (const [, s] of nara) {
+        const p = karta.project([s.lat, s.lon], zoom).subtract(c);
+        if (Math.abs(p.x) < yta.x / 2 - 16 && Math.abs(p.y) < yta.y / 2 - 16 && egna.every((q) => q.distanceTo(p) >= 28)) egna.push(p);
+      }
+      return Math.min(6, egna.length);
+    };
+    let bast = 11, flest = 0;
+    for (const zoom of [14, 13, 12, 11, 10, 9]) {
+      if (zoom < 11 && flest > 1) break; // långt ut bara där det är glest
+      const n = antalVid(zoom);
+      if (n > flest) { flest = n; bast = zoom; }
+    }
+    return bast;
+  }
+  const kartaTill = (u) => { grundzoom = lagomZoom(u); karta.setView([u.lat, u.lon], grundzoom); };
   karta.on("zoomstart", () => { zoomar = true; });
   karta.on("zoomend", () => {
     zoomar = false;
     if (!egenZoom) grundzoom = karta.getZoom();
+    ritaPekare();
     egenZoom = false;
     if (vantar) { vantar = false; toppVakt ||= setTimeout(visaTopp, 0); }
   });
@@ -160,7 +181,14 @@
     else forstaMarkor.setLatLng([forsta.lat, forsta.lon]).setIcon(L.divIcon({ className: "", iconSize: [32, 32], html: `<div class="marke forsta">${marke(forsta)}</div>` })).addTo(karta);
     if (!topp) return pekare.remove();
     rad.classList.add("topp");
-    pekare.setLatLng([topp.lat, topp.lon]).setIcon(L.divIcon({ className: "", iconSize: [42, 42], html: `<div class="marke pekare">${marke(topp)}</div>` })).addTo(karta);
+    ritaPekare();
+  }
+  // Den röda markören. Siffran säger hur många andra ställen som göms bakom den
+  function ritaPekare() {
+    if (!topp) return;
+    const p = karta.project([topp.lat, topp.lon]);
+    const bakom = forsta ? iListan.filter((s) => s !== topp && Math.abs(s.lat - topp.lat) < 1 && karta.project([s.lat, s.lon]).distanceTo(p) < 20).length : 0;
+    pekare.setLatLng([topp.lat, topp.lon]).setIcon(L.divIcon({ className: "", iconSize: [42, 42], html: `<div class="marke pekare">${marke(topp)}${bakom ? `<b>+${bakom}</b>` : ""}</div>` })).addTo(karta);
   }
   // Kartans läge när både första träffen och det markerade stället ska synas: mitt emellan dem.
   // Raderna ovanför räknas med, så att zoomen inte hoppar fram och tillbaka när man scrollar nedåt
@@ -243,6 +271,7 @@
       vaktaSlutet(v.length > antal);
     };
     vaktaSlutet(v.length > antal);
+    iListan = v;
     markeraTopp();
     function rad(s) {
       const m = el("span", { className: "marke" });
@@ -276,7 +305,7 @@
       const v = synliga();
       folj = false;
       if (v.length) karta.fitBounds(L.latLngBounds(v.map((s) => [s.lat, s.lon])), { padding: [40, 40], maxZoom: 12 });
-    } else if (!rutt) kartaTill(utgang, utgang.zoom || 11);
+    } else if (!rutt) kartaTill(utgang);
   };
   // Knappen bredvid öppnar rutan med alla typer. Den visar också hur många som är valda
   const NARA = 30; // km, för siffrorna i rutan
@@ -472,12 +501,12 @@
 
   // ---------- Position ----------
   const besked = (t) => { $("besked").textContent = t || ""; $("besked").hidden = !t; };
-  function flyttaTill(u, zoom) {
+  function flyttaTill(u, flytta = true) {
     utgang = u;
     antal = SIDA;
     besked();
     harMarkor.setLatLng([u.lat, u.lon]).setIcon(L.divIcon({ className: "har" + (u.jag ? "" : " ort"), iconSize: [18, 18] })).addTo(karta);
-    if (zoom) kartaTill(u, zoom);
+    if (flytta) kartaTill(u);
     ritaLista();
     listaUpp();
   }
@@ -490,7 +519,7 @@
   function naraMig() {
     if (!navigator.geolocation) return besked("Telefonen lämnar inte ut någon position här. Sök på en ort i stället.");
     if (vakt !== null) {
-      if (utgang.jag) { folj = true; kartaTill(utgang, 11); }
+      if (utgang.jag) { folj = true; kartaTill(utgang); }
       return;
     }
     folj = true;
@@ -499,7 +528,7 @@
       const ny = { namn: "dig", lat: p.coords.latitude, lon: p.coords.longitude, jag: true };
       $("nara").removeAttribute("aria-busy");
       minne.spara("position", true);
-      if (!utgang.jag) return flyttaTill(ny, rutt ? 0 : 11);
+      if (!utgang.jag) return flyttaTill(ny, !rutt);
       harMarkor.setLatLng([ny.lat, ny.lon]);
       if (avstand(utgang, ny) < 0.2) return;
       utgang = ny;
@@ -516,14 +545,14 @@
   $("nara").onclick = naraMig;
 
   // ---------- Orter ----------
-  // Sorterna i data/smaorter.json, med lagom zoom på kartan
-  const ORTSORT = [["By", 13], ["Stadsdel", 14], ["Stadsdel", 13], ["Ö", 11], ["Kommun", 10]];
-  const plats = (x) => ({ namn: x.namn, lat: x.lat, lon: x.lon, ...(x.zoom && { zoom: x.zoom }), ...(x.jag && { jag: true }) });
+  // Sorterna i data/smaorter.json
+  const ORTSORT = ["By", "Stadsdel", "Stadsdel", "Ö", "Kommun"];
+  const plats = (x) => ({ namn: x.namn, lat: x.lat, lon: x.lon, ...(x.jag && { jag: true }) });
 
   async function hamtaSmaorter() {
     smaorter = Object.entries(await hamta("data/smaorter.json")).flatMap(([kommun, [folk, rader]]) => rader.map(([namn, lat, lon, sort, andra]) => ({
-      namn, lat, lon, zoom: ORTSORT[sort][1],
-      under: sort === 4 ? "Kommun" : `${ORTSORT[sort][0]} i ${kommun}`,
+      namn, lat, lon,
+      under: sort === 4 ? "Kommun" : `${ORTSORT[sort]} i ${kommun}`,
       sok: norm(namn) + (andra ? " | " + norm(andra) : ""), i: norm(kommun),
       // Stadsdelar i stora städer före småbyar med samma namn
       folk: [0, folk / 2000, folk / 200, 100, 50][sort],
@@ -564,7 +593,6 @@
     for (const x of await r.json()) {
       const o = { namn: x.name || x.display_name.split(",").slice(0, 2).reverse().join(" ").trim(), lat: +x.lat, lon: +x.lon, folk: 0 };
       o.under = [x.address?.municipality || x.address?.city || x.address?.town, x.address?.county || x.address?.state].filter((y) => y && y !== o.namn).join(", ") || "Sverige";
-      o.zoom = x.place_rank >= 26 ? 15 : x.place_rank >= 17 ? 13 : 11;
       if (!ut.some((y) => y.namn === o.namn && avstand(y, o) < 2)) ut.push(o);
     }
     osmSvar.set(norm(text), ut);
@@ -620,7 +648,7 @@
       minnsSokning({ ...u, under: x.under });
       avslutaRutt();
       minne.spara("ort", u);
-      flyttaTill(u, u.zoom || 11);
+      flyttaTill(u);
     });
     const stallknapp = (x) => knapp(x.namn, `${beskriv(x)}, ${km(x.avst)}`, () => { minnsSokning({ stalle: x.id }); visa(x, true); });
     if (tom) {
@@ -742,7 +770,7 @@
     ritaMarkorer();
   }
   $("langs").onclick = () => {
-    if (rutt) { avslutaRutt(); listaUpp(); kartaTill(utgang, utgang.zoom || 11); return ritaLista(); }
+    if (rutt) { avslutaRutt(); listaUpp(); kartaTill(utgang); return ritaLista(); }
     if (!stallen.length) return;
     valj("fran", utgang);
     $("resa").showModal();
@@ -801,7 +829,7 @@
   async function start() {
     try {
       const [s, o] = await Promise.all([hamta("data/stallen.json"), hamta("data/orter.json")]);
-      orter = o.map(([namn, lan, lat, lon, folk]) => ({ namn, lan, lat, lon, folk: folk || 200, under: "Ort i " + lan, zoom: folk > 20000 ? 11 : 12, sok: norm(namn), i: norm(lan) }));
+      orter = o.map(([namn, lan, lat, lon, folk]) => ({ namn, lan, lat, lon, folk: folk || 200, under: "Ort i " + lan, sok: norm(namn), i: norm(lan) }));
       hamtaSmaorter().catch(console.error);
       stallen = s.map((x) => {
         const grupper = GRUPPER.filter((g) => g.taggar.some((t) => x.taggar.includes(t)));

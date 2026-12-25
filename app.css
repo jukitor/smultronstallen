@@ -47,6 +47,7 @@ h2{font-size:21px;line-height:1.15;margin:0 0 6px}
 #karta .marke{width:32px;height:32px;box-shadow:0 2px 5px #0005}#karta .marke svg{width:19px;height:19px}
 #karta .marke.vald{background:var(--bar);outline-color:var(--bar)}
 #karta .marke.pekare{width:42px;height:42px;background:var(--bar);outline-color:var(--bar);box-shadow:0 3px 10px #0008}#karta .marke.pekare svg{width:25px;height:25px}#karta .marke.pekare i svg{width:11px;height:11px}
+.pekare b{position:absolute;right:-12px;bottom:-9px;min-width:22px;height:20px;padding:0 4px;border-radius:10px;background:var(--skylt);border:2px solid #fff;display:grid;place-items:center;font-size:12px;line-height:1}
 #lista .topp button{box-shadow:-16px 0 0 -10px var(--bar)}#lista .topp .marke{background:var(--bar);outline-color:var(--bar)}
 .klunga{background:var(--skylt);color:#fff;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;box-shadow:0 2px 5px #0005}
 .ortnamn{color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap;text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land);pointer-events:none}
