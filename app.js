@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "31";
+  const VERSION = "32";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -364,6 +364,45 @@
       if (forut && rad) lista.scrollTop += rad.getBoundingClientRect().top - lista.getBoundingClientRect().top;
       egetHopp = lista.scrollTop !== forut;
     };
+  }
+  // ---------- Lägg på hemskärmen ----------
+  // Android (Chrome, Samsung Internet, Edge) skickar beforeinstallprompt, och då kan vår knapp installera appen.
+  // iPhone saknar det: där visar vi hur man gör själv. Rutan kommer av sig själv en stund efter start, högst två
+  // gånger med en månad emellan, och finns alltid i Om-rutan.
+  {
+    const installerad = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    let fraga = null, klar = false;
+    const rita = () => {
+      $("hem-ja").hidden = !fraga;
+      $("hem-hur").hidden = !!fraga;
+      $("hem-hur").textContent = ios ? "Tryck på Dela, rutan med en pil uppåt, och välj Lägg till på hemskärmen. Ser du inte Dela? Titta under de tre prickarna."
+        + (mina.length ? " Mina ställen som du har sparat här följer inte med till hemskärmen." : "")
+        : "Öppna webbläsarens meny och välj Installera appen eller Lägg till på startskärmen.";
+      $("hem-knapp").hidden = installerad();
+    };
+    const visa = () => { rita(); $("om").close(); $("hem").showModal(); };
+    addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); fraga = e; rita(); });
+    addEventListener("appinstalled", () => { klar = true; fraga = null; $("hem").close(); $("hem-knapp").hidden = true; });
+    $("hem-knapp").onclick = visa;
+    $("hem-ja").onclick = async () => {
+      const f = fraga;
+      fraga = null; // Webbläsaren låter oss bara fråga en gång per händelse
+      $("hem").close();
+      f?.prompt();
+    };
+    $("hem-nej").onclick = $("hem").querySelector(".stang").onclick = () => $("hem").close();
+    $("hem").addEventListener("close", () => minne.spara("hem", { ganger: (minne.las("hem")?.ganger || 0) + 1, senast: Date.now() }));
+    const sjalv = setInterval(() => {
+      const m = minne.las("hem");
+      if (klar || installerad() || m?.ganger >= 2 || Date.now() - (m?.senast || 0) < 30 * 864e5) return clearInterval(sjalv);
+      // Stör inte mitt i något annat, och bara där det går att installera
+      if (document.hidden || document.querySelector("dialog[open]") || document.activeElement?.matches("input") || !matchMedia("(pointer: coarse)").matches) return;
+      if (!fraga && !(ios && /Safari\//.test(navigator.userAgent))) return;
+      clearInterval(sjalv);
+      visa();
+    }, 20000);
+    rita();
   }
   for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", (e) => { if (e.target === d && e.offsetY < 0) d.close(); });
 

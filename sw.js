@@ -1,7 +1,7 @@
 // Sparar appen och databasen i telefonen, så att de fungerar utan täckning.
 // Kartbilder från OpenStreetMap sparas inte.
 // HÖJ NUMRET VID VARJE ÄNDRING med verktyg/ny_version.py: då byter alla telefoner till den nya versionen.
-const CACHE = "smultron-v31";
+const CACHE = "smultron-v32";
 const FILER = ["./", "app.css", "app.js", "rutt.js", "manifest.webmanifest", "data/stallen.json", "data/orter.json", "data/smaorter.json", "data/karta.json", "data/vagnat.json",
   "vendor/leaflet.js", "vendor/leaflet.css", "vendor/leaflet.markercluster.js", "vendor/MarkerCluster.css",
   "vendor/overpass-latin-400-normal.woff2", "vendor/overpass-latin-700-normal.woff2", "ikoner/ikon-192.png?v=2"];

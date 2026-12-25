@@ -18,6 +18,8 @@ En statisk webbapp (PWA) i ren HTML, CSS och JavaScript, publicerad på GitHub P
 
 Databasen är filen `data/stallen.json`. En riktig databasserver behövs först om flera personer ska kunna lägga in ställen.
 
+Rutan "Lägg appen på hemskärmen" kommer av sig själv ungefär 20 sekunder efter start på en telefon som kan installera appen. På Android startar knappen installationen (`beforeinstallprompt`). iPhone tillåter inte det, så där visas en anvisning. Säger man nej kommer rutan en gång till efter en månad, sedan aldrig mer. Den finns alltid under Om. Testas i `hem.js`, och `utan_ruta.cjs` håller den borta från de andra testerna.
+
 ## Databasen
 
 `python3 verktyg/bygg_databas.py` skriver ut antalet per kategori. Källor: Overture Maps (öppna platsdata), OpenStreetMap via Overture och Wikidata, med urval på ord i namnet, samt handkontrollerade uppgifter i `data/kontrollerat.json`.
