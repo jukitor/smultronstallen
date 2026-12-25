@@ -176,7 +176,7 @@ När listan är publicerad är `data/<område>.json` originalet. Ändra direkt i
 
 ## 9. Bygg och granska dubbletter
 
-1. Lägg till området **sist** i `LISTOR` i `verktyg/bygg_databas.py`.
+1. Lägg till området **sist** i `LISTOR` i `verktyg/bygg_databas.py`. (Kommunhusen finns redan för hela landet i `data/kommunhus.json`, så ta inte med dem.)
 2. Kör `python3 verktyg/bygg_databas.py`. Ungefär 17 rader med `slår ihop` från andra delar av landet är normalt. Titta bara på dem som gäller ditt område.
 3. Kör `python3 verktyg/dubbletter.py` och bedöm varje par:
    - Samma ställe: lägg till det i `data/dubbletter.json` som `{"namn": "…", "behall": "<id>", "ta_bort": "<id>"}`, eventuellt med `"nytt_namn"`. Behåll helst posten med beskrivning. Bygg om.

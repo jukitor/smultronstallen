@@ -14,6 +14,7 @@ Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.serve
 | `data/dalarna.json` | handplockat urval för Dalarna: namn, sort, webbadress och egen kort beskrivning |
 | `data/fabodar.json` | fäbodar som tar emot besök, i samma format som `dalarna.json` |
 | `data/smaland.json` | handplockat urval för Småland, i samma format. `egen` betyder att stället är ett eget även om något annat ligger intill |
+| `data/kommunhus.json` | kommunens huvudkontor i alla 290 kommuner, en rad per kommun. `kalla` är kommunkoden och får inte ändras |
 | `data/stockholm_malmo.json`, `data/turistsidor.json` | handplockat längs E4 och E6, och från fyra turistsidor. Skånedelen har fått nya källor. Samma format |
 | `data/skaraborg.json` | handplockat i Skaraborg från vastsverige.com. Samma format |
 | `data/oland.json` | handplockat på Öland från oland.se. Samma format |

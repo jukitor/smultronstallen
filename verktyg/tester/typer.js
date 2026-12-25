@@ -36,6 +36,11 @@ const { chromium, devices } = require('playwright');
     }
   }
   ok('ryms på små skärmar i alla storlekar', bra);
-  await p.setViewportSize({ width: 390, height: 844 }); await p.click('#typ-knapp'); await p.keyboard.press('Escape'); ok('stängs med bakåt', !(await p.isVisible('#typer')));
+  const kh = await p.evaluate(async () => (await (await fetch('data/stallen.json')).json()).filter((x) => x.kategori === 'kommunhus'));
+  ok('ett kommunhus per kommun, alla med webbadress', kh.length === 290 && new Set(kh.map((x) => x.webb)).size === 290, kh.length);
+  await p.setViewportSize({ width: 390, height: 844 }); await p.click('#typ-knapp'); await p.click('#typ-inga'); await p.click('#f-kommunhus'); await stang();
+  const kn = await p.$$eval('#lista small', (x) => x.map((y) => y.textContent));
+  ok('bara kommunhus', kn.length > 3 && kn.every((x) => /Kommunhus/.test(x)), kn.slice(0, 3).join()); await p.screenshot({ path: S + 'kommunhus.png' });
+  await p.click('#typ-knapp'); await p.keyboard.press('Escape'); ok('stängs med bakåt', !(await p.isVisible('#typer')));
   await b.close();
 })().catch((e) => { console.log('FEL ', e.message.slice(0, 300)); process.exit(1); });

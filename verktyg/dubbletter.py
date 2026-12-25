@@ -53,6 +53,8 @@ def misstankta(stallen):
         for b in [b for y in (-1, 0, 1) for x in (-1, 0, 1) for b in rutor[r[0] + y, r[1] + x]]:
             if a["id"] >= b["id"] or frozenset((a["id"], b["id"])) in granskade:
                 continue
+            if (a["kategori"] == "kommunhus") != (b["kategori"] == "kommunhus"):
+                continue  # kommunens webbplats delas av många ställen
             km, oa, ob = avstand(a, b), egna_ord(a["namn"]), egna_ord(b["namn"])
             sa, sb, samma_sort = sida(a.get("webb")), sida(b.get("webb")), a["kategori"] == b["kategori"]
             lika = difflib.SequenceMatcher(None, vik(a["namn"]).replace(" ", ""), vik(b["namn"]).replace(" ", "")).ratio()

@@ -46,6 +46,20 @@ Företagsnamn kan innehålla ett förnamn ("Kerstins sommarcafé"). Den som vill
 - Ställen med namn som inte avslöjar vad de är saknas. Felträffar finns också, eftersom inget är kontrollerat för hand.
 - hembygd.se har ett robotskydd och kan inte läsas automatiskt. Sveriges Hembygdsförbund bör tillfrågas om en lista.
 
+### Kommunhus, 25 december 2026
+
+`data/kommunhus.json` har en rad per kommun, 290 stycken: det hus där kommunledningen sitter nu. Grunden är SCB:s öppna geodata "Myndighets- och kommunkontor" (register från december 2025), som ger adress och läge. Webbadresserna kommer från SKR:s kommunlista. Adresserna jämfördes med kommunernas egna webbplatser, mest genom sökträffar därifrån, och omkring 40 rättades. `webb` är kommunens startsida.
+
+Flyttar en kommun: ändra `lat`, `lon`, `ort` och `om` i raden, men aldrig `kalla`. Stegvis kontroll en gång om året: hämta SCB:s nya fil och sök på varje kommuns webbplats efter besöksadress, flytt och tillfälliga lokaler.
+
+Kontrollera igen:
+
+- Upplands Väsby, början av 2027: flyttar till Anton Tamms väg 1.
+- Oxelösund och Stenungsund, slutet av 2027: tillfälliga lokaler. I Stenungsund är det bara säkert att receptionen har flyttat.
+- Högsby, Gagnef och Huddinge, 2028: de två första flyttar tillbaka, Huddinge får ett nytt hus.
+- Vaggeryd (tillfälligt, slutdatum okänt) och Åstorp (nytt hus byggs).
+- Osäkra: Nybro (var ledningen sitter), Härnösand (Stadshuset eller Rådhuset intill), Hedemora (Tjädern eller Rådhuset).
+
 ### Uppland, läst 24 december 2026
 
 Tio ställen har uppgifter lästa på ställets egen sida. Kvar att kontrollera våren 2027, när sommarsidorna brukar komma upp igen: Odensala kyrka, Norrsunda församling, Vaksala kyrka, våffelcaféet i Espesta (Skepptuna), Börstils sockenstuga, Rimbo, Vallentuna klockargård, Vaxholms kyrka och Össeby hembygdsgård (Kvarnstugan, läget är okänt).
