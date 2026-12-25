@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "37";
+  const VERSION = "38";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -162,29 +162,34 @@
     rad.classList.add("topp");
     pekare.setLatLng([topp.lat, topp.lon]).setIcon(L.divIcon({ className: "", iconSize: [42, 42], html: `<div class="marke pekare">${marke(topp)}</div>` })).addTo(karta);
   }
-  // Så långt ut måste kartan zoomas för att första träffen ska synas med det markerade stället i mitten.
+  // Kartans läge när både första träffen och det markerade stället ska synas: mitt emellan dem.
   // Raderna ovanför räknas med, så att zoomen inte hoppar fram och tillbaka när man scrollar nedåt
-  function zoomForTopp() {
-    if (!forsta) return karta.getZoom();
-    const yta = karta.getSize(), kant = 28, a = karta.project([forsta.lat, forsta.lon], 0);
-    let andel = 0;
+  const KANT = { v: 28, h: 58, o: 28, n: 34 }; // plats för markörerna, zoomknapparna och källan
+  function lageForTopp() {
+    if (!forsta) return { mitt: [topp.lat, topp.lon], zoom: karta.getZoom() };
+    const yta = karta.getSize(), a = karta.project([forsta.lat, forsta.lon], 0);
+    let andel = 0, b = a;
     for (const { stalle: s } of $("lista").children) {
-      const b = karta.project([s.lat, s.lon], 0);
-      andel = Math.max(andel, Math.abs(a.x - b.x) / Math.max(20, yta.x / 2 - kant), Math.abs(a.y - b.y) / Math.max(20, yta.y / 2 - kant));
+      b = karta.project([s.lat, s.lon], 0);
+      andel = Math.max(andel, Math.abs(a.x - b.x) / Math.max(40, yta.x - KANT.v - KANT.h), Math.abs(a.y - b.y) / Math.max(40, yta.y - KANT.o - KANT.n));
       if (s === topp) break;
     }
-    return Math.max(karta.getMinZoom(), Math.min(grundzoom, andel ? Math.floor(-Math.log2(andel)) : grundzoom));
+    const zoom = Math.max(karta.getMinZoom(), Math.min(grundzoom, andel ? Math.floor(-Math.log2(andel)) : grundzoom));
+    // Skjut mitten åt sidan om ett av ställena annars hamnar under zoomknapparna eller källan
+    const skala = 2 ** zoom, halv = [Math.abs(a.x - b.x) * skala / 2, Math.abs(a.y - b.y) * skala / 2];
+    const mitt = L.point((a.x + b.x) / 2 * skala + Math.max(0, halv[0] - yta.x / 2 + KANT.h), (a.y + b.y) / 2 * skala + Math.max(0, halv[1] - yta.y / 2 + KANT.n));
+    return { mitt: karta.unproject(mitt, zoom), zoom };
   }
-  // Flyttar kartan så att stället hamnar i mitten
+  // Flyttar kartan efter det markerade stället
   function visaTopp() {
     toppVakt = 0;
     if (!topp || document.querySelector("dialog[open]")) return;
     if (zoomar) { vantar = true; return; } // kartan tar inte emot nya lägen mitt i en zoomning
     folj = false; // annars drar positionen tillbaka kartan
-    const lugnt = matchMedia("(prefers-reduced-motion:reduce)").matches, zoom = zoomForTopp();
-    if (zoom === karta.getZoom()) return karta.panTo([topp.lat, topp.lon], { animate: !lugnt, duration: 0.25 });
+    const lugnt = matchMedia("(prefers-reduced-motion:reduce)").matches, { mitt, zoom } = lageForTopp();
+    if (zoom === karta.getZoom()) return karta.panTo(mitt, { animate: !lugnt, duration: 0.25 });
     egenZoom = true;
-    karta.setView([topp.lat, topp.lon], zoom, lugnt ? { animate: false } : {});
+    karta.setView(mitt, zoom, lugnt ? { animate: false } : {});
   }
   $("listdel").addEventListener("scroll", () => {
     requestAnimationFrame(markeraTopp);
