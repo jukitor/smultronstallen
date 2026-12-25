@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "33";
+  const VERSION = "34";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -180,7 +180,7 @@
       $("rubrik").textContent = `${rutt.fran.jag ? "Härifrån" : rutt.fran.namn} till ${rutt.till.namn}, ${Math.round(rutt.km - har)}\u00a0km${har ? " kvar" : ""}`;
     } else {
       v.sort((a, b) => a.avst - b.avst);
-      $("rubrik").textContent = !v.length ? "Inga kategorier valda" : utgang.jag ? "Nära dig" : `Nära ${utgang.namn}`;
+      $("rubrik").textContent = !v.length ? "Inga typer valda" : utgang.jag ? "Nära dig" : `Nära ${utgang.namn}`;
     }
     if (baraMina) {
       if (!rutt) $("rubrik").textContent = "Mina ställen";
@@ -192,7 +192,7 @@
     $("langs").textContent = rutt ? "Avsluta" : "Längs vägen";
     $("bredd").hidden = !rutt;
     if (baraMina && !v.length) $("lista").replaceChildren(el("li", { textContent: rutt && mina.length ? "Inget av dina ställen ligger så nära vägen." : "Du har inte sparat något ännu. Öppna ett ställe och tryck på Spara eller Har varit här." }));
-    else if (rutt && !v.length) $("lista").replaceChildren(el("li", { textContent: "Inga ställen så nära vägen. Välj ett större avstånd eller fler kategorier." }));
+    else if (rutt && !v.length) $("lista").replaceChildren(el("li", { textContent: "Inga ställen så nära vägen. Välj ett större avstånd eller fler typer." }));
     else $("lista").replaceChildren(...v.slice(0, antal).map(rad));
     fyllPa = () => {
       $("lista").append(...v.slice(antal, antal + SIDA).map(rad));
@@ -235,24 +235,45 @@
       if (v.length) karta.fitBounds(L.latLngBounds(v.map((s) => [s.lat, s.lon])), { padding: [40, 40], maxZoom: 12 });
     } else if (!rutt) karta.setView([utgang.lat, utgang.lon], utgang.zoom || 11);
   };
-  $("filter").append(minaKnapp, ...GRUPPER.map((g) => {
-    const b = el("button", { type: "button", id: "f-" + g.id });
+  // Knappen bredvid öppnar rutan med alla typer. Den visar också hur många som är valda
+  const NARA = 30; // km, för siffrorna i rutan
+  const typKnapp = el("button", { type: "button", id: "typ-knapp" });
+  const typer = GRUPPER.map((g) => {
+    const siffra = el("small"), b = el("button", { type: "button", id: "f-" + g.id });
     b.innerHTML = glyf(g.id);
-    b.append(g.namn);
-    b.setAttribute("aria-pressed", aktiva.has(g.id));
-    b.onclick = () => {
-      if (baraMina) { // tillbaka till kategorierna, och visa den man tryckte på
-        visaMina(false);
-        aktiva.add(g.id);
-      } else if (!aktiva.delete(g.id)) aktiva.add(g.id);
-      b.setAttribute("aria-pressed", aktiva.has(g.id));
-      minne.spara("filter", [...aktiva]);
-      antal = SIDA;
-      ritaLista();
-      ritaMarkorer();
-    };
-    return b;
-  }));
+    b.append(el("span", { textContent: g.namn.replace(/(?=gårdar|stugor|handlar|butiker)/, "\u00ad") }), siffra);
+    b.onclick = () => { if (!aktiva.delete(g.id)) aktiva.add(g.id); bytTyper(); };
+    return { g, b, siffra };
+  });
+  function ritaTyper() {
+    for (const { g, b } of typer) b.setAttribute("aria-pressed", aktiva.has(g.id));
+    const valda = GRUPPER.filter((g) => aktiva.has(g.id));
+    typKnapp.innerHTML = glyf(valda.length === 1 ? valda[0].id : "typer");
+    typKnapp.append(valda.length === 1 ? valda[0].namn : valda.length === GRUPPER.length ? "Alla typer" : valda.length ? `${valda.length} av ${GRUPPER.length} typer` : "Inga typer");
+    $("typ-alla").disabled = valda.length === GRUPPER.length;
+    $("typ-inga").disabled = !valda.length;
+  }
+  function bytTyper() {
+    ritaTyper();
+    minne.spara("filter", [...aktiva]);
+    antal = SIDA;
+    ritaLista();
+    ritaMarkorer();
+    listaUpp();
+  }
+  typKnapp.onclick = () => {
+    if (baraMina) minaKnapp.click(); // tillbaka till typerna
+    const nara = stallen.filter((s) => rutt ? s.langs.fran <= bredd : s.avst <= NARA);
+    for (const { g, siffra } of typer) siffra.textContent = nara.filter((s) => s.grupper.includes(g.id)).length;
+    $("typ-nara").textContent = "Siffran är antalet ställen " + (rutt ? "längs vägen." : `inom ${NARA / 10} mil från ${utgang.namn}.`);
+    $("typer").showModal();
+  };
+  $("typ-alla").onclick = () => { for (const g of GRUPPER) aktiva.add(g.id); bytTyper(); };
+  $("typ-inga").onclick = () => { aktiva.clear(); bytTyper(); };
+  $("typer").querySelector(".stang").onclick = () => $("typer").close();
+  $("typ-lista").append(...typer.map((t) => t.b));
+  $("filter").append(minaKnapp, typKnapp);
+  ritaTyper();
 
   // ---------- Mina ställen ----------
   const idag = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, "0")).join("-"); };

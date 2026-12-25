@@ -14,7 +14,7 @@ await p.fill('#sok','summer café gammelg');ok('andra namn',(await p.textContent
 await p.click('#traffar button');await p.waitForSelector('#stalle[open]');await p.waitForTimeout(500);console.log(await p.$$eval('#stalle a',x=>x.map(e=>e.href)));await p.screenshot({path:S+'3.png'});
 await p.click('#stalle .stang');
 await p.fill('#sok','rättvik');await p.click('#traffar button');ok('ort',(await h())=='Nära Rättvik');
-await p.fill('#sok','göteborg');await p.click('#traffar button');const ut=await p.textContent('#lista');await p.click('#f-loppis');await p.waitForTimeout(200);ok('loppisfilter',!ut.includes('Loppis,')&&(await p.textContent('#lista')).includes('Loppis,'));await p.click('#f-loppis');
+await p.fill('#sok','göteborg');await p.click('#traffar button');const ut=await p.textContent('#lista');await p.click('#typ-knapp');await p.click('#f-loppis');await p.waitForTimeout(200);ok('loppisfilter',!ut.includes('Loppis,')&&(await p.textContent('#lista')).includes('Loppis,'));await p.click('#f-loppis');await p.click('#typer .stang');
 ok('ingen sidscroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 ok('40 från start',(await p.$$('#lista li')).length==40);await p.evaluate(()=>{const e=document.getElementById('listdel');e.scrollTop=e.scrollHeight});await p.waitForTimeout(300);ok('visa fler',(await p.$$('#lista li')).length>=80);
 await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForTimeout(1500);await ctx.setOffline(true);await p.reload();await p.waitForSelector('#lista li');ok('offline',true);

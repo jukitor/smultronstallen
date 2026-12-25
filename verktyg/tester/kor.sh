@@ -5,8 +5,8 @@
 #   bash verktyg/tester/kor.sh "" om dubb            bara några av testerna
 # Felkod om något går fel eller om en test kör färre kontroller än väntat. Skärmbilder och utskrifter: se sista raden.
 ROT=$(cd "$(dirname "$0")/../.." && pwd); U=$1; [ $# -gt 0 ] && shift
-declare -A N=([om]=4 [dubb]=5 [e4]=13 [fler]=8 [topp]=11 [ort]=36 [nara]=10 [resa]=12 [mina]=13 [dal]=7 [land]=8 [smal]=9 [tathet]=23 [rutt]=11 [hem]=12 [senaste]=10)
-T=("$@"); [ $# = 0 ] && T=(e4 fler topp ort nara resa mina dal land smal tathet om dubb rutt hem senaste)
+declare -A N=([om]=4 [dubb]=5 [e4]=13 [fler]=8 [topp]=11 [ort]=36 [nara]=10 [resa]=12 [mina]=13 [dal]=7 [land]=8 [smal]=9 [tathet]=23 [rutt]=11 [hem]=12 [senaste]=10 [typer]=11)
+T=("$@"); [ $# = 0 ] && T=(e4 fler topp ort nara resa mina dal land smal tathet om dubb rutt hem senaste typer)
 export BILDER=$(mktemp -d); export ROT
 if [ -z "$U" ]; then
   P=$((20000 + RANDOM % 20000)); U=http://localhost:$P/

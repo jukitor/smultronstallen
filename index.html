@@ -30,7 +30,7 @@
   </div>
   <div id="traffar" hidden></div>
 </header>
-<div id="filter" role="group" aria-label="Kategorier"></div>
+<div id="filter" role="group" aria-label="Vad som visas"></div>
 <main>
   <div id="karta" role="application" aria-label="Karta"></div>
   <section id="listdel">
@@ -58,6 +58,13 @@
     <button id="resa-visa" type="submit">Visa ställen</button>
   </form>
   <p class="liten">Vägen räknas ut i din telefon och är ungefärlig. Den tar inte hänsyn till vägarbeten eller färjor.</p>
+</dialog>
+<dialog id="typer" aria-labelledby="typ-rubrik">
+  <button class="stang" type="button" aria-label="Stäng">×</button>
+  <h2 id="typ-rubrik">Vad vill du se?</h2>
+  <div class="rad typ-val"><button id="typ-alla" type="button">Alla</button><button id="typ-inga" type="button">Inga</button></div>
+  <div id="typ-lista" role="group" aria-labelledby="typ-rubrik"></div>
+  <p id="typ-nara" class="liten"></p>
 </dialog>
 <dialog id="inst" aria-labelledby="inst-rubrik">
   <button class="stang" type="button" aria-label="Stäng">×</button>
@@ -95,6 +102,7 @@
 </dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="g-hembygd" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M8 8h8v8H8zM8 8V5.500A2.500 2.500 0 1 0 5.500 8zM16 8h2.500A2.500 2.500 0 1 0 16 5.500zM16 16v2.500a2.500 2.500 0 1 0 2.500-2.500zM8 16H5.500A2.500 2.500 0 1 0 8 18.500z"/></symbol>
+  <symbol id="g-typer" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 9 7 7 7-7"/></symbol>
   <symbol id="g-mina" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12.500 2 8.500A5.300 5.300 0 0 1 12 6a5.300 5.300 0 0 1 10 2.500C22 12.500 19 16 12 21z"/></symbol>
   <symbol id="g-besokt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.500" d="m4 12.500 5.500 5.500L20 6.500"/></symbol>
   <symbol id="g-kyrkcafe" viewBox="0 0 24 24"><path fill="currentColor" d="M11 1h2v2h2v2h-2v2l3 5h6v10h-8v-5h-4v5H2V12h6l3-5V5H9V3h2z"/></symbol>

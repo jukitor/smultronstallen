@@ -81,11 +81,18 @@ dialog p{margin:10px 0}
 #resa label{display:block;font-weight:700;margin:12px 0 4px}#resa input{width:100%;height:48px;border:2px solid var(--linje);border-radius:8px;padding:2px 12px 0;background:var(--bg)}
 .forslag{display:flex;flex-wrap:wrap;gap:6px}.forslag button{background:none;border:2px solid var(--linje);padding:4px 12px;margin-top:6px;text-align:left}.forslag small{color:var(--svag);font-size:14px}
 #resa-visa{width:100%;min-height:50px;margin-top:18px;background:var(--bar);color:#fff;font-weight:700}#resa-fel{border:2px solid var(--bar);border-radius:8px;padding:10px 12px}
+/* Rutan där man väljer typer av ställen. Kartan ovanför ska synas medan man väljer */
+#typer::backdrop{background:#1b131040}
+#typ-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#typ-lista button{display:flex;align-items:center;gap:6px;padding:2px 7px 0;text-align:left;font-size:min(.94em,3.75vw);line-height:1.15;background:none;border:2px solid var(--linje);color:var(--svag)}
+#typ-lista svg{width:19px;height:19px;flex:none}#typ-lista span{flex:1;min-width:0}#typ-lista small{font-size:.86em;font-weight:400}
+#typ-lista [aria-pressed=true]{background:var(--skylt);border-color:var(--skylt);color:#fff;font-weight:700}
+.typ-val{justify-content:flex-start;margin-top:8px}.typ-val button{background:none;border:2px solid var(--linje);padding:2px 18px 0;font-weight:700}.typ-val :disabled{opacity:.4}
 .mina{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .mina button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;background:none;border:2px solid var(--linje);font-weight:700;padding:4px 8px;line-height:1.15}
 .mina svg{width:20px;height:20px;flex:none}.mina button[aria-pressed=true]{background:var(--skylt);border-color:var(--skylt);color:#fff}
 .marke{position:relative}.marke i{position:absolute;right:-9px;top:-9px;width:20px;height:20px;border-radius:50%;background:var(--bar);color:#fff;border:2px solid #fff;display:grid;place-items:center}.marke i svg,#karta .marke i svg{width:11px;height:11px}
-#filter #f-mina[aria-pressed=true]{background:var(--bar);border-color:var(--bar)}#filter.mina-pa button:not(#f-mina){opacity:.45}
+#filter #f-mina[aria-pressed=true]{background:var(--bar);border-color:var(--bar)}#filter.mina-pa button:not(#f-mina){opacity:.45}#filter button{flex:1;justify-content:center}#filter #typ-knapp{color:var(--ink);font-weight:700}#filter button{white-space:nowrap}@media(max-width:350px){#filter button{font-size:14px;gap:5px;padding-inline:6px}}
 .hoger{display:flex;flex:none}#inst-knapp{width:44px;display:grid;place-items:center;margin:0}#inst-knapp svg{width:24px;height:24px}
 #inst::backdrop{background:#1b131055}/* ljusare, så att man ser ändringen bakom */
 #tathet{border:0;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#tathet legend{font-weight:700;padding:0 0 8px}

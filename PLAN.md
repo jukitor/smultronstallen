@@ -18,6 +18,8 @@ En statisk webbapp (PWA) i ren HTML, CSS och JavaScript, publicerad på GitHub P
 
 Databasen är filen `data/stallen.json`. En riktig databasserver behövs först om flera personer ska kunna lägga in ställen.
 
+Typerna av ställen väljs i en ruta (`#typer`) som öppnas med knappen bredvid Mina ställen. Siffrorna gäller 3 mil runt orten, eller längs vägen. En ny typ i `GRUPPER` hamnar där av sig själv. Testas i `typer.js`.
+
 Trycker man i det tomma sökfältet visas de sex senaste valen, orter och ställen. De sparas bara i telefonen och kan rensas. Testas i `senaste.js`.
 
 Rutan "Lägg appen på hemskärmen" kommer av sig själv ungefär 20 sekunder efter start på en telefon som kan installera appen. På Android startar knappen installationen (`beforeinstallprompt`). iPhone tillåter inte det, så där visas en anvisning. Säger man nej kommer rutan en gång till efter en månad, sedan aldrig mer. Den finns alltid under Om. Testas i `hem.js`, och `utan_ruta.cjs` håller den borta från de andra testerna.
