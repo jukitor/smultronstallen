@@ -138,5 +138,11 @@
  {"par": ["02857abef7", "cd54ceb16f"], "namn": "Vinöns museum vid gamla skolan / Tröskverksbón"},
  {"par": ["24e8fd4267", "cd54ceb16f"], "namn": "Vinöns Glasscafé / Tröskverksbón"},
  {"par": ["b780760310", "bfa333f631"], "namn": "Öppen kyrka i Kumla / Våffelcafé i Hällabrottets kyrka"},
- {"par": ["8bc2782fd4", "a8aa9f998c"], "namn": "Konditori Vasa / Konditori Vasa, Vasagatan"}
+ {"par": ["8bc2782fd4", "a8aa9f998c"], "namn": "Konditori Vasa / Konditori Vasa, Vasagatan"},
+ {"par": ["971c6637a4", "ca04f5fcd0"], "namn": "Regionmuseet i Skåne / Filmmuseet"},
+ {"par": ["6e3ebce278", "af68f27fe8"], "namn": "Gamla Uppsala museum / Disagården"},
+ {"par": ["8a1a52ee36", "ca04f5fcd0"], "namn": "Järnvägsmuseet i Kristianstad / Filmmuseet"},
+ {"par": ["8a1a52ee36", "971c6637a4"], "namn": "Järnvägsmuseet i Kristianstad / Regionmuseet i Skåne"},
+ {"par": ["6e3ebce278", "e4948837ac"], "namn": "Gamla Uppsala museum / Upplandsmuseet"},
+ {"par": ["af68f27fe8", "e4948837ac"], "namn": "Disagården / Upplandsmuseet"}
 ]

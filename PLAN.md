@@ -64,6 +64,12 @@ Kontrollera igen:
 - Vaggeryd (tillfälligt, slutdatum okänt) och Åstorp (nytt hus byggs).
 - Osäkra: Nybro (var ledningen sitter), Härnösand (Stadshuset eller Rådhuset intill), Hedemora (Tjädern eller Rådhuset).
 
+### Dubbletter med olika namn, 25 december 2026
+
+`dubbletter.py` hittar par med liknande namn eller samma webbsida inom en mil. Den missar översatta namn (Channel Museum och Kanalmuseet) och ställen med helt fel läge. Därför gicks alla ställen av samma sort inom 80 meter igenom för hand, och 31 par lades till. Engelska namn på svenska museer byttes till svenska i `rattningar.json`.
+
+Kvar som två ställen eftersom det inte gick att bekräfta: Wällufs hantverksmuseum och Välluvs hembygdsmuseum, Rickards traktormuseum och Sjötorps motorsamlingar, Skuggans Kaffestuga och Kaffestugan Härnevi, Hönsalottas luffarmuseum i Boda och i Ljungbyholm. Möbeldesignmuseum i Älmhult ska öppna i februari 2027, kontrollera då.
+
 ### Uppland, läst 24 december 2026
 
 Tio ställen har uppgifter lästa på ställets egen sida. Kvar att kontrollera våren 2027, när sommarsidorna brukar komma upp igen: Odensala kyrka, Norrsunda församling, Vaksala kyrka, våffelcaféet i Espesta (Skepptuna), Börstils sockenstuga, Rimbo, Vallentuna klockargård, Vaxholms kyrka och Össeby hembygdsgård (Kvarnstugan, läget är okänt).

@@ -18,6 +18,7 @@ Ett helt landskap har hittills betytt 200 till 400 lästa turistsidor och 100 ti
 data/automatiskt.json      automatiskt urval ur öppna data för hela landet
   + data/<område>.json     handplockade listor, en per område, i ordningen i LISTOR
   + data/dubbletter.json   par som är samma ställe
+  + data/rattningar.json   svenskt namn, egen text eller borttagning för ett enskilt id
   + data/kontrollerat.json uppgifter lästa på ställets egen sida, till exempel kyrkcaféer
   = data/stallen.json      det appen visar. Ändras aldrig för hand
 ```

@@ -253,6 +253,18 @@ for k in json.load(open(os.path.join(UT, "dubbletter.json"))):
             q = perid[k["behall"]]
             q["andra_namn"] = sorted({*q.get("andra_namn", []), q["namn"]} - {k["nytt_namn"]})
             q["namn"] = k["nytt_namn"]
+# Enstaka rättningar: svenskt namn, egen text, eller ett ställe som ska bort
+perid = {r["id"]: r for r in res}
+for k in json.load(open(os.path.join(UT, "rattningar.json"))):
+    r = perid.get(k["id"])
+    if not r:
+        print("rattningar.json: hittar inte", k)
+    elif "bort" in k:
+        res.remove(r)
+    else:
+        if "namn" in k:
+            r["andra_namn"] = sorted({*r.get("andra_namn", []), r["namn"]} - {k["namn"]})
+        r.update(k)
 # Säkra dubbletter: samma sort och samma namn bortsett från prickar, eller samma webbsida och ett gemensamt ord
 bort = set()
 for saker, orsak, km, a, b in misstankta(res):
