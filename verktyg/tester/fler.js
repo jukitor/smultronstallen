@@ -35,5 +35,27 @@ const { chromium, devices } = require('playwright');
   await p.click('#f-mina');
   await p.waitForTimeout(200);
   ok('tom lista', await n() === 1);
+  // Kort lista: alla ställen ska gå att scrolla upp och markera, även det sista
+  await p.click('#f-mina'); await p.click('#typ-knapp'); await p.click('#typ-inga'); await p.click('#f-fabod'); await p.click('#typer .stang');
+  let bra = true;
+  for (const t of ['1', '2', '3']) {
+    await p.evaluate((x) => { document.documentElement.dataset.tathet = x; }, t); await p.waitForTimeout(100);
+    const fel = await p.evaluate(async () => {
+      const e = document.getElementById('listdel'), fel = [], vanta = () => new Promise((k) => setTimeout(k, 180));
+      const sist = () => { e.scrollTop = e.scrollHeight; return vanta(); };
+      await sist(); await sist(); // fyller på först
+      const rader = [...document.querySelectorAll('#lista li')];
+      for (const li of rader.slice(-6)) {
+        e.scrollTop += li.getBoundingClientRect().top - e.getBoundingClientRect().top; await vanta();
+        if (!li.classList.contains('topp')) fel.push(li.innerText);
+      }
+      await sist();
+      const glapp = rader.at(-1).getBoundingClientRect().top - e.getBoundingClientRect().top;
+      return fel.length || !rader.at(-1).classList.contains('topp') || Math.abs(glapp) > 2 ? [rader.length, glapp, ...fel] : null;
+    });
+    if (fel) { bra = false; console.log('    storlek', t, JSON.stringify(fel)); }
+  }
+  ok('sista stället kan markeras', bra);
+  await p.screenshot({ path: (process.env.BILDER || require('os').tmpdir()) + '/slut.png' });
   await b.close();
 })().catch((e) => { console.log('FEL ', e.message.slice(0, 300)); process.exit(1); });

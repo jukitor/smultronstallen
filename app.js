@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "47";
+  const VERSION = "48";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -238,7 +238,20 @@
   function vaktaSlutet(finnsFler) {
     slutvakt.disconnect();
     $("fler").hidden = !finnsFler;
+    matTomrum();
     if (finnsFler) slutvakt.observe($("fler")); // börjar om, så att den även säger till när slutet redan är nära
+  }
+
+  // Tomt utrymme sist, så att även det sista stället kan scrollas högst upp och markeras på kartan
+  function matTomrum() {
+    const lista = $("listdel"), sista = $("lista").lastElementChild, behovs = $("fler").hidden && sista?.stalle && sista !== $("lista").firstElementChild;
+    const under = behovs && $("tomrum").getBoundingClientRect().top - sista.getBoundingClientRect().top + parseFloat(getComputedStyle(lista).paddingBottom);
+    $("tomrum").style.height = behovs ? Math.max(0, Math.ceil(lista.clientHeight - under)) + "px" : 0;
+  }
+  {
+    const vakt = new ResizeObserver(matTomrum);
+    vakt.observe($("listdel"));
+    vakt.observe($("lista"));
   }
 
   function ritaLista() {
