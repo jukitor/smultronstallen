@@ -1,23 +1,22 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "45";
+  const VERSION = "47";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
     { id: "hembygd", namn: "Hembygdsgårdar", ental: "Hembygdsgård", taggar: ["hembygdsgard"], pa: true },
     { id: "kyrkcafe", namn: "Kyrkcaféer", ental: "Kyrkcafé", taggar: ["kyrkcafe"], pa: true },
-    { id: "cafe", namn: "Caféer", ental: "Café", taggar: ["sommarcafe", "gardscafe", "tradgardscafe", "slott_bruk_kvarn", "konditori", "kaffestuga"], pa: true },
+    { id: "cafe", namn: "Caféer", ental: "Café", taggar: ["sommarcafe", "gardscafe", "tradgardscafe", "slott_bruk_kvarn", "konditori", "kaffestuga", "vaffelstuga"], pa: true },
     { id: "fabod", namn: "Fäbodar", ental: "Fäbod", taggar: ["fabod"], pa: true },
     { id: "gamla", namn: "Gamla tider", ental: "Museum eller kulturmiljö", taggar: ["museum", "hantverk"], pa: true },
-    { id: "vaffla", namn: "Våfflor", ental: "Våffelstuga", taggar: ["vaffelstuga"], pa: true },
     { id: "bageri", namn: "Bagarstugor", ental: "Bagarstuga", taggar: ["bageri"], pa: true },
     { id: "lanthandel", namn: "Lanthandlar", ental: "Lanthandel", taggar: ["lanthandel"], pa: true },
     { id: "gardsbutik", namn: "Gårdsbutiker", ental: "Gårdsbutik", taggar: ["gardsbutik"], pa: false },
     { id: "loppis", namn: "Loppisar", ental: "Loppis", taggar: ["loppis"], pa: false },
     { id: "kommunhus", namn: "Kommunhus", ental: "Kommunhus", taggar: ["kommunhus"], pa: false },
   ];
-  const ENTAL = { sommarcafe: "Sommarcafé", gardscafe: "Gårdscafé", tradgardscafe: "Trädgårdscafé", slott_bruk_kvarn: "Café i historisk miljö", konditori: "Konditori", kaffestuga: "Kaffestuga", hantverk: "Hantverk" };
+  const ENTAL = { sommarcafe: "Sommarcafé", gardscafe: "Gårdscafé", tradgardscafe: "Trädgårdscafé", slott_bruk_kvarn: "Café i historisk miljö", konditori: "Konditori", kaffestuga: "Kaffestuga", vaffelstuga: "Våffelstuga", hantverk: "Hantverk" };
   const STARTORT = { namn: "Leksand", lat: 60.7329, lon: 14.9968 };
   const SIDA = 40;
 
@@ -55,6 +54,8 @@
   for (const g of GRUPPER) if (g.pa && !kanda.includes(g.id)) aktiva.add(g.id);
   // Version 35 slog på Kommunhus av sig själv. Slå av det en gång, sedan gäller det egna valet
   if (!minne.las("kommunhusAv")) { aktiva.delete("kommunhus"); minne.spara("kommunhusAv", true); }
+  // Våfflor var en egen kategori till och med version 45. Den som bara hade den vald ska inte få en tom lista
+  if (aktiva.delete("vaffla") && !aktiva.size) aktiva.add("cafe");
   minne.spara("filter", [...aktiva]);
   minne.spara("kanda", GRUPPER.map((g) => g.id));
 
@@ -698,6 +699,7 @@
     const nyckel = (x) => x.stalle || `${x.namn} ${x.lat} ${x.lon}`;
     minne.spara("senaste", [ny, ...senaste().filter((x) => nyckel(x) !== nyckel(ny))].slice(0, SENASTE));
   }
+  const VAFFELORD = ["vafflor", "vafflan", "vaffelstugor", "vaffelstugan", "vaffelcafeer"];
   function sok() {
     const q = norm($("sok").value), ruta = $("traffar");
     const tom = !$("sok").value.trim();
@@ -705,7 +707,11 @@
     const ord = q.split(" "), passar = (t) => ord.every((o) => t.includes(o));
     const rang = (t) => t === q ? 0 : t.startsWith(q) ? 1 : t.includes(" " + q) ? 2 : 3;
     const text = $("sok").value, o = hittaOrter(text, 5);
-    const s = stallen.filter((x) => passar(x.sok)).sort((a, b) => rang(norm(a.namn)) - rang(norm(b.namn)) || a.avst - b.avst).slice(0, 20);
+    // ”Våfflor” ger alla ställen som har våfflor, närmast först. Fler ord begränsar: ”våfflor sälen”
+    const arVaffla = (w) => w.length > 3 && VAFFELORD.some((v) => v.startsWith(w)), ovriga = ord.filter((w) => !arVaffla(w));
+    const vafflor = ovriga.length === ord.length ? [] : stallen.filter((x) => x.vafflor && ovriga.every((w) => x.sok.includes(w)))
+      .sort((a, b) => (rang(norm(b.namn)) === 0) - (rang(norm(a.namn)) === 0) || a.avst - b.avst).slice(0, SIDA);
+    const s = vafflor.length ? vafflor : stallen.filter((x) => passar(x.sok)).sort((a, b) => rang(norm(a.namn)) - rang(norm(b.namn)) || a.avst - b.avst).slice(0, 20);
     const knapp = (rubrik, under, gor) => {
       const b = el("button", { type: "button" }, el("b", { textContent: rubrik }), el("span", { textContent: under }));
       b.onclick = () => { ruta.hidden = true; $("sok").value = ""; $("sok").blur(); gor(); };
@@ -735,7 +741,7 @@
     }
     const stallknappar = () => s.map(stallknapp);
     // Finns varken orten eller ett ställe med det namnet i appen frågas OpenStreetMap utan att man trycker
-    const sjalv = q.length > 3 && !o.length && !s.some((x) => [x.namn, ...(x.andra_namn || [])].some((n) => rang(norm(n)) < 3));
+    const sjalv = q.length > 3 && !vafflor.length && !o.length && !s.some((x) => [x.namn, ...(x.andra_namn || [])].some((n) => rang(norm(n)) < 3));
     const osm = osmKnapp(text, (svar, fel) => {
       if ($("sok").value !== text || ruta.hidden) return; // man har hunnit göra något annat
       ruta.replaceChildren(...svar.map(ortknapp), ...(fel ? [el("p", { textContent: fel })] : []), ...stallknappar());
@@ -743,6 +749,7 @@
     ruta.replaceChildren(
       ...o.map(ortknapp),
       ...(sjalv ? [osm] : []),
+      ...(vafflor.length ? [el("p", { className: "liten", textContent: `Ställen med våfflor, närmast ${utgang.jag ? "dig" : utgang.namn} först` })] : []),
       ...stallknappar(),
       ...(q.length > 2 && !sjalv ? [osm] : []));
     if (!sjalv && !o.length && !s.length) ruta.prepend(el("p", { textContent: "Inga träffar i appen." }));
@@ -949,7 +956,8 @@
       stallen = s.map((x) => {
         const grupper = GRUPPER.filter((g) => g.taggar.some((t) => x.taggar.includes(t)));
         const grupp = GRUPPER.find((g) => g.taggar.includes(x.kategori));
-        const y = { ...x, grupp, grupper: grupper.map((g) => g.id), typ: ENTAL[x.kategori] || grupp.ental, sok: norm([x.namn, ...(x.andra_namn || []), x.ort || ""].join(" ")) };
+        const y = { ...x, grupp, grupper: grupper.map((g) => g.id), typ: ENTAL[x.kategori] || grupp.ental, sok: norm([x.namn, ...(x.andra_namn || []), x.ort || ""].join(" ")),
+          vafflor: x.taggar.includes("vaffelstuga") || /våff/i.test([x.namn, x.om, x.oppet?.om, ...(x.oppet?.tider || [])].join(" ")) };
         y.markor = L.marker([x.lat, x.lon], { icon: ikon(y), title: x.namn, alt: x.namn });
         y.markor.on("click", () => visa(y));
         return y;

@@ -22,6 +22,8 @@ Typerna av ställen väljs i en ruta (`#typer`) som öppnas med knappen bredvid 
 
 I rutan om ett ställe sveper man åt vänster till nästa träff i listan och åt höger till föregående. Pilarna i rutan gör samma sak. Kartan och listan följer med. Har man sökt på en ort fyller Längs vägen i Min plats och orten, så att det räcker att trycka på Visa ställen. Testas i `svep.js`.
 
+Våffelstugor ligger under Caféer sedan version 47. Söker man på "våfflor" visas de närmaste ställena som har taggen `vaffelstuga` eller nämner våfflor i namn, text eller tider, oavsett typ. Skriv därför våfflor i `om` när ett ställe har det.
+
 Efter Nära mig eller en sökning väljer `lagomZoom` den zoom där flest ställen nära orten syns var för sig, så att båda ger samma karta. Siffran på den röda markören (+1) säger hur många ställen som göms bakom den.
 
 När man scrollar i listan visar kartan området mellan första träffen och det översta stället i listan. Den zoomar ut så mycket som behövs för att båda ska synas, och zoomar tillbaka när man scrollar upp. I Längs vägen och Mina ställen ligger i stället det översta stället mitt på kartan, och zoomen är kvar. Testas i `topp.js`.

@@ -26,6 +26,17 @@ const { chromium, devices } = require('playwright');
   await p.click('#typ-knapp'); await p.click('#typ-alla'); ok('alla', await p.textContent('#typ-knapp') === 'Alla typer' && await p.isDisabled('#typ-alla'));
   await p.click('#f-loppis'); ok('en bort', await p.textContent('#typ-knapp') === `${n - 1} av ${n} typer`, forst);
   await stang(); await p.click('#f-mina'); await p.click('#typ-knapp'); ok('lämnar Mina ställen', await p.getAttribute('#f-mina', 'aria-pressed') === 'false'); await stang();
+  // Våfflor: egen kategori till och med version 45, nu under Caféer och sökbart
+  await p.evaluate(() => localStorage.setItem('smultron.filter', '["vaffla"]')); await p.reload(); await p.waitForSelector('#lista li');
+  ok('den som bara hade Våfflor får Caféer', await knapp() === 'Caféer', await knapp());
+  const v = await p.evaluate(async () => { const r = await (await fetch('data/stallen.json')).json(); return Object.fromEntries(r.filter((x) => /våff/i.test(JSON.stringify(x)) || x.taggar.includes('vaffelstuga')).map((x) => [x.namn, true])); });
+  const sok = async (t) => { await p.fill('#sok', t); await p.waitForTimeout(150); return p.$$eval('#traffar button:not(.osm)', (x) => x.map((y) => [y.children[0].textContent, y.children[1].textContent])); };
+  const km = (t) => { const [, a, e] = t.match(/(\d+(?:,\d+)?)\s(k?m)$/); return parseFloat(a.replace(/\s/g, '').replace(',', '.')) * (e === 'm' ? .001 : 1); };
+  const w = await sok('våfflor'), d = w.map((x) => km(x[1])); await p.screenshot({ path: S + 'vafflor.png' });
+  ok('sök på våfflor: närmast först, även andra typer', w.length === 40 && w.every((x) => v[x[0]]) && d.every((x, i) => !i || x >= d[i - 1]) && w.some((x) => !/Våffelstuga/.test(x[1])), JSON.stringify([w.length, w.filter((x) => !v[x[0]]), d]));
+  const sa = await sok('våfflor sälen'); ok('våfflor sälen', sa.length > 2 && sa.every((x) => /Sälen/.test(x.join())), JSON.stringify(sa));
+  ok('namn hittas som förut', (await sok('våffelkungen'))[0][0] === 'Våffelkungen'); await p.keyboard.press('Escape'); await p.fill('#sok', '');
+  await p.click('#typ-knapp'); await p.click('#typ-alla'); await stang();
   let bra = true;
   for (const t of ['', '2', '3']) {
     for (const w of [390, 360, 320]) {
