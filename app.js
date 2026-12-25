@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "35";
+  const VERSION = "36";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -15,7 +15,7 @@
     { id: "lanthandel", namn: "Lanthandlar", ental: "Lanthandel", taggar: ["lanthandel"], pa: true },
     { id: "gardsbutik", namn: "Gårdsbutiker", ental: "Gårdsbutik", taggar: ["gardsbutik"], pa: false },
     { id: "loppis", namn: "Loppisar", ental: "Loppis", taggar: ["loppis"], pa: false },
-    { id: "kommunhus", namn: "Kommunhus", ental: "Kommunhus", taggar: ["kommunhus"], pa: true },
+    { id: "kommunhus", namn: "Kommunhus", ental: "Kommunhus", taggar: ["kommunhus"], pa: false },
   ];
   const ENTAL = { sommarcafe: "Sommarcafé", gardscafe: "Gårdscafé", tradgardscafe: "Trädgårdscafé", slott_bruk_kvarn: "Café i historisk miljö", konditori: "Konditori", kaffestuga: "Kaffestuga", hantverk: "Hantverk" };
   const STARTORT = { namn: "Leksand", lat: 60.7329, lon: 14.9968 };
@@ -53,6 +53,8 @@
   // Kategorier som tillkommit sedan valet sparades ska synas, annars hittar ingen dem
   const kanda = minne.las("kanda") || ["hembygd", "kyrkcafe", "cafe", "vaffla", "bageri", "lanthandel", "gardsbutik", "loppis"];
   for (const g of GRUPPER) if (g.pa && !kanda.includes(g.id)) aktiva.add(g.id);
+  // Version 35 slog på Kommunhus av sig själv. Slå av det en gång, sedan gäller det egna valet
+  if (!minne.las("kommunhusAv")) { aktiva.delete("kommunhus"); minne.spara("kommunhusAv", true); }
   minne.spara("filter", [...aktiva]);
   minne.spara("kanda", GRUPPER.map((g) => g.id));
 
