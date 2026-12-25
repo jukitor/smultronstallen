@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "39";
+  const VERSION = "40";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -187,8 +187,8 @@
   function ritaPekare() {
     if (!topp) return;
     const p = karta.project([topp.lat, topp.lon]);
-    const bakom = forsta ? iListan.filter((s) => s !== topp && Math.abs(s.lat - topp.lat) < 1 && karta.project([s.lat, s.lon]).distanceTo(p) < 20).length : 0;
-    pekare.setLatLng([topp.lat, topp.lon]).setIcon(L.divIcon({ className: "", iconSize: [42, 42], html: `<div class="marke pekare">${marke(topp)}${bakom ? `<b>+${bakom}</b>` : ""}</div>` })).addTo(karta);
+    const bakom = forsta ? iListan.filter((s) => s !== topp && Math.abs(s.lat - topp.lat) < 1 && karta.project([s.lat, s.lon]).distanceTo(p) < 16).length : 0;
+    pekare.setLatLng([topp.lat, topp.lon]).setIcon(L.divIcon({ className: "", iconSize: [32, 32], html: `<div class="marke pekare">${marke(topp)}${bakom ? `<b>+${bakom}</b>` : ""}</div>` })).addTo(karta);
   }
   // Kartans läge när både första träffen och det markerade stället ska synas: mitt emellan dem.
   // Raderna ovanför räknas med, så att zoomen inte hoppar fram och tillbaka när man scrollar nedåt
