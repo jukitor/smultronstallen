@@ -20,6 +20,8 @@ Databasen är filen `data/stallen.json`. En riktig databasserver behövs först 
 
 Typerna av ställen väljs i en ruta (`#typer`) som öppnas med knappen bredvid Mina ställen. Siffrorna gäller 3 mil runt orten, eller längs vägen. En ny typ i `GRUPPER` hamnar där av sig själv. Gårdsbutiker, loppisar och kommunhus är av från början (`pa: false`). Testas i `typer.js`.
 
+När man scrollar i listan ligger det översta stället alltid mitt på kartan. Kartan zoomar ut så mycket som behövs för att även första träffen ska synas, och zoomar tillbaka när man scrollar upp. Det gäller inte Längs vägen och Mina ställen, där zoomen är kvar. Testas i `topp.js`.
+
 Trycker man i det tomma sökfältet visas de sex senaste valen, orter och ställen. De sparas bara i telefonen och kan rensas. Testas i `senaste.js`.
 
 Rutan "Lägg appen på hemskärmen" kommer av sig själv ungefär 20 sekunder efter start på en telefon som kan installera appen. På Android startar knappen installationen (`beforeinstallprompt`). iPhone tillåter inte det, så där visas en anvisning. Säger man nej kommer rutan en gång till efter en månad, sedan aldrig mer. Den finns alltid under Om. Testas i `hem.js`, och `utan_ruta.cjs` håller den borta från de andra testerna.

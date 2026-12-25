@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "36";
+  const VERSION = "37";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -126,11 +126,26 @@
 
   // ---------- Stället högst upp i listan visas på kartan ----------
   let topp = null, toppVakt = 0, egetHopp = false;
+  // Zoomen man själv eller sökningen valt. Kartan zoomar ut från den vid behov och tillbaka när man scrollar upp
+  let grundzoom = karta.getZoom(), egenZoom = false, zoomar = false, vantar = false;
+  const kartaTill = (u, zoom) => { grundzoom = zoom; karta.setView([u.lat, u.lon], zoom); };
+  karta.on("zoomstart", () => { zoomar = true; });
+  karta.on("zoomend", () => {
+    zoomar = false;
+    if (!egenZoom) grundzoom = karta.getZoom();
+    egenZoom = false;
+    if (vantar) { vantar = false; toppVakt ||= setTimeout(visaTopp, 0); }
+  });
+  // Första träffen får en egen markör, så att den syns även när den annars vore gömd i en klunga
+  const forstaMarkor = L.marker([0, 0], { keyboard: false, zIndexOffset: 1900 });
+  let forsta = null;
+  forstaMarkor.on("click", () => { if (forsta) visa(forsta); });
   const pekare = L.marker([0, 0], { keyboard: false, zIndexOffset: 2000 });
   pekare.on("click", () => { if (topp) visa(topp); });
   // Appens eget hopp till listans början ska inte flytta kartan från orten
   const listaUpp = () => {
     clearTimeout(toppVakt);
+    vantar = false;
     toppVakt = 0;
     egetHopp = $("listdel").scrollTop > 0;
     $("listdel").scrollTop = 0;
@@ -140,16 +155,36 @@
     const rad = [...$("lista").children].find((li) => { const r = li.getBoundingClientRect(); return li.stalle && r.bottom - kant > r.height * 0.4; });
     $("lista").querySelector(".topp")?.classList.remove("topp");
     topp = rad?.stalle || null;
+    forsta = !rutt && !baraMina && topp && $("lista").firstElementChild.stalle || null;
+    if (!forsta || forsta === topp) forstaMarkor.remove();
+    else forstaMarkor.setLatLng([forsta.lat, forsta.lon]).setIcon(L.divIcon({ className: "", iconSize: [32, 32], html: `<div class="marke forsta">${marke(forsta)}</div>` })).addTo(karta);
     if (!topp) return pekare.remove();
     rad.classList.add("topp");
     pekare.setLatLng([topp.lat, topp.lon]).setIcon(L.divIcon({ className: "", iconSize: [42, 42], html: `<div class="marke pekare">${marke(topp)}</div>` })).addTo(karta);
   }
-  // Flyttar kartan så att stället hamnar i mitten. Zoomen är kvar.
+  // Så långt ut måste kartan zoomas för att första träffen ska synas med det markerade stället i mitten.
+  // Raderna ovanför räknas med, så att zoomen inte hoppar fram och tillbaka när man scrollar nedåt
+  function zoomForTopp() {
+    if (!forsta) return karta.getZoom();
+    const yta = karta.getSize(), kant = 28, a = karta.project([forsta.lat, forsta.lon], 0);
+    let andel = 0;
+    for (const { stalle: s } of $("lista").children) {
+      const b = karta.project([s.lat, s.lon], 0);
+      andel = Math.max(andel, Math.abs(a.x - b.x) / Math.max(20, yta.x / 2 - kant), Math.abs(a.y - b.y) / Math.max(20, yta.y / 2 - kant));
+      if (s === topp) break;
+    }
+    return Math.max(karta.getMinZoom(), Math.min(grundzoom, andel ? Math.floor(-Math.log2(andel)) : grundzoom));
+  }
+  // Flyttar kartan så att stället hamnar i mitten
   function visaTopp() {
     toppVakt = 0;
     if (!topp || document.querySelector("dialog[open]")) return;
+    if (zoomar) { vantar = true; return; } // kartan tar inte emot nya lägen mitt i en zoomning
     folj = false; // annars drar positionen tillbaka kartan
-    karta.panTo([topp.lat, topp.lon], { animate: !matchMedia("(prefers-reduced-motion:reduce)").matches, duration: 0.25 });
+    const lugnt = matchMedia("(prefers-reduced-motion:reduce)").matches, zoom = zoomForTopp();
+    if (zoom === karta.getZoom()) return karta.panTo([topp.lat, topp.lon], { animate: !lugnt, duration: 0.25 });
+    egenZoom = true;
+    karta.setView([topp.lat, topp.lon], zoom, lugnt ? { animate: false } : {});
   }
   $("listdel").addEventListener("scroll", () => {
     requestAnimationFrame(markeraTopp);
@@ -236,7 +271,7 @@
       const v = synliga();
       folj = false;
       if (v.length) karta.fitBounds(L.latLngBounds(v.map((s) => [s.lat, s.lon])), { padding: [40, 40], maxZoom: 12 });
-    } else if (!rutt) karta.setView([utgang.lat, utgang.lon], utgang.zoom || 11);
+    } else if (!rutt) kartaTill(utgang, utgang.zoom || 11);
   };
   // Knappen bredvid öppnar rutan med alla typer. Den visar också hur många som är valda
   const NARA = 30; // km, för siffrorna i rutan
@@ -437,7 +472,7 @@
     antal = SIDA;
     besked();
     harMarkor.setLatLng([u.lat, u.lon]).setIcon(L.divIcon({ className: "har" + (u.jag ? "" : " ort"), iconSize: [18, 18] })).addTo(karta);
-    if (zoom) karta.setView([u.lat, u.lon], zoom);
+    if (zoom) kartaTill(u, zoom);
     ritaLista();
     listaUpp();
   }
@@ -450,7 +485,7 @@
   function naraMig() {
     if (!navigator.geolocation) return besked("Telefonen lämnar inte ut någon position här. Sök på en ort i stället.");
     if (vakt !== null) {
-      if (utgang.jag) { folj = true; karta.setView([utgang.lat, utgang.lon], 11); }
+      if (utgang.jag) { folj = true; kartaTill(utgang, 11); }
       return;
     }
     folj = true;
@@ -702,7 +737,7 @@
     ritaMarkorer();
   }
   $("langs").onclick = () => {
-    if (rutt) { avslutaRutt(); listaUpp(); karta.setView([utgang.lat, utgang.lon], utgang.zoom || 11); return ritaLista(); }
+    if (rutt) { avslutaRutt(); listaUpp(); kartaTill(utgang, utgang.zoom || 11); return ritaLista(); }
     if (!stallen.length) return;
     valj("fran", utgang);
     $("resa").showModal();
