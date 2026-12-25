@@ -119,5 +119,6 @@
  {"namn": "Härnösands bilmuseum", "behall": "78c627d791", "ta_bort": "8e24553ef0"},
  {"namn": "Sveriges Sjömanshusmuseum", "behall": "6d92b6257a", "ta_bort": "d6b7d36378", "nytt_namn": "Sveriges Sjömanshusmuseum"},
  {"namn": "Möbeldesignmuseum", "behall": "063c293170", "ta_bort": "5e6671ed4e"},
- {"namn": "Unnaryds hembygdspark", "behall": "9f208b3438", "ta_bort": "0369f5dc11"}
+ {"namn": "Unnaryds hembygdspark", "behall": "9f208b3438", "ta_bort": "0369f5dc11"},
+ {"namn": "Långbans Gruvby", "behall": "ff21517f01", "ta_bort": "e7e87300b6"}
 ]

@@ -144,9 +144,21 @@ Osäkert, att kontrollera våren 2027:
 - Inte med, eftersom läget saknas eller är osäkert: Antikt & Design i Kämpinge, Kullalamm, Köksträdgården i Hällestad, Bondekockens bod och Anne-Britts kuriosa.
 - Läses inte automatiskt: visittrelleborg.se har robotkontroll och ilandskrona.se kräver tio minuter mellan sidorna.
 
-### Värmland, påbörjat 25 december 2026
+### Värmland, 25 december 2026
 
-Inga ställen är tillagda. Turistsidan visitvarmland.com täcker alla kommuner och robots.txt säger ja, men sidkartan över produkter svarade med en robotkontroll. Därför läses den inte och står i `SPARRADE`. Inga sidor om ställen hann läsas. Be Visit Värmland om skriftligt tillstånd, eller använd ställenas egna webbplatser. svenskakyrkan.se svarade 403 efter en sida.
+`data/varmland.json` har 30 nya ställen och 27 som fanns men fick bättre uppgifter. Källorna är ställenas egna webbplatser, ungefär 90 stycken. Turistsidan visitvarmland.com har en robotkontroll, läses inte och står i `SPARRADE`. Be Visit Värmland om skriftligt tillstånd, det skulle ge betydligt fler ställen. För Fröken Ruths Café och Nässundets station finns bara en länk dit, och uppgifterna kommer från sökträffar.
+
+**Övertagna webbadresser.** Lesjoforsmuseum.com, cafegamlaskolan.se och nordmarksmuseum.com visar numera spelreklam eller annat innehåll, och edsbergsgard.se skickar vidare till en hotellsajt. De får aldrig läggas in som `webb`. Samma sak kan ha hänt med andra adresser i det automatiska urvalet, och de är inte kontrollerade.
+
+Osäkert, att kontrollera våren 2027:
+
+- Lägena kommer från Overture. Café Broms och Bergstugan Café har webbplatser som nästan saknar text, så att de har öppet är inte bekräftat.
+- Nässundets station bytte ägare 2025 och har haft öppet till och från. Annefors Gårdsbutik var stängd för renovering.
+- Fryksta Krukmakeri har lagt ner och är borttaget. Matildas Bod i Brunskog har också stängt.
+- Kyrkcaféer: bara Mariagården i Skattkärr är ny. Hammars gård på Hammarö hade sommarcafé 24 juni–2 augusti 2026 men saknar läge. svenskakyrkan.se svarade 403.
+- Robotkontroll eller nej i robots.txt: Glava glasbruk, Norramon, Korsbyn, Esters Café. Gick inte att nå: bland andra Sandgrund, Eskebohl, Just a Farm, Bjurbäckens slussar, Eda skans, Strandcaféet, Sundsbergs gård och Tossebergsklätten.
+- Adresser med å, ä eller ö kan inte tillåtas i miljöns nätverk: Källmans Konditori och Nisseboträdgård.
+- Lendelundens Antikt ligger i Flyinge i Skåne, inte i Torsby som Overture säger.
 
 ### Närke, 24 december 2026
 

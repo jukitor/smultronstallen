@@ -18,7 +18,7 @@ Ett helt landskap har hittills betytt 200 till 400 lästa turistsidor och 100 ti
 data/automatiskt.json      automatiskt urval ur öppna data för hela landet
   + data/<område>.json     handplockade listor, en per område, i ordningen i LISTOR
   + data/dubbletter.json   par som är samma ställe
-  + data/rattningar.json   svenskt namn, egen text eller borttagning för ett enskilt id
+  + data/rattningar.json   svenskt namn, egen text eller borttagning för ett enskilt id ("webb": null tar bort en övertagen adress)
   + data/kontrollerat.json uppgifter lästa på ställets egen sida, till exempel kyrkcaféer
   = data/stallen.json      det appen visar. Ändras aldrig för hand
 ```
@@ -227,4 +227,4 @@ Kort och på svenska: antal nya och förbättrade ställen, några godbitar, kä
 
 ## Klara områden
 
-Listorna finns i `LISTOR` i `verktyg/bygg_databas.py`, och PLAN.md har ett avsnitt om varje: Uppland (bara kyrkcaféer och några till i `kontrollerat.json`), Dalarna, Småland, sträckan Stockholm–Malmö, Skaraborg, Öland, Hälsingland, Skåne, Gästrikland, Västmanland och Närke. Resten av landet har bara det automatiska urvalet.
+Listorna finns i `LISTOR` i `verktyg/bygg_databas.py`, och PLAN.md har ett avsnitt om varje: Uppland (bara kyrkcaféer och några till i `kontrollerat.json`), Dalarna, Småland, sträckan Stockholm–Malmö, Skaraborg, Öland, Hälsingland, Skåne, Gästrikland, Västmanland, Närke och Värmland. Resten av landet har bara det automatiska urvalet.

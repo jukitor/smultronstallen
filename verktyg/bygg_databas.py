@@ -211,7 +211,7 @@ def automatiskt_urval():
 
 
 # Handplockade listor. Ordningen spelar roll: en senare lista kan förbättra ställen ur en tidigare
-LISTOR = ("dalarna", "fabodar", "smaland", "stockholm_malmo", "turistsidor", "skaraborg", "oland", "halsingland", "skane", "gastrikland", "vastmanland", "narke", "kommunhus")
+LISTOR = ("dalarna", "fabodar", "smaland", "stockholm_malmo", "turistsidor", "skaraborg", "oland", "halsingland", "skane", "gastrikland", "vastmanland", "narke", "kommunhus", "varmland")
 AUTO = os.path.join(UT, "automatiskt.json")
 if RA:
     res = automatiskt_urval()
@@ -265,6 +265,8 @@ for k in json.load(open(os.path.join(UT, "rattningar.json"))):
         if "namn" in k:
             r["andra_namn"] = sorted({*r.get("andra_namn", []), r["namn"]} - {k["namn"]})
         r.update(k)
+        for f in [f for f in r if r[f] is None]:  # null tar bort en uppgift, till exempel en webbadress som någon annan har tagit över
+            del r[f]
 # Säkra dubbletter: samma sort och samma namn bortsett från prickar, eller samma webbsida och ett gemensamt ord
 bort = set()
 for saker, orsak, km, a, b in misstankta(res):
