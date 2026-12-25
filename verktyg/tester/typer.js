@@ -24,6 +24,9 @@ const { chromium, devices } = require('playwright');
   ok('bara kyrkcaféer, listan ändras medan rutan är öppen', s.length > 5 && await p.textContent('#typ-knapp') === 'Kyrkcaféer', s.slice(0, 3).join() + await p.textContent('#typ-knapp'));
   await stang(); await p.reload(); await p.waitForSelector('#lista li'); ok('valet minns', await knapp() === 'Kyrkcaféer', await knapp());
   await p.click('#typ-knapp'); await p.click('#typ-alla'); ok('alla', await p.textContent('#typ-knapp') === 'Alla typer' && await p.isDisabled('#typ-alla'));
+  await p.click('#typ-fika'); const fv = await p.$$eval('#typ-lista [aria-pressed=true]', (x) => x.map((y) => y.id.slice(2)).join()); await p.screenshot({ path: S + 'fika.png' });
+  ok('fika', fv === 'hembygd,kyrkcafe,cafe,fabod,bageri' && await p.textContent('#typ-knapp') === 'Fika' && await p.isDisabled('#typ-fika') && await p.isEnabled('#typ-alla') && await p.isEnabled('#typ-inga'), fv);
+  await p.click('#typ-alla');
   await p.click('#f-loppis'); ok('en bort', await p.textContent('#typ-knapp') === `${n - 1} av ${n} typer`, forst);
   await stang(); await p.click('#f-mina'); await p.click('#typ-knapp'); ok('lämnar Mina ställen', await p.getAttribute('#f-mina', 'aria-pressed') === 'false'); await stang();
   // Våfflor: egen kategori till och med version 45, nu under Caféer och sökbart

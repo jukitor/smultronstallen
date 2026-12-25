@@ -1,8 +1,8 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "48";
-  const UPPDATERAD = "25 december 2026";
+  const VERSION = "49";
+  const UPPDATERAD = "26 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
     { id: "hembygd", namn: "Hembygdsgårdar", ental: "Hembygdsgård", taggar: ["hembygdsgard"], pa: true },
@@ -17,6 +17,8 @@
     { id: "kommunhus", namn: "Kommunhus", ental: "Kommunhus", taggar: ["kommunhus"], pa: false },
   ];
   const ENTAL = { sommarcafe: "Sommarcafé", gardscafe: "Gårdscafé", tradgardscafe: "Trädgårdscafé", slott_bruk_kvarn: "Café i historisk miljö", konditori: "Konditori", kaffestuga: "Kaffestuga", vaffelstuga: "Våffelstuga", hantverk: "Hantverk" };
+  // Knappen Fika väljer typerna där man ofta kan fika
+  const FIKA = ["hembygd", "kyrkcafe", "cafe", "fabod", "bageri"];
   const STARTORT = { namn: "Leksand", lat: 60.7329, lon: 14.9968 };
   const SIDA = 40;
 
@@ -334,11 +336,12 @@
   });
   function ritaTyper() {
     for (const { g, b } of typer) b.setAttribute("aria-pressed", aktiva.has(g.id));
-    const valda = GRUPPER.filter((g) => aktiva.has(g.id));
+    const valda = GRUPPER.filter((g) => aktiva.has(g.id)), baraFika = valda.length === FIKA.length && valda.every((g) => FIKA.includes(g.id));
     typKnapp.innerHTML = glyf(valda.length === 1 ? valda[0].id : "typer");
-    typKnapp.append(valda.length === 1 ? valda[0].namn : valda.length === GRUPPER.length ? "Alla typer" : valda.length ? `${valda.length} av ${GRUPPER.length} typer` : "Inga typer");
+    typKnapp.append(valda.length === 1 ? valda[0].namn : baraFika ? "Fika" : valda.length === GRUPPER.length ? "Alla typer" : valda.length ? `${valda.length} av ${GRUPPER.length} typer` : "Inga typer");
     $("typ-alla").disabled = valda.length === GRUPPER.length;
     $("typ-inga").disabled = !valda.length;
+    $("typ-fika").disabled = baraFika;
   }
   function bytTyper() {
     ritaTyper();
@@ -356,6 +359,7 @@
     $("typer").showModal();
   };
   $("typ-alla").onclick = () => { for (const g of GRUPPER) aktiva.add(g.id); bytTyper(); };
+  $("typ-fika").onclick = () => { aktiva.clear(); for (const id of FIKA) aktiva.add(id); bytTyper(); };
   $("typ-inga").onclick = () => { aktiva.clear(); bytTyper(); };
   $("typer").querySelector(".stang").onclick = () => $("typer").close();
   $("typ-lista").append(...typer.map((t) => t.b));
