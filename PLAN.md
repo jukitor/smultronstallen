@@ -4,7 +4,7 @@ En webbapp för mobilen som visar hembygdsgårdar, kyrkcaféer, sommarcaféer oc
 
 ## Så ska appen fungera
 
-- **Nära mig:** appen frågar efter din position och visar de närmaste ställena som lista och på karta, med avstånd.
+- **Nära mig:** appen frågar efter din position och visar de närmaste ställena som lista och på karta, med avstånd. Knappen avslutar en pågående resa längs vägen.
 - **Sök:** på namn, ort och kategori.
 - **Filter:** kategori, "har servering" och senare "öppet nu".
 - **Ställets sida:** beskrivning, webb/Facebook, knapp för vägbeskrivning i mobilens kartapp.

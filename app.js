@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "44";
+  const VERSION = "45";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -607,7 +607,11 @@
       besked(fel.code === 1 ? "Appen fick inte läsa din position. Tillåt plats i webbläsarens inställningar, eller sök på en ort." : "Hittar inte din position just nu. Försök igen eller sök på en ort.");
     }, { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 });
   }
-  $("nara").onclick = naraMig;
+  $("nara").onclick = () => {
+    // Knappen avslutar resan. Positionen följs ändå längs vägen när man åker från Min plats
+    if (rutt) { avslutaRutt(); listaUpp(); ritaLista(); }
+    naraMig();
+  };
 
   // ---------- Orter ----------
   // Sorterna i data/smaorter.json
