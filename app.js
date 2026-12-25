@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "43";
+  const VERSION = "44";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -474,6 +474,11 @@
       karta.setView(karta.unproject(karta.project([s.lat, s.lon], zoom).add([0, tackt / 2]), zoom), zoom);
     }
   }
+  const rot = document.documentElement;
+  // Kortet når alltid minst upp till kartans underkant (används i app.css på smala skärmar)
+  const matKort = () => rot.style.setProperty("--under-kartan", Math.max(0, innerHeight - $("karta").getBoundingClientRect().bottom) + "px");
+  new ResizeObserver(matKort).observe($("listdel"));
+  addEventListener("resize", matKort);
   // Svep åt vänster för nästa ställe och åt höger för föregående, eller piltangenterna
   {
     let start = null, dx = 0;
@@ -505,7 +510,6 @@
   $("stalle").addEventListener("close", () => { if (vald) vald.markor.setIcon(ikon(vald)); vald = null; });
   $("om").querySelector(".stang").onclick = () => $("om").close();
   // Hur kompakt appen är: 1 (större), 2 (standard) eller 3 (tätast). Storlekarna står i app.css, och index.html sätter läget innan sidan ritas.
-  const rot = document.documentElement;
   $("inst-knapp").onclick = () => $("inst").showModal();
   $("inst").querySelector(".stang").onclick = () => $("inst").close();
   for (const val of $("tathet").elements) {

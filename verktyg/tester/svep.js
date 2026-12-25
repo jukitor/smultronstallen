@@ -28,6 +28,13 @@ const { chromium, devices } = require('playwright');
   await svep(200, 215, 560, 400); ok('svep uppåt byter inte', await namn() === l[1] && await p.isVisible('#stalle'));
   await p.click('.nasta'); await p.waitForTimeout(400); ok('pilen byter', await namn() === l[2]);
   const lage = await p.evaluate(() => { const m = document.querySelector('.marke.vald, .marke.pekare').getBoundingClientRect(), k = document.getElementById('karta').getBoundingClientRect(), d = document.getElementById('stalle').getBoundingClientRect(); return { x: Math.abs(m.x + m.width / 2 - k.x - k.width / 2), over: m.top >= k.top && m.bottom <= d.top + 2 }; });
+  const glapp = [];
+  for (const [t, w, h] of [['1', 390, 664], ['2', 390, 844], ['3', 390, 844], ['2', 384, 800]]) {
+    await p.setViewportSize({ width: w, height: h }); await p.evaluate((x) => { document.documentElement.dataset.tathet = x; }, t); await p.waitForTimeout(120);
+    glapp.push(await p.evaluate(() => { const k = document.querySelector('#stalle .kort'), gem = [...k.childNodes]; k.replaceChildren('Kort'); const g = document.getElementById('stalle').getBoundingClientRect().top - document.getElementById('karta').getBoundingClientRect().bottom; k.replaceChildren(...gem); return g; }));
+  }
+  ok('kort med lite text når kartans underkant', glapp.every((g) => Math.abs(g) < 1), glapp.join());
+  await p.evaluate(() => { document.documentElement.dataset.tathet = '2'; }); await p.setViewportSize({ width: 390, height: 664 });
   ok('kartan visar stället ovanför rutan', lage.x < 4 && lage.over, JSON.stringify(lage));
   await p.evaluate(async () => { for (let i = 0; i < 65; i++) { document.querySelector('.nasta').click(); await new Promise((r) => setTimeout(r, 20)); } });
   await p.waitForTimeout(500);

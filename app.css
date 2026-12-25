@@ -61,10 +61,10 @@ dialog p{margin:10px 0}
 .stang{position:absolute;right:10px;top:10px;width:44px;background:none;font-size:30px;line-height:1}
 .liten,.kat{color:var(--svag)}.liten{font-size:15px}
 .kat{display:flex;gap:10px;align-items:center}
-.blad{margin-left:auto;display:flex;gap:6px;flex:none}.blad[hidden]{display:none}.blad button{width:44px;height:40px;padding:0;font-size:26px;line-height:1}.blad button:disabled{opacity:.35}
+.blad{margin-left:auto;display:flex;gap:6px;flex:none}.blad[hidden]{display:none}.blad button{width:44px;height:40px;padding:0;font-size:26px;line-height:1;background:none;color:var(--ink);border:2px solid var(--linje);border-radius:8px}.blad button:disabled{opacity:.35}
 #stalle{overflow-x:hidden;touch-action:pan-y}#stalle::backdrop{background:#1b131040}
 #stalle .knappar{display:grid;grid-template-columns:1fr 1fr;gap:8px}#stalle .knappar .stor{grid-column:1/-1}#stalle .knappar a{padding-inline:6px;text-align:center;line-height:1.15;overflow-wrap:anywhere}
-@media(max-width:759px){#stalle{max-height:66%}}
+@media(max-width:759px){#stalle{max-height:66%;min-height:var(--under-kartan,0)}}
 #hem-rubrik{outline:0}
 .knappar [hidden]{display:none!important}
 .knappar{display:grid;gap:10px;margin-top:16px}
