@@ -41,6 +41,19 @@ const { chromium, devices } = require('playwright');
   const n = await namn(); await p.click('#stalle .stang'); await p.waitForTimeout(400);
   ok('listan fylls på och följer med', await topp() === n && (await rader()).indexOf(n) === 67, n + ' / ' + await topp());
 
+  // Nära mig tar tillbaka både kartan och listan, även när man har tittat långt bort
+  await p.click('#nara'); await p.waitForFunction(() => rubrik.textContent === 'Nära dig'); await p.waitForTimeout(700);
+  const hemma = await topp();
+  for (let i = 0; i < 6; i++) { await p.click('.leaflet-control-zoom-out'); await p.waitForTimeout(280); }
+  await p.locator('.leaflet-marker-icon', { has: p.locator('.marke:not(.pekare)') }).last().dispatchEvent('click').catch(() => {});
+  if (!await p.isVisible('#stalle')) { await p.fill('#sok', 'Jokkmokks'); await p.waitForTimeout(200); await p.click('#traffar button:not(.osm):not(:has-text("Nära "))'); }
+  await p.waitForTimeout(400);
+  if (await p.isVisible('.blad')) await svep(100, 300);
+  await p.click('#stalle .stang'); await p.evaluate(async () => { const e = document.getElementById('listdel'); for (let i = 0; i < 8; i++) { e.scrollTop += 2500; await new Promise((k) => setTimeout(k, 60)); } }); await p.waitForTimeout(500);
+  const borta = await topp(), rader1 = (await rader()).length;
+  await p.click('#nara'); await p.waitForTimeout(1200);
+  ok('Nära mig börjar om listan', borta !== hemma && rader1 > 40 && await topp() === hemma && (await rader()).length === 40 && await p.$eval('#listdel', (e) => e.scrollTop) === 0, [borta, rader1, await topp()].join());
+
   // Längs vägen
   await p.fill('#sok', 'Växjö'); await p.keyboard.press('Enter'); await p.waitForTimeout(700); await p.click('#langs'); await p.waitForFunction(() => document.getElementById('fran').value === 'Min plats');
   ok('härifrån till den sökta orten', await p.inputValue('#till') === 'Växjö'); await p.screenshot({ path: S + 'langs.png' });

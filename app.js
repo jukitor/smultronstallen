@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "49";
+  const VERSION = "50";
   const UPPDATERAD = "26 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -602,7 +602,10 @@
   function naraMig() {
     if (!navigator.geolocation) return besked("Telefonen lämnar inte ut någon position här. Sök på en ort i stället.");
     if (vakt !== null) {
-      if (utgang.jag) { folj = true; kartaTill(utgang); }
+      if (utgang.jag) {
+        flyttaTill(utgang); // listan också, den kan vara scrollad eller svept långt bort
+        folj = true;
+      }
       return;
     }
     folj = true;
