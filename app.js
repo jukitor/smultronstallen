@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "32";
+  const VERSION = "33";
   const UPPDATERAD = "25 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -530,9 +530,17 @@
   }
 
   // ---------- Sök ----------
+  // Det man har valt i sökrutan, senast först: { stalle: id } eller en ort. Sparas bara i telefonen.
+  const SENASTE = 6;
+  const senaste = () => { const l = minne.las("senaste"); return Array.isArray(l) ? l : []; };
+  function minnsSokning(ny) {
+    const nyckel = (x) => x.stalle || `${x.namn} ${x.lat} ${x.lon}`;
+    minne.spara("senaste", [ny, ...senaste().filter((x) => nyckel(x) !== nyckel(ny))].slice(0, SENASTE));
+  }
   function sok() {
     const q = norm($("sok").value), ruta = $("traffar");
-    if (q.length < 2) { ruta.hidden = true; return; }
+    const tom = !$("sok").value.trim();
+    if (q.length < 2 && !tom) { ruta.hidden = true; return; }
     const ord = q.split(" "), passar = (t) => ord.every((o) => t.includes(o));
     const rang = (t) => t === q ? 0 : t.startsWith(q) ? 1 : t.includes(" " + q) ? 2 : 3;
     const text = $("sok").value, o = hittaOrter(text, 5);
@@ -545,11 +553,26 @@
     const ortknapp = (x) => knapp("Nära " + x.namn, x.under, () => {
       stoppaVakt();
       const u = plats({ ...x, jag: false });
+      minnsSokning({ ...u, under: x.under });
       avslutaRutt();
       minne.spara("ort", u);
       flyttaTill(u, u.zoom || 11);
     });
-    const stallknappar = () => s.map((x) => knapp(x.namn, `${beskriv(x)}, ${km(x.avst)}`, () => visa(x, true)));
+    const stallknapp = (x) => knapp(x.namn, `${beskriv(x)}, ${km(x.avst)}`, () => { minnsSokning({ stalle: x.id }); visa(x, true); });
+    if (tom) {
+      const rader = senaste().map((x) => {
+        if (!x.stalle) return ortknapp(x);
+        const y = stallen.find((z) => z.id === x.stalle); // kan ha försvunnit ur databasen
+        return y && stallknapp(y);
+      }).filter(Boolean);
+      const rensa = el("button", { type: "button", id: "rensa", textContent: "Rensa" });
+      rensa.onclick = () => { minne.spara("senaste", []); ruta.hidden = true; };
+      ruta.replaceChildren(el("div", { className: "rad senaste" }, el("span", { textContent: "Senaste sökningar" }), rensa), ...rader);
+      ruta.hidden = !rader.length;
+      ruta.scrollTop = 0;
+      return;
+    }
+    const stallknappar = () => s.map(stallknapp);
     // Finns varken orten eller ett ställe med det namnet i appen frågas OpenStreetMap utan att man trycker
     const sjalv = q.length > 3 && !o.length && !s.some((x) => [x.namn, ...(x.andra_namn || [])].some((n) => rang(norm(n)) < 3));
     const osm = osmKnapp(text, (svar, fel) => {
@@ -566,8 +589,10 @@
   }
   $("sok").addEventListener("input", sok);
   $("sok").addEventListener("focus", sok);
+  // Fältet kan ha kvar markören när rutan har stängts, och då kommer inget nytt focus
+  $("sok").addEventListener("click", () => { if ($("traffar").hidden) sok(); });
   $("sok").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") ($("traffar").querySelector("button:not(.osm)") || $("traffar").querySelector("button"))?.click();
+    if (e.key === "Enter" && $("sok").value.trim()) ($("traffar").querySelector("button:not(.osm)") || $("traffar").querySelector("button"))?.click();
     if (e.key === "Escape") $("traffar").hidden = true;
   });
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest("header")) $("traffar").hidden = true; });

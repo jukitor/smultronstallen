@@ -14,7 +14,7 @@ ok('ingen fråga till OSM medan man skriver',osm===0);
 await p.fill('#sok','');await p.focus('#sok');await p.keyboard.type('Storgatan 1 Växjö',{delay:60});await p.waitForTimeout(300);ok('väntar tills man skrivit klart',osm===0);await p.waitForFunction(()=>/Kronoberg/.test(document.querySelector('#traffar').innerText));await p.keyboard.press('Enter');await p.waitForTimeout(400);ok('OSM-träff centreras',/Storgatan/.test(await p.innerText('#rubrik'))&&await mitt()<3);
 ok('en enda fråga',osm===1,osm);await traffar('qwxqwx');await p.waitForTimeout(1900);ok('OSM hittar inget',/hittar inte heller/.test(await p.innerText('#traffar')));
 await traffar('krasch nu');await p.keyboard.press('Enter');await p.waitForTimeout(300);ok('OSM svarar inte',/inget svar/.test(await p.innerText('#traffar')));
-await p.fill('#sok','');
+await p.fill('#sok','');await p.keyboard.press('Escape'); // stänger de senaste sökningarna
 // Längs vägen
 await p.click('#langs');await p.fill('#fran','Älvsjö');await p.click('#fran-forslag button');await p.fill('#till','Röttle');await p.screenshot({path:S+'o3.png'});await p.click('#till-forslag button');await p.click('#resa-visa');await p.waitForSelector('#resa:not([open])',{state:'attached'});
 ok('väg Älvsjö–Röttle',/Älvsjö till Röttle, 2[5-9]\d/.test(await p.innerText('#rubrik')),await p.innerText('#rubrik'));await p.screenshot({path:S+'o4.png'});await p.click('#langs');
