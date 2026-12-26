@@ -64,7 +64,7 @@
 <dialog id="typer" aria-labelledby="typ-rubrik">
   <button class="stang" type="button" aria-label="Stäng">×</button>
   <h2 id="typ-rubrik">Vad vill du se?</h2>
-  <div class="rad typ-val"><button id="typ-alla" type="button">Alla</button><button id="typ-fika" type="button">Fika</button><button id="typ-inga" type="button">Inga</button></div>
+  <div class="rad typ-val"><button id="typ-alla" type="button">Alla</button><button id="typ-fika" type="button">Fika</button><button id="typ-korg" type="button">Fikakorg</button><button id="typ-inga" type="button">Inga</button></div>
   <div id="typ-lista" role="group" aria-labelledby="typ-rubrik"></div>
   <p id="typ-nara" class="liten"></p>
 </dialog>
@@ -93,7 +93,7 @@
   <button class="stang" type="button" aria-label="Stäng">×</button>
   <h2 id="om-rubrik">Om Smultronställen</h2>
   <p id="version" class="liten"></p>
-  <p>Appen visar hembygdsgårdar, kyrkcaféer, våffelstugor, gårdsbutiker, museer och andra ställen värda ett stopp på bilturen. Den visar också kommunhuset i Sveriges alla 290 kommuner. <span id="antal"></span></p>
+  <p>Appen visar hembygdsgårdar, kyrkcaféer, våffelstugor, gårdsbutiker, museer och andra ställen värda ett stopp på bilturen. Den visar också kommunhuset i Sveriges alla 290 kommuner, och rastplatser, utsiktsplatser och badplatser för den som har egen fikakorg med sig. <span id="antal"></span></p>
   <p><b>Öppettider saknas för de flesta ställen.</b> De som finns gäller oftast sommaren 2026. Många har bara öppet några veckor, så kontrollera på ställets egen sida innan du kör en omväg.</p>
   <p>De flesta uppgifter är hämtade automatiskt ur öppna data, så fel förekommer och ett ställe kan ha stängt. I Dalarna, i Småland, i Skaraborg, på Öland, i Hälsingland, i Gästrikland, i Västmanland, i Närke, i Värmland, i Skåne och längs vägen Stockholm–Malmö är många ställen också valda för hand. Kommunhusen är kontrollerade i december 2026, men några kommuner sitter i tillfälliga lokaler. Avstånden är fågelvägen.</p>
   <p><b>I bilen:</b> starta Längs vägen från Min plats. Då följer kartan med, ställen du har passerat försvinner ur listan och skärmen hålls tänd. Flyttar du kartan själv stannar den tills du trycker på Följ mig. Låt en medpassagerare sköta appen.</p>
@@ -113,6 +113,9 @@
   <symbol id="g-cafe" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h14v1h1.500a4 4 0 0 1 0 8H16a5 5 0 0 1-4 2H8a5 5 0 0 1-5-5zm14 3v4h1.500a2 2 0 0 0 0-4zM3 20h14v2H3zM7 2h2v4H7zm4 0h2v4h-2z"/></symbol>
   <symbol id="g-fabod" viewBox="0 0 24 24"><path fill="currentColor" d="M1 11 12 3l11 8-1.300 1.800L20 11.600V15H4v-3.400l-1.700 1.200zM4 16.500h16V18H4zm0 3h16V21H4z"/></symbol>
   <symbol id="g-kommunhus" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M11.200 1H18l-1.500 2L18 5h-5.200v3H16v4h6v10h-8v-4h-4v4H2V12h6V8h3.200zM4.500 14v2h2v-2zm0 4v2h2v-2zm13 -4v2h2v-2zm0 4v2h2v-2zM11 10v2h2v-2zm0 4v2h2v-2z"/></symbol>
+  <symbol id="g-rast" viewBox="0 0 24 24"><path fill="currentColor" d="M5 5h14v3h-3.700l1.300 4H22v3h-4.400l1.600 5h-3.100l-1.600-5h-5l-1.600 5H4.800l1.600-5H2v-3h5.400l1.300-4H5zm6.800 3-1.300 4h3l-1.300-4z"/></symbol>
+  <symbol id="g-utsikt" viewBox="0 0 24 24"><path fill="currentColor" d="M1 20 9 6l4.500 7.800L16 10l7 10zM18 3a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></symbol>
+  <symbol id="g-bad" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" d="M2 15c2.500 0 2.500-2 5-2s2.500 2 5 2 2.500-2 5-2 2.500 2 5 2M2 20.500c2.500 0 2.500-2 5-2s2.500 2 5 2 2.500-2 5-2 2.500 2 5 2"/><path fill="currentColor" d="M17 3.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM4 10.500l5.500-6 4.500 6z"/></symbol>
   <symbol id="g-gamla" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 7v2h20V7zM4 10.500h3V18H4zm6.500 0h3V18h-3zm6.500 0h3V18h-3zM2 19.500h20V22H2z"/></symbol>
   <symbol id="g-bageri" viewBox="0 0 24 24"><path fill="currentColor" d="M6 6h12a4 4 0 0 1 2 7.500V20H4v-6.500A4 4 0 0 1 6 6zm2 3-1 5h2l1-5zm4 0-1 5h2l1-5zm4 0-1 5h2l1-5z"/></symbol>
   <symbol id="g-lanthandel" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h18l1.500 6a3 3 0 0 1-2.500 3v9h-7v-6H8v6H4v-9a3 3 0 0 1-2.500-3zM15 14v3h3v-3z"/></symbol>

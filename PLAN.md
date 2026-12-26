@@ -232,6 +232,12 @@ Kvar att göra:
 3. **Bilturen:** längs vägen (klar), favoriter (klar). Vägen räknas ut i telefonen med `data/vagnat.json`, så varken start eller mål skickas till någon tjänst.
 4. **Bidrag:** tipsa om ett ställe eller rätta en uppgift.
 
+## Fikakorgen: rastplatser, utsiktsplatser och badplatser
+
+Tre typer för den som har egen fika med sig. De är av från början, och knappen Fikakorg i typrutan väljer just dem. `verktyg/hamta_fikakorg.py` bygger `data/fikakorg.json` ur Overture Maps (som bland annat innehåller OpenStreetMap). Bara platser med parkering inom några hundra meter kommer med, och en namnlös utsiktsplats måste ligga alldeles vid parkeringen.
+
+Kända luckor: listan har 162 rastplatser av Trafikverkets ungefär 270, och Overture saknar nästan alla picknickbord. OpenStreetMap har `highway=rest_area`, `tourism=picnic_site` och `leisure=picnic_table`, men Overpass och Geofabrik gick inte att nå den 26 december 2026. Nästa steg är att hämta dem därifrån. Trafikverkets öppna API har rastplatserna men kräver en nyckel.
+
 ## Licenser
 
 OpenStreetMap-data har licensen ODbL: appen ska visa "© OpenStreetMaps bidragsgivare", och en databas som bygger på den ska delas på samma villkor. Overture Places har CDLA-Permissive 2.0, Apache 2.0 eller CC0 beroende på post. Wikidata har CC0. Varje ställe har sina källor i fältet `kallor`.

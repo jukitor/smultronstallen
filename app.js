@@ -1,8 +1,8 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "58";
-  const UPPDATERAD = "26 december 2026";
+  const VERSION = "60";
+  const UPPDATERAD = "27 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
     { id: "hembygd", namn: "Hembygdsgårdar", ental: "Hembygdsgård", taggar: ["hembygdsgard"], pa: true },
@@ -15,10 +15,15 @@
     { id: "gardsbutik", namn: "Gårdsbutiker", ental: "Gårdsbutik", taggar: ["gardsbutik"], pa: false },
     { id: "loppis", namn: "Loppisar", ental: "Loppis", taggar: ["loppis"], pa: false },
     { id: "kommunhus", namn: "Kommunhus", ental: "Kommunhus", taggar: ["kommunhus"], pa: false },
+    { id: "rast", namn: "Rastplatser", ental: "Rastplats", taggar: ["rastplats"], pa: false },
+    { id: "utsikt", namn: "Utsiktsplatser", ental: "Utsiktsplats", taggar: ["utsikt"], pa: false },
+    { id: "bad", namn: "Badplatser", ental: "Badplats", taggar: ["badplats"], pa: false },
   ];
   const ENTAL = { sommarcafe: "Sommarcafé", gardscafe: "Gårdscafé", tradgardscafe: "Trädgårdscafé", slott_bruk_kvarn: "Café i historisk miljö", konditori: "Konditori", kaffestuga: "Kaffestuga", vaffelstuga: "Våffelstuga", hantverk: "Hantverk" };
   // Knappen Fika väljer typerna där man ofta kan fika
   const FIKA = ["hembygd", "kyrkcafe", "cafe", "fabod", "bageri"];
+  // Knappen Fikakorg väljer platserna där man kan duka upp sin egen fika
+  const KORG = ["rast", "utsikt", "bad"];
   const STARTORT = { namn: "Leksand", lat: 60.7329, lon: 14.9968 };
   const SIDA = 40;
 
@@ -390,18 +395,19 @@
   const typer = GRUPPER.map((g) => {
     const siffra = el("small"), b = el("button", { type: "button", id: "f-" + g.id });
     b.innerHTML = glyf(g.id);
-    b.append(el("span", { textContent: g.namn.replace(/(?=gårdar|stugor|handlar|butiker)/, "\u00ad") }), siffra);
+    b.append(el("span", { textContent: g.namn.replace(/(?=gårdar|stugor|handlar|butiker|platser)/, "\u00ad") }), siffra);
     b.onclick = () => { if (!aktiva.delete(g.id)) aktiva.add(g.id); bytTyper(); };
     return { g, b, siffra };
   });
   function ritaTyper() {
     for (const { g, b } of typer) b.setAttribute("aria-pressed", aktiva.has(g.id));
-    const valda = GRUPPER.filter((g) => aktiva.has(g.id)), baraFika = valda.length === FIKA.length && valda.every((g) => FIKA.includes(g.id));
+    const valda = GRUPPER.filter((g) => aktiva.has(g.id)), bara = (lista) => valda.length === lista.length && valda.every((g) => lista.includes(g.id));
     typKnapp.innerHTML = glyf(valda.length === 1 ? valda[0].id : "typer");
-    typKnapp.append(valda.length === 1 ? valda[0].namn : baraFika ? "Fika" : valda.length === GRUPPER.length ? "Alla typer" : valda.length ? `${valda.length} av ${GRUPPER.length} typer` : "Inga typer");
+    typKnapp.append(valda.length === 1 ? valda[0].namn : bara(FIKA) ? "Fika" : bara(KORG) ? "Fikakorg" : valda.length === GRUPPER.length ? "Alla typer" : valda.length ? `${valda.length} av ${GRUPPER.length} typer` : "Inga typer");
     $("typ-alla").disabled = valda.length === GRUPPER.length;
     $("typ-inga").disabled = !valda.length;
-    $("typ-fika").disabled = baraFika;
+    $("typ-fika").disabled = bara(FIKA);
+    $("typ-korg").disabled = bara(KORG);
   }
   function bytTyper() {
     ritaTyper();
@@ -419,7 +425,7 @@
     $("typer").showModal();
   };
   $("typ-alla").onclick = () => { for (const g of GRUPPER) aktiva.add(g.id); bytTyper(); };
-  $("typ-fika").onclick = () => { aktiva.clear(); for (const id of FIKA) aktiva.add(id); bytTyper(); };
+  for (const [id, lista] of [["typ-fika", FIKA], ["typ-korg", KORG]]) $(id).onclick = () => { aktiva.clear(); for (const t of lista) aktiva.add(t); bytTyper(); };
   $("typ-inga").onclick = () => { aktiva.clear(); bytTyper(); };
   $("typer").querySelector(".stang").onclick = () => $("typer").close();
   $("typ-lista").append(...typer.map((t) => t.b));

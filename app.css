@@ -96,7 +96,8 @@ dialog p{margin:10px 0}
 #typ-lista button{display:flex;align-items:center;gap:6px;padding:2px 7px 0;text-align:left;font-size:min(.94em,3.75vw);line-height:1.15;background:none;border:2px solid var(--linje);color:var(--svag)}
 #typ-lista svg{width:19px;height:19px;flex:none}#typ-lista span{flex:1;min-width:0}#typ-lista small{font-size:.86em;font-weight:400}
 #typ-lista [aria-pressed=true]{background:var(--skylt);border-color:var(--skylt);color:#fff;font-weight:700}
-.typ-val{justify-content:flex-start;margin-top:8px}.typ-val button{background:none;border:2px solid var(--linje);padding:2px 18px 0;font-weight:700}.typ-val :disabled{opacity:.4}
+@media(max-width:350px){#typ-lista{gap:4px 6px}#typ-lista button{min-height:39px}#typer #typ-nara{margin:5px 0 0}}
+.typ-val{justify-content:flex-start;margin-top:8px}.typ-val button{background:none;border:2px solid var(--linje);padding:2px min(18px,3.4vw) 0;font-weight:700}.typ-val :disabled{opacity:.4}
 .mina{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .mina button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;background:none;border:2px solid var(--linje);font-weight:700;padding:4px 8px;line-height:1.15}
 .mina svg{width:20px;height:20px;flex:none}.mina button[aria-pressed=true]{background:var(--skylt);border-color:var(--skylt);color:#fff}

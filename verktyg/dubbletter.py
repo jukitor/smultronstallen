@@ -55,6 +55,8 @@ def misstankta(stallen):
                 continue
             if (a["kategori"] == "kommunhus") != (b["kategori"] == "kommunhus"):
                 continue  # kommunens webbplats delas av många ställen
+            if {a["kategori"], b["kategori"]} & {"rastplats", "utsikt", "badplats"}:
+                continue  # hamta_fikakorg.py har redan sållat, och rastplatser ligger ofta i par på var sin sida av vägen
             km, oa, ob = avstand(a, b), egna_ord(a["namn"]), egna_ord(b["namn"])
             sa, sb, samma_sort = sida(a.get("webb")), sida(b.get("webb")), a["kategori"] == b["kategori"]
             lika = difflib.SequenceMatcher(None, vik(a["namn"]).replace(" ", ""), vik(b["namn"]).replace(" ", "")).ratio()
