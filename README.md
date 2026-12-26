@@ -1,6 +1,6 @@
 # Smultronställen
 
-Webbapp för mobilen som hittar hembygdsgårdar, kyrkcaféer, sommarcaféer och andra svenska smultronställen nära dig på bilturen. Se [PLAN.md](PLAN.md) för plan, databasens luckor och licenser, och [LAGG_TILL_OMRADE.md](LAGG_TILL_OMRADE.md) för hur man lägger till fler landskap och orter.
+Hobbyprojekt under utveckling. Se [PLAN.md](PLAN.md) för plan, databasens luckor och licenser, och [LAGG_TILL_OMRADE.md](LAGG_TILL_OMRADE.md) för hur man lägger till fler landskap och orter.
 
 Appen är statisk och har inget byggsteg. Kör lokalt med `python3 -m http.server` och öppna http://localhost:8000. Positionen kräver https eller localhost.
 
