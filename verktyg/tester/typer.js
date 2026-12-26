@@ -27,7 +27,7 @@ const { chromium, devices } = require('playwright');
   await p.click('#typ-fika'); const fv = await p.$$eval('#typ-lista [aria-pressed=true]', (x) => x.map((y) => y.id.slice(2)).join()); await p.screenshot({ path: S + 'fika.png' });
   ok('fika', fv === 'hembygd,kyrkcafe,cafe,fabod,bageri' && await p.textContent('#typ-knapp') === 'Fika' && await p.isDisabled('#typ-fika') && await p.isEnabled('#typ-alla') && await p.isEnabled('#typ-inga'), fv);
   await p.click('#typ-korg'); const kv = await p.$$eval('#typ-lista [aria-pressed=true]', (x) => x.map((y) => y.id.slice(2)).join()), kl = await p.$$eval('#lista small', (x) => x.map((y) => y.textContent));
-  ok('fikakorg', kv === 'rast,utsikt,bad' && await p.textContent('#typ-knapp') === 'Fikakorg' && await p.isDisabled('#typ-korg') && await p.isEnabled('#typ-fika') && kl.length > 3 && kl.every((x) => /Rastplats|Utsiktsplats|Badplats/.test(x)), kv + kl.slice(0, 3)); await p.screenshot({ path: S + 'korg.png' });
+  ok('fikakorg', kv === 'hembygd,rast,utsikt,bad' && await p.textContent('#typ-knapp') === 'Fikakorg' && await p.isDisabled('#typ-korg') && await p.isEnabled('#typ-fika') && kl.length > 3 && kl.every((x) => /Hembygdsgård|Rastplats|Utsiktsplats|Badplats/.test(x)), kv + kl.slice(0, 3)); await p.screenshot({ path: S + 'korg.png' });
   await p.click('#typ-alla');
   await p.click('#f-loppis'); ok('en bort', await p.textContent('#typ-knapp') === `${n - 1} av ${n} typer`, forst);
   await stang(); await p.click('#f-mina'); await p.click('#typ-knapp'); ok('lämnar Mina ställen', await p.getAttribute('#f-mina', 'aria-pressed') === 'false'); await stang();

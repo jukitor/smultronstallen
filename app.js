@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "63";
+  const VERSION = "64";
   const UPPDATERAD = "27 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -22,8 +22,8 @@
   const ENTAL = { sommarcafe: "Sommarcafé", gardscafe: "Gårdscafé", tradgardscafe: "Trädgårdscafé", slott_bruk_kvarn: "Café i historisk miljö", konditori: "Konditori", kaffestuga: "Kaffestuga", vaffelstuga: "Våffelstuga", hantverk: "Hantverk" };
   // Knappen Fika väljer typerna där man ofta kan fika
   const FIKA = ["hembygd", "kyrkcafe", "cafe", "fabod", "bageri"];
-  // Knappen Fikakorg väljer platserna där man kan duka upp sin egen fika
-  const KORG = ["rast", "utsikt", "bad"];
+  // Knappen Fikakorg väljer platserna där man kan duka upp sin egen fika. Det går oftast bra på en hembygdsgård
+  const KORG = ["hembygd", "rast", "utsikt", "bad"];
   const STARTORT = { namn: "Leksand", lat: 60.7329, lon: 14.9968 };
   const SIDA = 40;
 
