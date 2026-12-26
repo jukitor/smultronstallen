@@ -19,6 +19,7 @@ data/automatiskt.json      automatiskt urval ur öppna data för hela landet
   + data/<område>.json     handplockade listor, en per område, i ordningen i LISTOR
   + data/dubbletter.json   par som är samma ställe
   + data/rattningar.json   svenskt namn, egen text eller borttagning för ett enskilt id ("webb": null tar bort en övertagen adress)
+  + data/kapade.json       domäner som bytt ägare (ofta spelreklam); bygget tar bort dem oavsett källa
   + data/kontrollerat.json uppgifter lästa på ställets egen sida, till exempel kyrkcaféer
   = data/stallen.json      det appen visar. Ändras aldrig för hand
 ```
@@ -228,3 +229,13 @@ Kort och på svenska: antal nya och förbättrade ställen, några godbitar, kä
 ## Klara områden
 
 Listorna finns i `LISTOR` i `verktyg/bygg_databas.py`, och PLAN.md har ett avsnitt om varje: Uppland (bara kyrkcaféer och några till i `kontrollerat.json`), Dalarna, Småland, sträckan Stockholm–Malmö, Skaraborg, Öland, Hälsingland, Skåne, Gästrikland, Västmanland, Närke och Värmland. Resten av landet har bara det automatiska urvalet.
+
+## Kontrollera webbadresserna
+
+`verktyg/lankar.py` hämtar varje adress i appen en gång och sorterar svaren (kapade, borttagna, döda, flyttade). Bruksanvisningen står överst i filen. Tänk på:
+
+- Nätet måste vara öppet under körningen. Stäng det efteråt.
+- Facebook och Instagram går inte att kontrollera. Sidor som bara finns på `http://` når molnmiljön inte, de hamnar under `svarar_inte` och ska vara kvar.
+- Läs titel och text själv. Kapade domäner visar inte bara spelreklam utan också allmänna bloggar ("Inspiration till en drömträdgård") på ställets gamla adress. De hamnar under `spel`, `ingen_traff` eller `ok`.
+- Prova en död adress med och utan `www.` innan den tas bort. För borttagna undersidor: leta efter ställets nya sida i webbplatsens `sitemap.xml`.
+- Skriv rättelsen i `data/rattningar.json` och lägg kapade domäner i `data/kapade.json`. Ett ställe tas inte bort bara för att länken är död.

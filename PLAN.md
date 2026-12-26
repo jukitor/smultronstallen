@@ -254,3 +254,9 @@ python3 verktyg/hamta_vagnat.py       # vägnät för Längs vägen, behövs sä
 ```
 
 En ny utgåva av Overture kan ge ställen nya id:n. Då tappar `ersatter`, `dubbletter.json` och telefonernas sparade favoriter kontakten med dem. Jämför därför alltid id:n före och efter, och gör det som ett eget arbete, aldrig samtidigt som ett nytt område.
+
+## Länkkontroll, 26 december 2026
+
+Drygt 5 000 adresser gicks igenom med `lankar.py`. 47 domäner hade tagits över av någon annan, de flesta av spelreklam, och ligger nu i `data/kapade.json`. 317 ställen förlorade en adress som inte ledde rätt (oftast en domän som inte finns längre) och 98 fick en ny. Drygt 400 adresser finns bara på `http://` eller har trasigt certifikat och gick inte att kontrollera, och drygt 400 får inte läsas av robotar.
+
+54 ställen saknar nu länk helt. De är de första att undersöka om de finns kvar. Gör om kontrollen ungefär en gång om året.

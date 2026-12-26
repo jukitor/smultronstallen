@@ -253,6 +253,12 @@ for k in json.load(open(os.path.join(UT, "dubbletter.json"))):
             q = perid[k["behall"]]
             q["andra_namn"] = sorted({*q.get("andra_namn", []), q["namn"]} - {k["nytt_namn"]})
             q["namn"] = k["nytt_namn"]
+# Domäner som bytt ägare och nu visar till exempel spelreklam får aldrig komma med, vilken källa de än kommer från
+KAPADE = set(json.load(open(os.path.join(UT, "kapade.json"))))
+for r in res:
+    for f in ("webb", "guide", "servering"):
+        if isinstance(r.get(f), str) and re.sub(r"^https?://(www\.)?|[/:?#].*$", "", r[f].lower()).encode("idna").decode() in KAPADE:
+            del r[f]
 # Enstaka rättningar: svenskt namn, egen text, eller ett ställe som ska bort
 perid = {r["id"]: r for r in res}
 for k in json.load(open(os.path.join(UT, "rattningar.json"))):
