@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "61";
+  const VERSION = "62";
   const UPPDATERAD = "27 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -363,9 +363,13 @@
       return el("li", { stalle: s }, b);
     }
   }
+  // Stället man senast sökte fram syns på kartan även om dess typ är avstängd
+  let sokt = null;
   function ritaMarkorer() {
     klungor.clearLayers();
-    klungor.addLayers(synliga().map((s) => s.markor));
+    const syns = synliga();
+    if (sokt && !syns.includes(sokt)) syns.push(sokt);
+    klungor.addLayers(syns.map((s) => s.markor));
   }
 
   const minaKnapp = el("button", { type: "button", id: "f-mina" });
@@ -856,7 +860,7 @@
       minne.spara("ort", u);
       flyttaTill(u);
     });
-    const stallknapp = (x) => knapp(x.namn, `${beskriv(x)}, ${km(x.avst)}`, () => { minnsSokning({ stalle: x.id }); visa(x, true); });
+    const stallknapp = (x) => knapp(x.namn, `${beskriv(x)}, ${km(x.avst)}`, () => { minnsSokning({ stalle: x.id }); sokt = x; ritaMarkorer(); visa(x, true); });
     if (tom) {
       const rader = senaste().map((x) => {
         if (!x.stalle) return ortknapp(x);
@@ -871,6 +875,8 @@
       return;
     }
     const stallknappar = () => s.map(stallknapp);
+    // Många orter kan heta likadant. De får inte skymma ställen med samma namn: ”Vallby” är tolv orter och ett friluftsmuseum
+    const forst = o.length > 3 && !vafflor.length ? s.filter((x) => rang(norm(x.namn)) < 3).slice(0, 3) : [];
     // Finns varken orten eller ett ställe med det namnet i appen frågas OpenStreetMap utan att man trycker
     const sjalv = q.length > 3 && !vafflor.length && !o.length && !s.some((x) => [x.namn, ...(x.andra_namn || [])].some((n) => rang(norm(n)) < 3));
     const osm = osmKnapp(text, (svar, fel) => {
@@ -878,10 +884,12 @@
       ruta.replaceChildren(...svar.map(ortknapp), ...(fel ? [el("p", { textContent: fel })] : []), ...stallknappar());
     }, sjalv);
     ruta.replaceChildren(
-      ...o.map(ortknapp),
+      ...o.slice(0, forst.length ? 2 : o.length).map(ortknapp),
+      ...forst.map(stallknapp),
+      ...(forst.length ? o.slice(2).map(ortknapp) : []),
       ...(sjalv ? [osm] : []),
       ...(vafflor.length ? [el("p", { className: "liten", textContent: `Ställen med våfflor, närmast ${utgang.jag ? "dig" : utgang.namn} först` })] : []),
-      ...stallknappar(),
+      ...s.filter((x) => !forst.includes(x)).map(stallknapp),
       ...(q.length > 2 && !sjalv ? [osm] : []));
     if (!sjalv && !o.length && !s.length) ruta.prepend(el("p", { textContent: "Inga träffar i appen." }));
     ruta.hidden = false;

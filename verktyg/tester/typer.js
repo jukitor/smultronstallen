@@ -61,6 +61,11 @@ const { chromium, devices } = require('playwright');
   await p.reload(); await p.waitForSelector('#lista li'); ok('eget val av kommunhus minns', await knapp() === 'Kommunhus', await knapp());
   await p.evaluate(() => localStorage.removeItem('smultron.kommunhusAv')); await p.click('#typ-knapp'); await p.click('#typ-alla'); await stang();
   await p.reload(); await p.waitForSelector('#lista li'); await p.reload(); await p.waitForSelector('#lista li'); ok('slås av en gång efter version 35', await knapp() === `${n - 1} av ${n} typer`, await knapp());
+  // Vallby är tolv orter och ett friluftsmuseum. Museet ska synas i sökningen, och på kartan även när museer är avstängda
+  await p.click('#typ-knapp'); await p.click('#typ-inga'); await p.click('#f-loppis'); await stang();
+  const vb = (await sok('Vallby')).map((x) => x[0]); ok('ställe skyms inte av orter med samma namn', vb[0] === 'Nära Vallby' && vb.indexOf('Vallby friluftsmuseum') === 2 && vb.length > 12, vb.join());
+  await p.screenshot({ path: S + 'vallby1.png' }); await p.click('#traffar button:has-text("friluftsmuseum")'); await p.waitForSelector('#stalle[open]'); await p.click('#stalle .stang'); await p.waitForTimeout(1200);
+  ok('framsökt ställe syns fast typen är av', await p.locator('.leaflet-marker-icon[title="Vallby friluftsmuseum"]').isVisible()); await p.screenshot({ path: S + 'vallby2.png' });
   await p.click('#typ-knapp'); await p.keyboard.press('Escape'); ok('stängs med bakåt', !(await p.isVisible('#typer')));
   await b.close();
 })().catch((e) => { console.log('FEL ', e.message.slice(0, 300)); process.exit(1); });
