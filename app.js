@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "54";
+  const VERSION = "55";
   const UPPDATERAD = "26 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -644,8 +644,31 @@
 
   // ---------- Position ----------
   const besked = (t) => { $("besked").textContent = t || ""; $("besked").hidden = !t; };
+  // Ringen visar hur säker positionen är. Är den mycket osäker länge har telefonen troligen bara lov att ge ungefärlig plats
+  const ring = L.circle([0, 0], { radius: 0, color: "#0b67c2", weight: 1.5, opacity: 0.6, fillOpacity: 0.12, interactive: false });
+  let felmarginal = 0, grov = false, grovTid = 0;
+  const grovText = () => besked(`Din position är osäker, på ungefär ${km(felmarginal / 1000)} när. Kontrollera att exakt plats är på för webbläsaren i telefonens inställningar.`);
+  function utanRing() {
+    ring.remove();
+    clearTimeout(grovTid);
+    grovTid = 0;
+    grov = false;
+  }
+  function visaRing(c) {
+    felmarginal = c.accuracy || 0;
+    ring.setLatLng([c.latitude, c.longitude]).setRadius(felmarginal).addTo(karta);
+    if (felmarginal < 1000) {
+      if (grov) besked();
+      clearTimeout(grovTid);
+      grovTid = 0;
+      grov = false;
+    } else if (grov) grovText();
+    // Den första positionen är ofta grov innan GPS:en har kommit igång
+    else grovTid ||= setTimeout(() => { grov = true; grovText(); }, 8000);
+  }
   function flyttaTill(u, flytta = true) {
     utgang = u;
+    if (!u.jag) utanRing();
     antal = SIDA;
     besked();
     harMarkor.setLatLng([u.lat, u.lon]).setIcon(L.divIcon({ className: "har" + (u.jag ? "" : " ort"), iconSize: [18, 18] })).addTo(karta);
@@ -656,6 +679,7 @@
   function stoppaVakt() {
     if (vakt !== null) navigator.geolocation.clearWatch(vakt);
     vakt = null;
+    utanRing();
     folj = false;
     $("nara").removeAttribute("aria-busy");
   }
@@ -676,12 +700,14 @@
       minne.spara("position", true);
       if (!utgang.jag) {
         flyttaTill(ny, !rutt);
+        visaRing(p.coords);
         return foljFarden();
       }
       harMarkor.setLatLng([ny.lat, ny.lon]);
+      visaRing(p.coords);
       if (avstand(utgang, ny) < 0.2) return;
       utgang = ny;
-      besked();
+      if (!grov) besked();
       if (folj && !rutt) karta.panTo([ny.lat, ny.lon]);
       ritaLista();
       foljFarden();
