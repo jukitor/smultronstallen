@@ -71,6 +71,7 @@ dialog p{margin:10px 0}
 .knappar :is(a,button){display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:8px;font-weight:700;text-decoration:none;padding:4px 12px;color:var(--ink);background:none;border:2px solid var(--linje)}
 .knappar .stor{background:var(--bar);border-color:var(--bar);color:#fff}
 .leaflet-container a{color:var(--lank)}
+#folj{background:var(--bar);color:#fff;font-weight:700;padding:2px 16px 0;border:2px solid #fff;box-shadow:0 2px 6px #0006}#folj[hidden]{display:none}
 .leaflet-control-attribution{background:var(--bg)!important;color:var(--ink);font-size:13px}
 .leaflet-bar a{background:var(--bg)!important;color:var(--ink)!important;width:40px!important;height:40px!important;line-height:40px!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .osm{filter:brightness(.75) contrast(1.1)}}

@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "53";
+  const VERSION = "54";
   const UPPDATERAD = "26 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -126,7 +126,67 @@
     }
   }
   karta.on("moveend", ritaOrter);
-  karta.on("dragstart", () => { folj = false; });
+  karta.on("dragstart", slapp);
+
+  // ---------- Kartan följer med under färd ----------
+  // "start": hela resan visas tills man har kört en bit, "ja": kartan följer med, "nej": man har själv flyttat kartan
+  let farden = null, egenFard = false, skarmlas = null;
+  const FARDKANT = { paddingTopLeft: [30, 30], paddingBottomRight: [58, 46] };
+  const foljKnapp = el("button", { type: "button", id: "folj", textContent: "Följ mig", hidden: true });
+  const foljRuta = L.control({ position: "bottomleft" });
+  foljRuta.onAdd = () => { L.DomEvent.disableClickPropagation(foljKnapp); return foljKnapp; };
+  foljRuta.addTo(karta);
+  function sattFarden(v) {
+    farden = v;
+    foljKnapp.hidden = !v || v === "ja";
+  }
+  // Man tittar på något annat: varken Nära mig eller färden ska dra tillbaka kartan
+  function slapp() {
+    folj = false;
+    if (farden) sattFarden("nej");
+  }
+  // Passar in rutan, och minns att det var appen som zoomade
+  function passaIn(ruta, maxZoom = 18) {
+    const z = Math.min(maxZoom, karta.getBoundsZoom(ruta, false, L.point(88, 76)));
+    karta.stop();
+    egenFard = z !== karta.getZoom();
+    karta.fitBounds(ruta, { ...FARDKANT, maxZoom, animate: !lugnt() });
+  }
+  // Bilen och nästa ställe i samma bild. Är det långt dit visas trakten runt bilen
+  function foljFarden() {
+    if (!rutt || !farden || !utgang.jag) return;
+    if (farden === "start" && avstand(rutt.fran, utgang) > 0.5) sattFarden("ja");
+    if (farden !== "ja" || zoomar) return;
+    const jag = Rutt.langs(rutt, utgang), har = jag.fran < 10 ? jag.efter : 0;
+    const nasta = iListan.find((s) => s.langs.efter >= har), ruta = L.latLngBounds([[utgang.lat, utgang.lon]]);
+    if (nasta) ruta.extend([nasta.lat, nasta.lon]);
+    if (nasta && karta.getBoundsZoom(ruta, false, L.point(88, 76)) >= 9) return passaIn(ruta, 13);
+    karta.stop();
+    egenFard = karta.getZoom() !== 10;
+    karta.setView([utgang.lat, utgang.lon], 10, { animate: !lugnt() });
+  }
+  foljKnapp.onclick = () => {
+    if (vakt === null) naraMig();
+    listaUpp();
+    markeraTopp();
+    sattFarden("ja");
+    foljFarden();
+  };
+  karta.on("zoomstart", () => { if (!egenFard && farden) slapp(); });
+  karta.on("moveend", () => { egenFard = false; });
+  // Skärmen hålls tänd så länge man åker längs vägen från sin egen plats. Telefonen släpper låset när appen inte syns
+  async function vaken() {
+    const ja = () => rutt?.fran.jag && !document.hidden;
+    if (!ja()) { skarmlas?.release().catch(() => {}); skarmlas = null; return; }
+    if (skarmlas && !skarmlas.released) return;
+    try {
+      const las = await navigator.wakeLock?.request("screen");
+      if (!las) return;
+      if (ja() && (!skarmlas || skarmlas.released)) skarmlas = las;
+      else las.release().catch(() => {});
+    } catch { /* till exempel i strömsparläge */ }
+  }
+  document.addEventListener("visibilitychange", vaken);
 
   // ---------- Stället högst upp i listan visas på kartan ----------
   let topp = null, iListan = [], toppVakt = 0, egetHopp = false;
@@ -217,7 +277,7 @@
     toppVakt = 0;
     if (!topp || document.querySelector("dialog[open]")) return;
     if (zoomar) { vantar = true; return; } // kartan tar inte emot nya lägen mitt i en zoomning
-    folj = false; // annars drar positionen tillbaka kartan
+    slapp(); // annars drar positionen tillbaka kartan
     const stilla = lugnt(), { mitt, zoom } = lageForTopp();
     if (zoom === karta.getZoom()) return karta.panTo(mitt, { animate: !stilla, duration: 0.25 });
     egenZoom = true;
@@ -320,7 +380,7 @@
     listaUpp();
     if (baraMina && !rutt) {
       const v = synliga();
-      folj = false;
+      slapp();
       if (v.length) karta.fitBounds(L.latLngBounds(v.map((s) => [s.lat, s.lon])), { padding: [40, 40], maxZoom: 12 });
     } else if (!rutt) kartaTill(utgang);
   };
@@ -488,7 +548,7 @@
       // Mitt i den del av kartan som syns ovanför rutan, om den är stor nog
       const yta = $("karta").getBoundingClientRect(), zoom = Math.max(karta.getZoom(), 13), ruta = $("stalle").getBoundingClientRect();
       const tackt = ruta.left > yta.left + yta.width / 2 || ruta.top - yta.top < 60 ? 0 : Math.max(0, yta.bottom - ruta.top);
-      folj = false;
+      slapp();
       karta.setView(karta.unproject(karta.project([s.lat, s.lon], zoom).add([0, tackt / 2]), zoom), zoom);
     }
   }
@@ -614,13 +674,17 @@
       const ny = { namn: "dig", lat: p.coords.latitude, lon: p.coords.longitude, jag: true };
       $("nara").removeAttribute("aria-busy");
       minne.spara("position", true);
-      if (!utgang.jag) return flyttaTill(ny, !rutt);
+      if (!utgang.jag) {
+        flyttaTill(ny, !rutt);
+        return foljFarden();
+      }
       harMarkor.setLatLng([ny.lat, ny.lon]);
       if (avstand(utgang, ny) < 0.2) return;
       utgang = ny;
       besked();
-      if (folj) karta.panTo([ny.lat, ny.lon]);
+      if (folj && !rutt) karta.panTo([ny.lat, ny.lon]);
       ritaLista();
+      foljFarden();
     }, (fel) => {
       if (fel.code !== 1 && utgang.jag) return; // tillfälligt tapp under färd: behåll senaste läget
       stoppaVakt();
@@ -862,7 +926,9 @@
     const linje = L.polyline(l, { color: "#c4152f", weight: 5, interactive: false }).addTo(ruttlager);
     L.marker([rutt.till.lat, rutt.till.lon], { interactive: false, keyboard: false, zIndexOffset: 900, icon: L.divIcon({ className: "har ort", iconSize: [18, 18] }) }).addTo(ruttlager);
     folj = false;
-    karta.fitBounds(linje.getBounds(), { padding: [24, 24] });
+    passaIn(linje.getBounds());
+    sattFarden(rutt.fran.jag ? "start" : null);
+    vaken();
   }
   async function startaRutt(fran, till) {
     if (!vagnat) {
@@ -893,6 +959,8 @@
     if (!rutt) return;
     rutt = null;
     minne.spara("rutt", null);
+    sattFarden(null);
+    vaken();
     antal = SIDA;
     ritaRutt();
     ritaMarkorer();
