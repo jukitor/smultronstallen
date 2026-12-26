@@ -72,6 +72,9 @@ dialog p{margin:10px 0}
 .knappar .stor{background:var(--bar);border-color:var(--bar);color:#fff}
 .leaflet-container a{color:var(--lank)}
 #folj{background:var(--bar);color:#fff;font-weight:700;padding:2px 16px 0;border:2px solid #fff;box-shadow:0 2px 6px #0006}#folj[hidden]{display:none}
+#osaker{max-width:min(290px,calc(100vw - 86px));font-size:15px;line-height:1.35}#osaker [hidden],#osaker[hidden]{display:none}
+#osaker>button{width:44px;height:44px;padding:0;display:grid;place-items:center;background:var(--bg);color:var(--bar);border:2px solid var(--bar);box-shadow:0 2px 6px #0006}#osaker>button svg{width:25px;height:25px}
+#osaker>div{position:relative;background:var(--bg);color:var(--ink);border:2px solid var(--bar);border-radius:8px;padding:9px 48px 9px 12px;box-shadow:0 2px 8px #0006}#osaker p{margin:0}
 .leaflet-control-attribution{background:var(--bg)!important;color:var(--ink);font-size:13px}
 .leaflet-bar a{background:var(--bg)!important;color:var(--ink)!important;width:40px!important;height:40px!important;line-height:40px!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .osm{filter:brightness(.75) contrast(1.1)}}

@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "55";
+  const VERSION = "56";
   const UPPDATERAD = "26 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -646,25 +646,40 @@
   const besked = (t) => { $("besked").textContent = t || ""; $("besked").hidden = !t; };
   // Ringen visar hur säker positionen är. Är den mycket osäker länge har telefonen troligen bara lov att ge ungefärlig plats
   const ring = L.circle([0, 0], { radius: 0, color: "#0b67c2", weight: 1.5, opacity: 0.6, fillOpacity: 0.12, interactive: false });
-  let felmarginal = 0, grov = false, grovTid = 0;
-  const grovText = () => besked(`Din position är osäker, på ungefär ${km(felmarginal / 1000)} när. Kontrollera att exakt plats är på för webbläsaren i telefonens inställningar.`);
-  function utanRing() {
-    ring.remove();
+  // En liten varning på kartan. Texten visas först när man trycker på den
+  let felmarginal = 0, grovTid = 0;
+  const varning = el("div", { id: "osaker", hidden: true });
+  const varningKnapp = el("button", { type: "button", ariaLabel: "Osäker position, visa mer" });
+  varningKnapp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 3.500 22 20.500H2zM12 10v4.500M12 17.400v.1"/></svg>';
+  const varningText = el("p"), varningStang = el("button", { type: "button", className: "stang", ariaLabel: "Stäng", textContent: "×" });
+  const varningRuta = el("div", { role: "status", hidden: true }, varningText, varningStang);
+  varning.append(varningKnapp, varningRuta);
+  const varningPlats = L.control({ position: "topleft" });
+  varningPlats.onAdd = () => { L.DomEvent.disableClickPropagation(varning); return varning; };
+  varningPlats.addTo(karta);
+  const visaVarning = (pa) => {
+    varningRuta.hidden = !pa;
+    varningKnapp.hidden = pa;
+  };
+  varningKnapp.onclick = () => { visaVarning(true); varningStang.focus({ preventScroll: true }); };
+  varningStang.onclick = () => { visaVarning(false); varningKnapp.focus({ preventScroll: true }); };
+  function utanVarning() {
     clearTimeout(grovTid);
     grovTid = 0;
-    grov = false;
+    varning.hidden = true;
+    visaVarning(false);
+  }
+  function utanRing() {
+    ring.remove();
+    utanVarning();
   }
   function visaRing(c) {
     felmarginal = c.accuracy || 0;
     ring.setLatLng([c.latitude, c.longitude]).setRadius(felmarginal).addTo(karta);
-    if (felmarginal < 1000) {
-      if (grov) besked();
-      clearTimeout(grovTid);
-      grovTid = 0;
-      grov = false;
-    } else if (grov) grovText();
+    if (felmarginal < 1000) return utanVarning();
+    varningText.textContent = `Din position är osäker, på ungefär ${km(felmarginal / 1000)} när. Kontrollera att exakt plats är på för webbläsaren i telefonens inställningar.`;
     // Den första positionen är ofta grov innan GPS:en har kommit igång
-    else grovTid ||= setTimeout(() => { grov = true; grovText(); }, 8000);
+    grovTid ||= setTimeout(() => { varning.hidden = false; }, 8000);
   }
   function flyttaTill(u, flytta = true) {
     utgang = u;
@@ -707,7 +722,7 @@
       visaRing(p.coords);
       if (avstand(utgang, ny) < 0.2) return;
       utgang = ny;
-      if (!grov) besked();
+      besked();
       if (folj && !rutt) karta.panTo([ny.lat, ny.lon]);
       ritaLista();
       foljFarden();
