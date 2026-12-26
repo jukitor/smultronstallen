@@ -236,7 +236,7 @@ Kvar att göra:
 
 Tre typer för den som har egen fika med sig. De är av från början, och knappen Fikakorg i typrutan väljer just dem. `verktyg/hamta_fikakorg.py` bygger `data/fikakorg.json` ur Overture Maps (som bland annat innehåller OpenStreetMap). Bara platser med parkering inom några hundra meter kommer med, och en namnlös utsiktsplats måste ligga alldeles vid parkeringen.
 
-Kända luckor: listan har 162 rastplatser av Trafikverkets ungefär 270, och Overture saknar nästan alla picknickbord. OpenStreetMap har `highway=rest_area`, `tourism=picnic_site` och `leisure=picnic_table`, men Overpass och Geofabrik gick inte att nå den 26 december 2026. Nästa steg är att hämta dem därifrån. Trafikverkets öppna API har rastplatserna men kräver en nyckel.
+Rastplatserna (`highway=rest_area`) och picknickplatserna (`tourism=picnic_site`) kommer från OpenStreetMap genom HOT:s Sverigeuttag på Amazon (`production-raw-data-api`, november 2026), eftersom Overpass och Geofabrik inte gick att nå. Uttaget saknar taggarna för bord och vatten samt enskilda bord (`leisure=picnic_table`), så appen skriver aldrig att det finns bord bara för att det är en picknickplats. "Toalett i närheten" betyder att en toalett är utritad inom 200 meter. Trafikverkets öppna API har säkrare uppgifter om rastplatserna men kräver en nyckel.
 
 ## Licenser
 
