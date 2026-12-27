@@ -1,7 +1,7 @@
 "use strict";
 {
   // Ändras av verktyg/ny_version.py, tillsammans med numret i sw.js
-  const VERSION = "64";
+  const VERSION = "65";
   const UPPDATERAD = "27 december 2026";
   // Filtergrupper. En grupp visas om någon av ställets taggar finns i den.
   const GRUPPER = [
@@ -657,7 +657,7 @@
   // Ringen visar hur säker positionen är. Är den mycket osäker länge har telefonen troligen bara lov att ge ungefärlig plats
   const ring = L.circle([0, 0], { radius: 0, color: "#0b67c2", weight: 1.5, opacity: 0.6, fillOpacity: 0.12, interactive: false });
   // En liten varning på kartan. Texten visas först när man trycker på den
-  let felmarginal = 0, grovTid = 0;
+  let felmarginal = 0, grovTid = 0, omTid = 0;
   const varning = el("div", { id: "osaker", hidden: true });
   const varningKnapp = el("button", { type: "button", ariaLabel: "Osäker position, visa mer" });
   varningKnapp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 3.500 22 20.500H2zM12 10v4.500M12 17.400v.1"/></svg>';
@@ -683,8 +683,10 @@
     ring.remove();
     utanVarning();
   }
+  const GROV = 100; // meter. Är positionen sämre än så en längre stund frågas telefonen på nytt
   function visaRing(c) {
     felmarginal = c.accuracy || 0;
+    if (felmarginal <= GROV) { clearTimeout(omTid); omTid = 0; } else omTid ||= setTimeout(nyVakt, 45000);
     ring.setLatLng([c.latitude, c.longitude]).setRadius(felmarginal).addTo(karta);
     if (felmarginal < 1000) return utanVarning();
     varningText.textContent = `Din position är osäker, på ungefär ${km(felmarginal / 1000)} när. Kontrollera att exakt plats är på för webbläsaren i telefonens inställningar.`;
@@ -704,6 +706,8 @@
   function stoppaVakt() {
     if (vakt !== null) navigator.geolocation.clearWatch(vakt);
     vakt = null;
+    clearTimeout(omTid);
+    omTid = 0;
     utanRing();
     folj = false;
     $("nara").removeAttribute("aria-busy");
@@ -719,6 +723,21 @@
     }
     folj = true;
     $("nara").setAttribute("aria-busy", "true");
+    bevaka(15000);
+  }
+  // Telefonen kan fastna på en grov eller gammal position. Då hjälper det att börja om, utan att godta en sparad position
+  function nyVakt() {
+    clearTimeout(omTid);
+    omTid = 0;
+    if (vakt === null) return;
+    if (!document.hidden) {
+      navigator.geolocation.clearWatch(vakt);
+      bevaka(0);
+    }
+    if (felmarginal > GROV) omTid = setTimeout(nyVakt, 45000);
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && utgang.jag) nyVakt(); });
+  function bevaka(maximumAge) {
     vakt = navigator.geolocation.watchPosition((p) => {
       const ny = { namn: "dig", lat: p.coords.latitude, lon: p.coords.longitude, jag: true };
       $("nara").removeAttribute("aria-busy");
@@ -741,7 +760,7 @@
       stoppaVakt();
       if (fel.code === 1) minne.spara("position", false);
       besked(fel.code === 1 ? "Appen fick inte läsa din position. Tillåt plats i webbläsarens inställningar, eller sök på en ort." : "Hittar inte din position just nu. Försök igen eller sök på en ort.");
-    }, { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 });
+    }, { enableHighAccuracy: true, maximumAge, timeout: 20000 });
   }
   $("nara").onclick = () => {
     // Knappen avslutar resan. Positionen följs ändå längs vägen när man åker från Min plats
